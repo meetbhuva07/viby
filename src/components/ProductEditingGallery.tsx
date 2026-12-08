@@ -336,14 +336,14 @@ export const CATEGORIES = [
   { key: "perfumes", label: "Perfumes" },
 ] as const;
 
-// True Pinterest staggered aspect ratios for the full Gallery page
+// Editorial staggered aspect ratios matching the homepage showcase for the full Gallery page
 const PINTEREST_ASPECTS = [
-  { css: "9 / 14", ratio: 14 / 9 },
+  { css: "3 / 4.2", ratio: 4.2 / 3 },
   { css: "1 / 1", ratio: 1.0 },
-  { css: "3 / 4", ratio: 4 / 3 },
-  { css: "2 / 3", ratio: 3 / 2 },
-  { css: "5 / 4", ratio: 4 / 5 },
-  { css: "4 / 5", ratio: 5 / 4 },
+  { css: "4 / 2.85", ratio: 2.85 / 4 },
+  { css: "3 / 4.35", ratio: 4.35 / 3 },
+  { css: "3 / 3.85", ratio: 3.85 / 3 },
+  { css: "4 / 3.05", ratio: 3.05 / 4 },
 ] as const;
 
 type MasonryPinItem = {
@@ -370,14 +370,21 @@ export default function ProductEditingGallery({
   const [columnCount, setColumnCount] = useState<number>(() =>
     typeof window !== "undefined" ? getMasonryColumnCount(window.innerWidth) : 4
   );
+  const [isMobileEditorial, setIsMobileEditorial] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.innerWidth <= 650 : false
+  );
 
   const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (mode !== "board") return;
     const handleResize = () => {
-      setColumnCount(getMasonryColumnCount(window.innerWidth));
+      if (mode === "board") {
+        setColumnCount(getMasonryColumnCount(window.innerWidth));
+      } else {
+        setIsMobileEditorial(window.innerWidth <= 650);
+      }
     };
+    handleResize();
     window.addEventListener("resize", handleResize, { passive: true });
     return () => window.removeEventListener("resize", handleResize);
   }, [mode]);
@@ -393,11 +400,11 @@ export default function ProductEditingGallery({
   const editorialItems = useMemo(() => filteredItems.slice(0, 6), [filteredItems]);
   const activeList = mode === "editorial" ? editorialItems : filteredItems;
 
-  // Shortest-column-first masonry distribution for the full board page
+  // Shortest-column-first editorial masonry distribution for the full Gallery page
   const columns = useMemo<MasonryPinItem[][]>(() => {
     if (mode !== "board") return [];
     const cols: MasonryPinItem[][] = Array.from({ length: columnCount }, () => []);
-    const colHeights = new Array<number>(columnCount).fill(0);
+    const colHeights = Array.from({ length: columnCount }, (_, c) => (c % 2 === 1 ? 0.25 : 0));
 
     filteredItems.forEach((item, idx) => {
       let shortestCol = 0;
@@ -407,7 +414,7 @@ export default function ProductEditingGallery({
         }
       }
 
-      const preset = PINTEREST_ASPECTS[(idx * 5 + shortestCol) % PINTEREST_ASPECTS.length];
+      const preset = PINTEREST_ASPECTS[(idx + shortestCol) % PINTEREST_ASPECTS.length];
       cols[shortestCol].push({
         item,
         globalIndex: idx,
@@ -519,23 +526,41 @@ export default function ProductEditingGallery({
           </div>
 
           <div className="editorial-right-gallery">
-            <div className="editorial-col editorial-col-1">
-              {renderEditorialCard(editorialItems[0], 0, "3 / 4")}
-            </div>
+            {isMobileEditorial ? (
+              <>
+                <div className="editorial-col editorial-col-m1">
+                  {renderEditorialCard(editorialItems[0], 0, "3 / 4.2")}
+                  {renderEditorialCard(editorialItems[2], 2, "4 / 2.85")}
+                  {renderEditorialCard(editorialItems[4], 4, "3 / 3.85")}
+                </div>
 
-            <div className="editorial-col editorial-col-2">
-              {renderEditorialCard(editorialItems[1], 1, "3 / 3.7")}
-              {renderEditorialCard(editorialItems[2], 2, "4 / 3.1")}
-            </div>
+                <div className="editorial-col editorial-col-m2">
+                  {renderEditorialCard(editorialItems[1], 1, "1 / 1")}
+                  {renderEditorialCard(editorialItems[3], 3, "3 / 4.35")}
+                  {renderEditorialCard(editorialItems[5], 5, "4 / 3.05")}
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="editorial-col editorial-col-1">
+                  {renderEditorialCard(editorialItems[0], 0, "3 / 4")}
+                </div>
 
-            <div className="editorial-col editorial-col-3">
-              {renderEditorialCard(editorialItems[3], 3, "3 / 4.1")}
-              {renderEditorialCard(editorialItems[4], 4, "1 / 1.02")}
-            </div>
+                <div className="editorial-col editorial-col-2">
+                  {renderEditorialCard(editorialItems[1], 1, "3 / 3.7")}
+                  {renderEditorialCard(editorialItems[2], 2, "4 / 3.1")}
+                </div>
 
-            <div className="editorial-col editorial-col-4">
-              {renderEditorialCard(editorialItems[5], 5, "2 / 3.1")}
-            </div>
+                <div className="editorial-col editorial-col-3">
+                  {renderEditorialCard(editorialItems[3], 3, "3 / 4.1")}
+                  {renderEditorialCard(editorialItems[4], 4, "1 / 1.02")}
+                </div>
+
+                <div className="editorial-col editorial-col-4">
+                  {renderEditorialCard(editorialItems[5], 5, "2 / 3.1")}
+                </div>
+              </>
+            )}
           </div>
         </div>
       ) : (
