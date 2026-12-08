@@ -4376,8 +4376,8 @@ p {
   }
 
   .hero-tool-antigravity {
-    bottom: -48px;
-    left: 14%;
+    bottom: -38px;
+    left: 11%;
     top: auto;
     right: auto;
     width: 46px;
@@ -4390,9 +4390,24 @@ p {
     height: 22px;
   }
 
+  .hero-tool-claude {
+    bottom: -78px;
+    left: 42%;
+    top: auto;
+    right: auto;
+    width: 42px;
+    height: 42px;
+    --tilt: 8deg;
+  }
+
+  .hero-tool-claude svg {
+    width: 20px;
+    height: 20px;
+  }
+
   .hero-tool-gemini {
-    bottom: -76px;
-    right: 12%;
+    bottom: -72px;
+    right: 10%;
     top: auto;
     left: auto;
     width: 44px;
@@ -4405,7 +4420,6 @@ p {
     height: 21px;
   }
 
-  .hero-tool-claude,
   .hero-tool-react {
     display: none;
   }
