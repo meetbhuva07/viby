@@ -281,77 +281,112 @@ export default function Hero() {
         <div className="hero-tools-field" aria-label="AI and design tools we build with">
           {/* Figma */}
           <span className="hero-tool-badge hero-tool-figma" title="Figma">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <path fill="#0ACF83" d="M8.5 21a3.5 3.5 0 0 0 3.5-3.5V14H8.5a3.5 3.5 0 0 0 0 7Z" />
-              <path fill="#A259FF" d="M5 10.5A3.5 3.5 0 0 1 8.5 7H12v7H8.5A3.5 3.5 0 0 1 5 10.5Z" />
-              <path fill="#F24E1E" d="M5 3.5A3.5 3.5 0 0 1 8.5 0H12v7H8.5A3.5 3.5 0 0 1 5 3.5Z" />
-              <path fill="#FF7262" d="M12 0h3.5a3.5 3.5 0 1 1 0 7H12V0Z" />
-              <path fill="#1ABCFE" d="M19 10.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" />
+            <svg viewBox="-6 -2 50 61" width="26" height="26" aria-hidden="true">
+              <path fill="#0ACF83" d="M9.5 57a9.5 9.5 0 0 0 9.5-9.5V38H9.5a9.5 9.5 0 0 0 0 19Z" />
+              <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5Z" />
+              <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5Z" />
+              <path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 1 1 0 19H19V0Z" />
+              <path fill="#1ABCFE" d="M38 28.5a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0Z" />
             </svg>
           </span>
 
-          {/* ChatGPT / OpenAI */}
+          {/* ChatGPT / OpenAI (Black) */}
           <span className="hero-tool-badge hero-tool-chatgpt" title="ChatGPT">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
               <path
-                fill="#10A37F"
-                d="M21.2 10.1a5.2 5.2 0 0 0-.45-4.27 5.28 5.28 0 0 0-5.68-2.53A5.2 5.2 0 0 0 11.15 1.5a5.28 5.28 0 0 0-5.04 3.65 5.2 5.2 0 0 0-3.48 2.52 5.28 5.28 0 0 0 .65 6.19 5.2 5.2 0 0 0 .45 4.27 5.28 5.28 0 0 0 5.68 2.53 5.2 5.2 0 0 0 3.92 1.8 5.28 5.28 0 0 0 5.04-3.65 5.2 5.2 0 0 0 3.48-2.52 5.28 5.28 0 0 0-.65-6.19Zm-7.87 10.95a3.9 3.9 0 0 1-2.51-.9l.13-.07 4.16-2.4a.68.68 0 0 0 .34-.59v-5.86l1.76 1.02a.06.06 0 0 1 .03.05v4.85a3.93 3.93 0 0 1-3.91 3.9Zm-8.44-3.6a3.9 3.9 0 0 1-.47-2.63l.12.08 4.17 2.4a.68.68 0 0 0 .68 0l5.08-2.93v2.03a.06.06 0 0 1-.02.05l-4.21 2.43a3.93 3.93 0 0 1-5.35-1.43Zm-1.1-9.1A3.9 3.9 0 0 1 5.83 6.6v4.97a.68.68 0 0 0 .34.59l5.08 2.93-1.76 1.01a.06.06 0 0 1-.06 0L5.23 13.7a3.93 3.93 0 0 1-1.44-5.35Zm14.43 3.36-5.08-2.93 1.76-1.02a.06.06 0 0 1 .06 0l4.2 2.43a3.92 3.92 0 0 1-.61 7.08v-4.97a.68.68 0 0 0-.33-.59Zm1.75-2.64-.12-.08-4.17-2.4a.68.68 0 0 0-.68 0L9.81 9.52V7.49a.06.06 0 0 1 .02-.05l4.21-2.43a3.92 3.92 0 0 1 5.83 4.06ZM8.98 12.7l-1.76-1.02a.06.06 0 0 1-.03-.05V6.78a3.92 3.92 0 0 1 6.43-3l-.13.07-4.16 2.4a.68.68 0 0 0-.34.59l-.01 5.86Zm.95-2.06 2.26-1.3 2.26 1.3v2.6l-2.26 1.3-2.26-1.3v-2.6Z"
+                fill="#0D0D0D"
+                d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"
               />
             </svg>
           </span>
 
-          {/* Antigravity */}
-          <span className="hero-tool-badge hero-tool-antigravity" title="Antigravity">
-            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+          {/* Canva */}
+          <span className="hero-tool-badge hero-tool-canva" title="Canva">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
               <defs>
-                <linearGradient id="ag-grad" x1="4" y1="20" x2="20" y2="4" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#0331D0" />
-                  <stop offset="55%" stopColor="#3B82F6" />
-                  <stop offset="100%" stopColor="#22C55E" />
+                <linearGradient id="canva-grad" x1="3" y1="20" x2="21" y2="4" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#00C4CC" />
+                  <stop offset="50%" stopColor="#2677F5" />
+                  <stop offset="100%" stopColor="#7D2AE8" />
                 </linearGradient>
               </defs>
+              <circle cx="12" cy="12" r="11" fill="url(#canva-grad)" />
               <path
-                fill="url(#ag-grad)"
-                d="M12 3.2c-.8 0-1.45.48-1.85 1.25L4.3 18.1c-.45 1.03.32 2.02 1.33 1.72 1.85-.55 3.32-1.7 4.46-3.15.65-.83 1.27-1.72 1.91-1.72s1.26.89 1.91 1.72c1.14 1.45 2.61 2.6 4.46 3.15 1.01.3 1.78-.69 1.33-1.72L13.85 4.45C13.45 3.68 12.8 3.2 12 3.2Zm0 4.6 2.35 5.3a3.7 3.7 0 0 0-4.7 0L12 7.8Z"
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                d="M15.35 8.95C14.75 7.15 12.55 6.45 10.45 7.55C8.05 8.85 7.45 12.35 8.45 14.95C9.35 17.05 12.25 17.75 14.75 16.25C15.45 15.85 16.05 15.15 16.4 14.45"
               />
+              <path
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="2.65"
+                strokeLinecap="round"
+                d="M8.5 10.55C7.95 12.15 8.05 13.75 8.7 15.05"
+              />
+              <circle cx="15.05" cy="9.35" r="1.35" fill="#FFFFFF" />
             </svg>
           </span>
 
-          {/* Gemini */}
+          {/* Gemini (Google 4-Color Sparkle) */}
           <span className="hero-tool-badge hero-tool-gemini" title="Gemini">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
               <defs>
-                <linearGradient id="gem-grad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#4285F4" />
-                  <stop offset="50%" stopColor="#9B72CB" />
-                  <stop offset="100%" stopColor="#D96570" />
-                </linearGradient>
+                <clipPath id="gem-sparkle-clip">
+                  <path d="M12 1.2C12.35 7.45 16.55 11.65 22.8 12C16.55 12.35 12.35 16.55 12 22.8C11.65 16.55 7.45 12.35 1.2 12C7.45 11.65 11.65 7.45 12 1.2Z" />
+                </clipPath>
+                <radialGradient id="gem-red" cx="18%" cy="30%" r="55%">
+                  <stop offset="0%" stopColor="#EA4335" />
+                  <stop offset="100%" stopColor="#EA4335" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="gem-yellow" cx="22%" cy="82%" r="58%">
+                  <stop offset="0%" stopColor="#FBBC04" />
+                  <stop offset="100%" stopColor="#FBBC04" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="gem-green" cx="62%" cy="88%" r="55%">
+                  <stop offset="0%" stopColor="#34A853" />
+                  <stop offset="100%" stopColor="#34A853" stopOpacity="0" />
+                </radialGradient>
               </defs>
-              <path
-                fill="url(#gem-grad)"
-                d="M12 2c.35 5.2 4.8 9.65 10 10-5.2.35-9.65 4.8-10 10-.35-5.2-4.8-9.65-10-10 5.2-.35 9.65-4.8 10-10Z"
-              />
+              <g clipPath="url(#gem-sparkle-clip)">
+                <rect x="0" y="0" width="24" height="24" fill="#4285F4" />
+                <rect x="0" y="0" width="24" height="24" fill="url(#gem-red)" />
+                <rect x="0" y="0" width="24" height="24" fill="url(#gem-yellow)" />
+                <rect x="0" y="0" width="24" height="24" fill="url(#gem-green)" />
+              </g>
             </svg>
           </span>
 
           {/* Claude */}
           <span className="hero-tool-badge hero-tool-claude" title="Claude">
-            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
-              <path
-                fill="#D97757"
-                d="M12 2.5 13.45 9l5.8-3.25-3.25 5.8 6.5 1.45-6.5 1.45 3.25 5.8-5.8-3.25L12 23.5l-1.45-6.5-5.8 3.25 3.25-5.8-6.5-1.45 6.5-1.45-3.25-5.8 5.8 3.25L12 2.5Z"
-              />
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <g stroke="#D97757" strokeWidth="2.05" strokeLinecap="round">
+                <line x1="12" y1="12" x2="12" y2="2.6" />
+                <line x1="12" y1="12" x2="17.2" y2="3.9" />
+                <line x1="12" y1="12" x2="20.6" y2="7.7" />
+                <line x1="12" y1="12" x2="21.4" y2="12.6" />
+                <line x1="12" y1="12" x2="19.8" y2="17.5" />
+                <line x1="12" y1="12" x2="15.8" y2="20.9" />
+                <line x1="12" y1="12" x2="11.1" y2="21.4" />
+                <line x1="12" y1="12" x2="6.6" y2="19.6" />
+                <line x1="12" y1="12" x2="3.4" y2="15.9" />
+                <line x1="12" y1="12" x2="2.8" y2="11" />
+                <line x1="12" y1="12" x2="5.1" y2="6.5" />
+                <line x1="12" y1="12" x2="8.4" y2="3.6" />
+              </g>
+              <circle cx="12" cy="12" r="2.7" fill="#D97757" />
             </svg>
           </span>
 
           {/* React */}
           <span className="hero-tool-badge hero-tool-react" title="React">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <circle cx="12" cy="12" r="2.1" fill="#0EA5E9" />
-              <g fill="none" stroke="#0EA5E9" strokeWidth="1.45">
-                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" />
-                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" />
-                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" />
+            <svg viewBox="-11.5 -10.23174 23 20.46348" width="26" height="26" aria-hidden="true">
+              <circle cx="0" cy="0" r="2.05" fill="#087EA4" />
+              <g stroke="#087EA4" strokeWidth="1.25" fill="none">
+                <ellipse rx="11" ry="4.2" />
+                <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+                <ellipse rx="11" ry="4.2" transform="rotate(120)" />
               </g>
             </svg>
           </span>
