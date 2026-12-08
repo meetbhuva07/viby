@@ -102,27 +102,53 @@ export default function Hero() {
 
     const getMetrics = (width: number, vh: number) => {
       const isMobile = width < 650;
+      const isTablet = width >= 650 && width < 960;
+
+      if (isMobile) {
+        const baseScale = 0.66;
+        const boostScale = 0.34; // Keeps center image full 1.00x size while side cards scale down smaller
+        const maxStageH = Math.min(520, Math.max(340, vh * 0.58));
+        const widthBasedW = Math.min(368, Math.max(244, width - 44));
+        const heightBasedW = (maxStageH - 16) / 1.32;
+        const rawBaseW = Math.max(220, Math.min(widthBasedW, heightBasedW));
+        const baseW = Math.round(rawBaseW / 2) * 2;
+        const baseH = Math.round((baseW * 1.32) / 2) * 2;
+        const stageH = baseH + 16;
+        // Center card fills screen cleanly; incoming/outgoing side cards scale down and keep compact gap
+        const step = Math.round(width * 0.45 + baseW * 0.4);
+        const maxPush = boostScale * baseW * 0.45;
+        return { baseW, baseH, stageH, baseScale, boostScale, step, maxPush, isMobile: true };
+      }
+
       const baseScale = 0.84;
-      const boostScale = 0.28; // 0.84 + 0.28 = 1.12x at center (smooth focal zoom without bobbing)
-      const maxStageH = isMobile
-        ? Math.min(390, Math.max(255, vh * 0.53))
+      const boostScale = 0.28; // 1.12x center spotlight on tablet & desktop
+      const maxStageH = isTablet
+        ? Math.min(460, Math.max(300, vh * 0.52))
         : Math.min(560, Math.max(310, vh * 0.57));
-      const widthBasedW = isMobile
-        ? Math.min(235, Math.max(135, width * 0.46))
+      const widthBasedW = isTablet
+        ? Math.min(290, Math.max(210, width * 0.31))
         : Math.min(370, Math.max(210, width * 0.25));
-      const heightBasedW = (maxStageH - 16) / (1.333 * (baseScale + boostScale));
+      const heightBasedW = (maxStageH - 18) / (1.333 * (baseScale + boostScale));
       const rawBaseW = Math.max(116, Math.min(widthBasedW, heightBasedW));
       const baseW = Math.round(rawBaseW / 2) * 2;
       const baseH = Math.round((baseW * 1.333) / 2) * 2;
-      const stageH = Math.round((baseH * (baseScale + boostScale) + 16) / 2) * 2;
-      const gap = isMobile ? 12 : Math.max(18, Math.round(baseW * 0.115));
+      const stageH = Math.round((baseH * (baseScale + boostScale) + 18) / 2) * 2;
+      const gap = Math.max(18, Math.round(baseW * 0.115));
       const step = baseW * baseScale + gap;
-      const maxPush = boostScale * baseW * 1.55; // Uniform 24-28px gaps at all zoom positions
-      return { baseW, baseH, stageH, baseScale, boostScale, step, maxPush };
+      const maxPush = boostScale * baseW * 1.55;
+      return { baseW, baseH, stageH, baseScale, boostScale, step, maxPush, isMobile: false };
+    };
+
+    const setCardVisibility = (i: number, el: HTMLAnchorElement, isHidden: boolean) => {
+      if (isHidden !== prevHidden[i]) {
+        prevHidden[i] = isHidden;
+        el.style.visibility = isHidden ? "hidden" : "visible";
+        el.style.pointerEvents = isHidden ? "none" : "auto";
+      }
     };
 
     const renderFrame = (splitProgress: number, scrollPx: number, width: number, vh: number) => {
-      const { baseW, baseH, stageH, baseScale, boostScale, step, maxPush } = getMetrics(
+      const { baseW, baseH, stageH, baseScale, boostScale, step, maxPush, isMobile } = getMetrics(
         width,
         vh
       );
@@ -152,15 +178,16 @@ export default function Hero() {
         const rawX = signedIndex * step - scrollPx;
         const wrappedX = (((rawX + halfLoop) % loopWidth) + loopWidth) % loopWidth - halfLoop;
 
-        // Wide, silky Gaussian zoom-in / zoom-out across +-3.5 slots
+        // Smooth spotlight zoom-in / zoom-out as cards rotate continuously past center
         const targetU = wrappedX / step;
         const pushOffset = maxPush * Math.tanh(targetU * 0.6);
         const expandedX = wrappedX + pushOffset;
         const x = expandedX * splitProgress;
 
-        const maxVisibleDist = width * 0.54 + baseW;
+        const maxVisibleDist = isMobile ? width * 0.56 + baseW * 0.65 : width * 0.56 + baseW;
+        const fadeStart = isMobile ? width * 0.47 : width * 0.43;
         let opacity = 1;
-        if (splitProgress < 1 && Math.abs(signedIndex) > 6) {
+        if (splitProgress < 1 && Math.abs(signedIndex) > (isMobile ? 2 : 6)) {
           opacity = 0;
         } else if (splitProgress < 1 && Math.abs(signedIndex) > 0) {
           opacity = Math.min(1, splitProgress * 1.45);
@@ -168,17 +195,13 @@ export default function Hero() {
 
         if (Math.abs(x) > maxVisibleDist) {
           opacity = 0;
-        } else if (splitProgress === 1 && Math.abs(x) > width * 0.43) {
-          const fadeSpan = Math.max(70, width * 0.13);
-          opacity = Math.max(0, Math.min(1, 1 - (Math.abs(x) - width * 0.43) / fadeSpan));
+        } else if (splitProgress === 1 && Math.abs(x) > fadeStart) {
+          const fadeSpan = Math.max(60, width * (isMobile ? 0.22 : 0.13));
+          opacity = Math.max(0, Math.min(1, 1 - (Math.abs(x) - fadeStart) / fadeSpan));
         }
 
         const isHidden = opacity <= 0.01;
-        if (isHidden !== prevHidden[i]) {
-          prevHidden[i] = isHidden;
-          el.style.visibility = isHidden ? "hidden" : "visible";
-          el.style.pointerEvents = isHidden ? "none" : "auto";
-        }
+        setCardVisibility(i, el, isHidden);
         if (isHidden) continue;
 
         const opStr = opacity >= 0.995 ? "1" : opacity.toFixed(2);
@@ -188,7 +211,7 @@ export default function Hero() {
         }
 
         const absU = Math.abs(targetU);
-        const bell = Math.exp(-(absU * absU) / 3.4);
+        const bell = Math.exp(-(absU * absU) / (isMobile ? 1.05 : 3.4));
         const restScale = baseScale + boostScale * bell;
         const splitScaleFactor =
           splitProgress < 1
@@ -238,7 +261,7 @@ export default function Hero() {
       };
     }
 
-    // Paint initial stacked state before first animation frame
+    // Paint initial state before first animation frame
     renderFrame(0.02, 0, stageWidth, viewportHeight);
 
     let rafId = 0;
@@ -262,7 +285,8 @@ export default function Hero() {
           rampElapsed < ROTATE_RAMP_MS
             ? 0.5 - 0.5 * Math.cos((Math.PI * rampElapsed) / ROTATE_RAMP_MS)
             : 1;
-        scrollPx += dtSec * ROTATE_SPEED_PX_PER_SEC * rampFactor;
+        const speedPxPerSec = stageWidth < 650 ? 120 : ROTATE_SPEED_PX_PER_SEC;
+        scrollPx += dtSec * speedPxPerSec * rampFactor;
         renderFrame(1, scrollPx, stageWidth, viewportHeight);
       }
 
@@ -285,9 +309,9 @@ export default function Hero() {
           <h1>
             <span className="hero-line-top">Building with</span>
             <span className="hero-line-bottom">
-              Viby{" "}
+              <span>Viby</span>
               <span className="hero-typed-wrap">
-                <span className="hero-typed-word">{typedText}</span>
+                <span className="hero-typed-word">{typedText || "\u200B"}</span>
                 <span className="hero-typed-cursor" aria-hidden="true" />
               </span>
             </span>
