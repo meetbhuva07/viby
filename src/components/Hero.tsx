@@ -105,18 +105,20 @@ export default function Hero() {
       const isTablet = width >= 650 && width < 960;
 
       if (isMobile) {
-        const baseScale = 0.66;
-        const boostScale = 0.34; // Keeps center image full 1.00x size while side cards scale down smaller
-        const maxStageH = Math.min(520, Math.max(340, vh * 0.58));
-        const widthBasedW = Math.min(368, Math.max(244, width - 44));
-        const heightBasedW = (maxStageH - 16) / 1.32;
-        const rawBaseW = Math.max(220, Math.min(widthBasedW, heightBasedW));
+        const baseScale = 0.64;
+        const boostScale = 0.36; // 1.00x center hero card, ~0.71x side cards (~40% visible left & right)
+        const maxStageH = Math.min(440, Math.max(280, vh * 0.48));
+        const gap = 11;
+        // Budget: C + 0.80 * (0.712 * C) + 2*gap = width => C = (width - 2*gap) / 1.57
+        const widthBasedW = Math.min(276, Math.max(198, (width - gap * 2) / 1.57));
+        const heightBasedW = (maxStageH - 18) / 1.32;
+        const rawBaseW = Math.max(190, Math.min(widthBasedW, heightBasedW));
         const baseW = Math.round(rawBaseW / 2) * 2;
         const baseH = Math.round((baseW * 1.32) / 2) * 2;
-        const stageH = baseH + 16;
-        // Center card fills screen cleanly; incoming/outgoing side cards scale down and keep compact gap
-        const step = Math.round(width * 0.45 + baseW * 0.4);
-        const maxPush = boostScale * baseW * 0.45;
+        const stageH = baseH + 18;
+        // Keeps ~40% of left & right neighbor cards peeking inside the viewport while center card rests dead-center
+        const step = Math.round(baseW * 0.74 + gap);
+        const maxPush = boostScale * baseW * 0.58;
         return { baseW, baseH, stageH, baseScale, boostScale, step, maxPush, isMobile: true };
       }
 
@@ -180,14 +182,14 @@ export default function Hero() {
 
         // Smooth spotlight zoom-in / zoom-out as cards rotate continuously past center
         const targetU = wrappedX / step;
-        const pushOffset = maxPush * Math.tanh(targetU * 0.6);
+        const pushOffset = maxPush * Math.tanh(targetU * (isMobile ? 0.72 : 0.6));
         const expandedX = wrappedX + pushOffset;
         const x = expandedX * splitProgress;
 
-        const maxVisibleDist = isMobile ? width * 0.56 + baseW * 0.65 : width * 0.56 + baseW;
-        const fadeStart = isMobile ? width * 0.47 : width * 0.43;
+        const maxVisibleDist = isMobile ? width * 0.58 + baseW * 0.75 : width * 0.56 + baseW;
+        const fadeStart = isMobile ? width * 0.56 : width * 0.43;
         let opacity = 1;
-        if (splitProgress < 1 && Math.abs(signedIndex) > (isMobile ? 2 : 6)) {
+        if (splitProgress < 1 && Math.abs(signedIndex) > (isMobile ? 3 : 6)) {
           opacity = 0;
         } else if (splitProgress < 1 && Math.abs(signedIndex) > 0) {
           opacity = Math.min(1, splitProgress * 1.45);
@@ -196,7 +198,7 @@ export default function Hero() {
         if (Math.abs(x) > maxVisibleDist) {
           opacity = 0;
         } else if (splitProgress === 1 && Math.abs(x) > fadeStart) {
-          const fadeSpan = Math.max(60, width * (isMobile ? 0.22 : 0.13));
+          const fadeSpan = Math.max(60, width * (isMobile ? 0.18 : 0.13));
           opacity = Math.max(0, Math.min(1, 1 - (Math.abs(x) - fadeStart) / fadeSpan));
         }
 
@@ -211,7 +213,7 @@ export default function Hero() {
         }
 
         const absU = Math.abs(targetU);
-        const bell = Math.exp(-(absU * absU) / (isMobile ? 1.05 : 3.4));
+        const bell = Math.exp(-(absU * absU) / (isMobile ? 0.62 : 3.4));
         const restScale = baseScale + boostScale * bell;
         const splitScaleFactor =
           splitProgress < 1

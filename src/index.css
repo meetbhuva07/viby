@@ -4189,7 +4189,7 @@ p {
   }
 
   .hero.hero-centered {
-    min-height: clamp(540px, calc(100svh - 70px), 700px);
+    min-height: clamp(500px, calc(100svh - 70px), 640px);
     padding: 16px 0 28px;
   }
 
@@ -4214,20 +4214,20 @@ p {
 
   .hero-carousel-stage::before,
   .hero-carousel-stage::after {
-    width: clamp(36px, 12vw, 56px);
+    width: 24px;
   }
 
   .hero-carousel-stage::before {
     background: linear-gradient(90deg,
-        var(--paper) 0%,
-        rgba(254, 254, 254, 0.72) 42%,
+        rgba(254, 254, 254, 0.88) 0%,
+        rgba(254, 254, 254, 0.35) 55%,
         rgba(254, 254, 254, 0) 100%);
   }
 
   .hero-carousel-stage::after {
     background: linear-gradient(270deg,
-        var(--paper) 0%,
-        rgba(254, 254, 254, 0.72) 42%,
+        rgba(254, 254, 254, 0.88) 0%,
+        rgba(254, 254, 254, 0.35) 55%,
         rgba(254, 254, 254, 0) 100%);
   }
 
