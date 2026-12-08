@@ -41,15 +41,6 @@ export default function Hero() {
 
   // Looping backspace & typing animation for Solution. -> Academy. -> Ventures.
   useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      setTypedText(HERO_WORDS[0]);
-      return;
-    }
-
     const currentWord = HERO_WORDS[wordIndex];
     let timeoutId: number;
 
@@ -87,10 +78,6 @@ export default function Hero() {
   useLayoutEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
-
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
     const count = HERO_CARDS.length;
     let stageWidth = stage.clientWidth || window.innerWidth;
@@ -238,9 +225,6 @@ export default function Hero() {
     const handleViewportUpdate = () => {
       stageWidth = stage.clientWidth || window.innerWidth;
       viewportHeight = window.innerHeight || 800;
-      if (prefersReducedMotion) {
-        renderFrame(1, 0, stageWidth, viewportHeight);
-      }
     };
 
     const resizeObserver = new ResizeObserver((entries) => {
@@ -248,20 +232,9 @@ export default function Hero() {
         stageWidth = entry.contentRect.width || window.innerWidth;
       }
       viewportHeight = window.innerHeight || 800;
-      if (prefersReducedMotion) {
-        renderFrame(1, 0, stageWidth, viewportHeight);
-      }
     });
     resizeObserver.observe(stage);
     window.addEventListener("resize", handleViewportUpdate, { passive: true });
-
-    if (prefersReducedMotion) {
-      renderFrame(1, 0, stageWidth, viewportHeight);
-      return () => {
-        resizeObserver.disconnect();
-        window.removeEventListener("resize", handleViewportUpdate);
-      };
-    }
 
     // Paint initial state before first animation frame
     renderFrame(0.02, 0, stageWidth, viewportHeight);
