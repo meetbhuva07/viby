@@ -50,8 +50,8 @@ export function useRoute() {
   useEffect(() => {
     const handleHashChange = () => {
       const newRoute = parseHash(window.location.hash);
+      window.scrollTo(0, 0);
       setRoute(newRoute);
-      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     window.addEventListener("hashchange", handleHashChange);

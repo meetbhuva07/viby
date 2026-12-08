@@ -1,10 +1,11 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 import { useRoute } from "./utils/useRoute";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
-// Eagerly load primary HomePage so initial render is instantaneous with zero footer flash
+// Eagerly load primary HomePage & GalleryPage so transitions never flash Suspense/Footer
 import HomePage from "./pages/HomePage";
+import GalleryPage from "./pages/GalleryPage";
 
 // Lazy-loaded secondary pages on demand
 const SolutionPage = lazy(() => import("./pages/SolutionPage"));
@@ -12,11 +13,17 @@ const AcademyPage = lazy(() => import("./pages/AcademyPage"));
 const VenturesPage = lazy(() => import("./pages/VenturesPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const WorkPage = lazy(() => import("./pages/WorkPage"));
-const GalleryPage = lazy(() => import("./pages/GalleryPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 
 export default function App() {
   const { route } = useRoute();
+
+  // Guarantee instant scroll-to-top before paint on route switches (fixes iOS Safari landing on footer)
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [route]);
 
   const renderCurrentPage = () => {
     switch (route) {

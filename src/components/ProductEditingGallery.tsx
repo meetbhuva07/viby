@@ -456,16 +456,36 @@ export default function ProductEditingGallery({
     }, 240);
   }, [selectedItemIndex, isLightboxClosing]);
 
-  // Keyboard escape to close lightbox
+  const handlePrevImage = useCallback(() => {
+    if (mode !== "board" || activeList.length <= 1) return;
+    setSelectedItemIndex((prev) =>
+      prev === null ? 0 : (prev - 1 + activeList.length) % activeList.length
+    );
+  }, [mode, activeList.length]);
+
+  const handleNextImage = useCallback(() => {
+    if (mode !== "board" || activeList.length <= 1) return;
+    setSelectedItemIndex((prev) => (prev === null ? 0 : (prev + 1) % activeList.length));
+  }, [mode, activeList.length]);
+
+  // Keyboard navigation & escape to close lightbox
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (selectedItemIndex === null) return;
-      if (e.key === "Escape") handleCloseLightbox();
+      if (e.key === "Escape") {
+        handleCloseLightbox();
+      } else if (mode === "board" && e.key === "ArrowLeft") {
+        e.preventDefault();
+        handlePrevImage();
+      } else if (mode === "board" && e.key === "ArrowRight") {
+        e.preventDefault();
+        handleNextImage();
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedItemIndex, handleCloseLightbox]);
+  }, [selectedItemIndex, mode, handleCloseLightbox, handlePrevImage, handleNextImage]);
 
   const renderEditorialCard = (item: PhotoGalleryItem | undefined, idx: number, aspect: string) => {
     if (!item) return null;
@@ -667,6 +687,62 @@ export default function ProductEditingGallery({
               <span className="photo-lightbox-brand">{selectedItem.brand}</span>
               <strong>{selectedItem.title}</strong>
             </div>
+
+            {mode === "board" && activeList.length > 1 && selectedItemIndex !== null && (
+              <>
+                <span className="photo-lightbox-counter" aria-live="polite">
+                  {selectedItemIndex + 1} / {activeList.length}
+                </span>
+
+                <button
+                  type="button"
+                  className="photo-lightbox-nav photo-lightbox-prev"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handlePrevImage();
+                  }}
+                  aria-label="Previous image"
+                  title="Previous (←)"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  className="photo-lightbox-nav photo-lightbox-next"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleNextImage();
+                  }}
+                  aria-label="Next image"
+                  title="Next (→)"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </>
+            )}
 
             <button
               type="button"
