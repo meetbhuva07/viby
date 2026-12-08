@@ -4340,8 +4340,8 @@ p {
   }
 
   .hero.hero-centered {
-    min-height: clamp(500px, calc(100svh - 70px), 640px);
-    padding: 16px 0 28px;
+    min-height: clamp(520px, calc(100svh - 70px), 660px);
+    padding: 40px 0 34px;
   }
 
   .hero-header-block {

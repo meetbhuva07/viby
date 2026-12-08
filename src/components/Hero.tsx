@@ -92,18 +92,18 @@ export default function Hero() {
       const isTablet = width >= 650 && width < 960;
 
       if (isMobile) {
-        const baseScale = 0.68;
-        const boostScale = 0.32; // Center hero image spans ~80% of mobile screen width while side cards peek smoothly
-        const maxStageH = Math.min(500, Math.max(300, vh * 0.54));
-        const gap = 12;
-        const widthBasedW = Math.min(360, Math.max(248, width * 0.8));
-        const heightBasedW = (maxStageH - 18) / 1.32;
+        const baseScale = 0.66;
+        const boostScale = 0.34; // Center hero image strictly spans ~80% of mobile viewport width
+        const maxStageH = Math.min(540, Math.max(330, vh * 0.62));
+        const gap = 14;
+        const widthBasedW = Math.min(380, Math.max(248, width * 0.8));
+        const heightBasedW = (maxStageH - 18) / 1.24;
         const rawBaseW = Math.max(220, Math.min(widthBasedW, heightBasedW));
         const baseW = Math.round(rawBaseW / 2) * 2;
-        const baseH = Math.round((baseW * 1.32) / 2) * 2;
+        const baseH = Math.round((baseW * 1.24) / 2) * 2;
         const stageH = baseH + 18;
         const step = Math.round(baseW * 0.76 + gap);
-        const maxPush = boostScale * baseW * 0.52;
+        const maxPush = boostScale * baseW * 0.5;
         return { baseW, baseH, stageH, baseScale, boostScale, step, maxPush, isMobile: true };
       }
 
