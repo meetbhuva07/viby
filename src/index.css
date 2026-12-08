@@ -369,9 +369,9 @@ p {
   position: absolute;
   pointer-events: auto;
   --tilt: 0deg;
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
+  width: 60px;
+  height: 60px;
+  border-radius: 17px;
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid rgba(17, 17, 17, 0.08);
   box-shadow: 0 10px 26px rgba(17, 17, 17, 0.08);
@@ -383,8 +383,8 @@ p {
 }
 
 .hero-tool-badge svg {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -419,29 +419,29 @@ p {
 .hero-tool-canva {
   top: 42%;
   left: 3.5%;
-  width: 58px;
-  height: 58px;
+  width: 66px;
+  height: 66px;
   --tilt: -6deg;
   animation-delay: -2.2s;
 }
 
 .hero-tool-canva svg {
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
 }
 
 .hero-tool-gemini {
   top: 40%;
   right: 4%;
-  width: 54px;
-  height: 54px;
+  width: 62px;
+  height: 62px;
   --tilt: 8deg;
   animation-delay: -3.1s;
 }
 
 .hero-tool-gemini svg {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
 }
 
 .hero-tool-claude {
@@ -4171,13 +4171,13 @@ p {
   }
 
   .hero-tool-badge {
-    width: 46px;
-    height: 46px;
+    width: 52px;
+    height: 52px;
   }
 
   .hero-tool-badge svg {
-    width: 23px;
-    height: 23px;
+    width: 28px;
+    height: 28px;
   }
 
   .hero-tool-figma {
@@ -4193,25 +4193,25 @@ p {
   .hero-tool-canva {
     top: 42%;
     left: 2%;
-    width: 50px;
-    height: 50px;
+    width: 56px;
+    height: 56px;
   }
 
   .hero-tool-canva svg {
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    height: 32px;
   }
 
   .hero-tool-gemini {
     top: 38%;
     right: 2%;
-    width: 48px;
-    height: 48px;
+    width: 54px;
+    height: 54px;
   }
 
   .hero-tool-gemini svg {
-    width: 25px;
-    height: 25px;
+    width: 30px;
+    height: 30px;
   }
 
   .hero-tool-claude {
@@ -4376,18 +4376,18 @@ p {
   }
 
   .hero-tool-badge {
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
   }
 
   .hero-tool-badge svg {
-    width: 25px;
-    height: 25px;
+    width: 31px;
+    height: 31px;
   }
 
   .hero-tool-figma {
-    top: -14px;
+    top: -16px;
     left: 7%;
     bottom: auto;
     right: auto;
@@ -4395,7 +4395,7 @@ p {
   }
 
   .hero-tool-chatgpt {
-    top: -2px;
+    top: -4px;
     right: 7%;
     bottom: auto;
     left: auto;
@@ -4403,48 +4403,48 @@ p {
   }
 
   .hero-tool-canva {
-    bottom: -36px;
-    left: 9%;
+    bottom: -38px;
+    left: 8%;
     top: auto;
     right: auto;
-    width: 54px;
-    height: 54px;
+    width: 62px;
+    height: 62px;
     --tilt: -8deg;
   }
 
   .hero-tool-canva svg {
-    width: 27px;
-    height: 27px;
+    width: 36px;
+    height: 36px;
   }
 
   .hero-tool-claude {
-    bottom: -86px;
-    left: 41%;
+    bottom: -90px;
+    left: 40%;
     top: auto;
     right: auto;
-    width: 50px;
-    height: 50px;
+    width: 58px;
+    height: 58px;
     --tilt: 8deg;
   }
 
   .hero-tool-claude svg {
-    width: 25px;
-    height: 25px;
+    width: 31px;
+    height: 31px;
   }
 
   .hero-tool-gemini {
-    bottom: -78px;
-    right: 8%;
+    bottom: -82px;
+    right: 7%;
     top: auto;
     left: auto;
-    width: 52px;
-    height: 52px;
+    width: 60px;
+    height: 60px;
     --tilt: 12deg;
   }
 
   .hero-tool-gemini svg {
-    width: 26px;
-    height: 26px;
+    width: 33px;
+    height: 33px;
   }
 
   .hero-tool-react {

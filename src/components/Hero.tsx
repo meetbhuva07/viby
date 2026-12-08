@@ -302,30 +302,19 @@ export default function Hero() {
 
           {/* Canva */}
           <span className="hero-tool-badge hero-tool-canva" title="Canva">
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
               <defs>
-                <linearGradient id="canva-grad" x1="3" y1="20" x2="21" y2="4" gradientUnits="userSpaceOnUse">
+                <linearGradient id="canva-grad" x1="22%" y1="10%" x2="80%" y2="90%">
                   <stop offset="0%" stopColor="#00C4CC" />
-                  <stop offset="50%" stopColor="#2677F5" />
+                  <stop offset="45%" stopColor="#2684FF" />
                   <stop offset="100%" stopColor="#7D2AE8" />
                 </linearGradient>
               </defs>
               <circle cx="12" cy="12" r="11" fill="url(#canva-grad)" />
               <path
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                d="M15.35 8.95C14.75 7.15 12.55 6.45 10.45 7.55C8.05 8.85 7.45 12.35 8.45 14.95C9.35 17.05 12.25 17.75 14.75 16.25C15.45 15.85 16.05 15.15 16.4 14.45"
+                fill="#FFFFFF"
+                d="M16.55 8.05C16.65 6.65 15.55 5.65 13.75 5.65C10.15 5.65 7.25 9.25 7.25 13.35C7.25 16.55 9.15 18.25 11.75 18.25C13.95 18.25 15.75 16.65 16.75 14.15C16.85 13.85 16.45 13.65 16.25 13.95C15.25 15.55 13.85 16.95 12.15 16.95C10.25 16.95 9.45 15.35 9.45 13.05C9.45 9.85 11.45 6.65 13.65 6.65C14.35 6.65 14.65 7.25 14.45 8.15C14.25 9.05 14.65 9.75 15.45 9.75C16.15 9.75 16.5 9.0 16.55 8.05Z"
               />
-              <path
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="2.65"
-                strokeLinecap="round"
-                d="M8.5 10.55C7.95 12.15 8.05 13.75 8.7 15.05"
-              />
-              <circle cx="15.05" cy="9.35" r="1.35" fill="#FFFFFF" />
             </svg>
           </span>
 
