@@ -4349,50 +4349,60 @@ p {
   }
 
   .hero-tool-badge {
-    width: 31px;
-    height: 31px;
-    border-radius: 9px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
   }
 
   .hero-tool-badge svg {
-    width: 15px;
-    height: 15px;
+    width: 20px;
+    height: 20px;
   }
 
   .hero-tool-figma {
-    top: 4px;
-    left: 9%;
+    top: -12px;
+    left: 8%;
     bottom: auto;
     right: auto;
-    --tilt: -11deg;
+    --tilt: -12deg;
   }
 
   .hero-tool-chatgpt {
-    top: 10px;
-    right: 10%;
+    top: 4px;
+    right: 7%;
     bottom: auto;
     left: auto;
-    --tilt: 10deg;
+    --tilt: 11deg;
   }
 
   .hero-tool-antigravity {
-    bottom: 8px;
-    left: 10%;
+    bottom: -48px;
+    left: 14%;
     top: auto;
     right: auto;
-    width: 34px;
-    height: 34px;
-    --tilt: -7deg;
+    width: 46px;
+    height: 46px;
+    --tilt: -8deg;
+  }
+
+  .hero-tool-antigravity svg {
+    width: 22px;
+    height: 22px;
   }
 
   .hero-tool-gemini {
-    bottom: 2px;
-    right: 9%;
+    bottom: -76px;
+    right: 12%;
     top: auto;
     left: auto;
-    width: 32px;
-    height: 32px;
-    --tilt: 9deg;
+    width: 44px;
+    height: 44px;
+    --tilt: 12deg;
+  }
+
+  .hero-tool-gemini svg {
+    width: 21px;
+    height: 21px;
   }
 
   .hero-tool-claude,
