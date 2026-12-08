@@ -350,7 +350,7 @@ p {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(24px, 4vh, 44px) clamp(24px, 5vw, 80px) clamp(28px, 4.8vh, 56px);
+  padding: clamp(24px, 4vh, 44px) clamp(24px, 5vw, 80px) clamp(44px, 6.8vh, 78px);
 }
 
 .hero-header-block h1 {
@@ -4167,7 +4167,7 @@ p {
   }
 
   .hero-header-block {
-    padding: 30px 24px 36px;
+    padding: 30px 24px 54px;
   }
 
   .hero-tool-badge {
@@ -4372,7 +4372,7 @@ p {
   }
 
   .hero-header-block {
-    padding: 54px 14px 48px;
+    padding: 54px 14px 74px;
   }
 
   .hero-tool-badge {
@@ -4403,7 +4403,7 @@ p {
   }
 
   .hero-tool-canva {
-    bottom: -38px;
+    bottom: -26px;
     left: 8%;
     top: auto;
     right: auto;
@@ -4418,7 +4418,7 @@ p {
   }
 
   .hero-tool-claude {
-    bottom: -90px;
+    bottom: -82px;
     left: 40%;
     top: auto;
     right: auto;
@@ -4433,7 +4433,7 @@ p {
   }
 
   .hero-tool-gemini {
-    bottom: -82px;
+    bottom: -74px;
     right: 7%;
     top: auto;
     left: auto;
@@ -4463,7 +4463,7 @@ p {
   }
 
   .hero-showcase-wrap {
-    padding-top: 100px;
+    padding-top: 108px;
   }
 
   .hero-carousel-stage {
