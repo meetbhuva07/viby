@@ -383,12 +383,25 @@ p {
   animation: heroToolFloat 5.6s ease-in-out infinite;
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
   transition: box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .hero-tool-badge:hover {
   .hero-tool-badge svg {
     filter: grayscale(1) opacity(0.55);
     transition: filter 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-tool-badge svg {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-tool-badge:hover,
+  .hero-tool-badge:focus-visible,
+  .hero-tool-badge:active {
+    background: #ffffff;
+    border-color: rgba(3, 49, 208, 0.26);
+    box-shadow: 0 12px 26px rgba(3, 49, 208, 0.14);
   }
 
   .hero-tool-badge:hover,
@@ -403,6 +416,12 @@ p {
   .hero-tool-badge:focus-visible svg,
   .hero-tool-badge:active svg {
     filter: grayscale(0) opacity(1);
+    transform: scale(1.08);
+  }
+
+  .hero-tool-badge:hover svg,
+  .hero-tool-badge:focus-visible svg,
+  .hero-tool-badge:active svg {
     transform: scale(1.08);
   }
 
@@ -4374,6 +4393,14 @@ p {
       --tilt: -11deg;
     }
 
+    .hero-tool-figma {
+      top: 4px;
+      left: 9%;
+      bottom: auto;
+      right: auto;
+      --tilt: -11deg;
+    }
+
     .hero-tool-antigravity {
       top: 0;
       left: 47%;
@@ -4382,6 +4409,14 @@ p {
       width: 34px;
       height: 34px;
       --tilt: 6deg;
+    }
+
+    .hero-tool-chatgpt {
+      top: 10px;
+      right: 10%;
+      bottom: auto;
+      left: auto;
+      --tilt: 10deg;
     }
 
     .hero-tool-chatgpt {
@@ -4394,9 +4429,29 @@ p {
       --tilt: 10deg;
     }
 
+    .hero-tool-antigravity {
+      bottom: 8px;
+      left: 10%;
+      top: auto;
+      right: auto;
+      width: 34px;
+      height: 34px;
+      --tilt: -7deg;
+    }
+
     .hero-tool-gemini {
       bottom: 6px;
       left: 9%;
+
+      .hero-tool-gemini {
+        bottom: 2px;
+        right: 9%;
+        top: auto;
+        left: auto;
+        width: 32px;
+        height: 32px;
+        --tilt: 9deg;
+      }
 
       .hero-tool-antigravity {
         bottom: 8px;
@@ -4409,6 +4464,11 @@ p {
         width: 34px;
         height: 34px;
         --tilt: -7deg;
+      }
+
+      .hero-tool-claude,
+      .hero-tool-react {
+        display: none;
       }
 
       .hero-tool-claude {
