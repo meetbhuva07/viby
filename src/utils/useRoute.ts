@@ -7,6 +7,7 @@ export type RoutePath =
   | "/ventures"
   | "/about"
   | "/work"
+  | "/gallery"
   | "/contact";
 
 function parseHash(hash: string): RoutePath {
@@ -29,6 +30,10 @@ function parseHash(hash: string): RoutePath {
     case "our-work":
     case "projects":
       return "/work";
+    case "gallery":
+    case "showcase":
+    case "visuals":
+      return "/gallery";
     case "contact":
     case "lets-talk":
       return "/contact";

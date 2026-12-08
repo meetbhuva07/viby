@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import Reveal from "./Reveal";
 import { cn } from "../utils/cn";
 
@@ -336,48 +336,51 @@ export const CATEGORIES = [
   { key: "perfumes", label: "Perfumes" },
 ] as const;
 
-// Uniform 3:4 portrait aspect ratio matching the 1st image across all gallery cards
-const UNIFORM_CARD_ASPECT = "3 / 4";
+// True Pinterest staggered aspect ratios for the full Gallery page
+const PINTEREST_ASPECTS = [
+  { css: "9 / 14", ratio: 14 / 9 },
+  { css: "1 / 1", ratio: 1.0 },
+  { css: "3 / 4", ratio: 4 / 3 },
+  { css: "2 / 3", ratio: 3 / 2 },
+  { css: "5 / 4", ratio: 4 / 5 },
+  { css: "4 / 5", ratio: 5 / 4 },
+] as const;
 
-type GalleryBatchItem = {
+type MasonryPinItem = {
   item: PhotoGalleryItem;
   globalIndex: number;
-  localIndex: number;
-  aspect: string;
+  aspectCss: string;
 };
 
 function getMasonryColumnCount(width: number) {
-  if (width >= 1100) return 4;
+  if (width >= 1320) return 5;
+  if (width >= 1024) return 4;
   if (width >= 680) return 3;
-  return 1;
+  return 2;
 }
 
-export default function ProductEditingGallery() {
+export default function ProductEditingGallery({
+  mode = "editorial",
+}: {
+  mode?: "editorial" | "board";
+}) {
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [selectedItemIndex, setSelectedItemIndex] = useState<number | null>(null);
   const [isLightboxClosing, setIsLightboxClosing] = useState<boolean>(false);
   const [columnCount, setColumnCount] = useState<number>(() =>
     typeof window !== "undefined" ? getMasonryColumnCount(window.innerWidth) : 4
   );
-  const [activeRowIndex, setActiveRowIndex] = useState<number>(0);
 
-  const runwayRef = useRef<HTMLDivElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const viewportRef = useRef<HTMLDivElement | null>(null);
-  const baseRowRef = useRef<HTMLDivElement | null>(null);
-  const activeRowRef = useRef<number>(0);
-  const pendingFractionRef = useRef<number>(0);
-  const targetURef = useRef<number>(0);
-  const currentURef = useRef<number>(0);
   const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (mode !== "board") return;
     const handleResize = () => {
       setColumnCount(getMasonryColumnCount(window.innerWidth));
     };
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [mode]);
 
   const filteredItems = useMemo(
     () =>
@@ -387,165 +390,34 @@ export default function ProductEditingGallery() {
     [activeFilter]
   );
 
-  // Split items into rows of `columnCount`, keeping the trailing row cleanly without duplicating items
-  const rows = useMemo<GalleryBatchItem[][]>(() => {
-    if (filteredItems.length === 0) return [];
-    const total = Math.max(1, Math.ceil(filteredItems.length / columnCount));
+  const editorialItems = useMemo(() => filteredItems.slice(0, 6), [filteredItems]);
+  const activeList = mode === "editorial" ? editorialItems : filteredItems;
 
-    return Array.from({ length: total }, (_, rowIdx) => {
-      const start = rowIdx * columnCount;
-      return filteredItems.slice(start, start + columnCount).map((item, colIdx) => ({
-        item,
-        globalIndex: start + colIdx,
-        localIndex: colIdx,
-        aspect: UNIFORM_CARD_ASPECT,
-      }));
-    });
-  }, [filteredItems, columnCount]);
+  // Shortest-column-first masonry distribution for the full board page
+  const columns = useMemo<MasonryPinItem[][]>(() => {
+    if (mode !== "board") return [];
+    const cols: MasonryPinItem[][] = Array.from({ length: columnCount }, () => []);
+    const colHeights = new Array<number>(columnCount).fill(0);
 
-  const totalRows = rows.length;
-  const maxStackIndex = Math.max(0, totalRows - 2);
-  const safeRowIndex = Math.min(activeRowIndex, maxStackIndex);
-
-  // Preload upcoming rows so stacking reveals zero image flash
-  useEffect(() => {
-    if (totalRows === 0) return;
-    const indicesToPreload = [safeRowIndex + 2, safeRowIndex + 3, safeRowIndex - 1].filter(
-      (idx) => idx >= 0 && idx < totalRows
-    );
-    indicesToPreload.forEach((idx) => {
-      rows[idx]?.forEach(({ item }) => {
-        const preloader = new Image();
-        preloader.src = item.image;
-        if (typeof preloader.decode === "function") {
-          preloader.decode().catch(() => {});
+    filteredItems.forEach((item, idx) => {
+      let shortestCol = 0;
+      for (let c = 1; c < columnCount; c++) {
+        if (colHeights[c] < colHeights[shortestCol]) {
+          shortestCol = c;
         }
+      }
+
+      const preset = PINTEREST_ASPECTS[(idx * 5 + shortestCol) % PINTEREST_ASPECTS.length];
+      cols[shortestCol].push({
+        item,
+        globalIndex: idx,
+        aspectCss: preset.css,
       });
+      colHeights[shortestCol] += preset.ratio + 0.16;
     });
-  }, [safeRowIndex, totalRows, rows]);
 
-  // Measure row height & gap once per layout change (no per-frame height reflows during scroll)
-  useLayoutEffect(() => {
-    const viewport = viewportRef.current;
-    const baseRow = baseRowRef.current;
-    if (!viewport || !baseRow) return;
-
-    const measure = () => {
-      const rowHeight = baseRow.offsetHeight;
-      if (rowHeight <= 0) return;
-      const verticalGap =
-        window.innerWidth <= 679
-          ? 32
-          : Math.round(Math.min(68, Math.max(44, window.innerWidth * 0.045)));
-      const stride = rowHeight + verticalGap;
-      const visibleHeight = (totalRows <= 1 ? rowHeight : rowHeight * 2 + verticalGap) + 16;
-
-      viewport.style.setProperty("--row-stride", `${stride}px`);
-      viewport.style.height = `${visibleHeight}px`;
-    };
-
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(baseRow);
-    return () => ro.disconnect();
-  }, [totalRows, columnCount, safeRowIndex]);
-
-  // Sync `--stack-f` in the exact same paint frame as `activeRowIndex` transitions
-  useLayoutEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    viewport.style.setProperty("--stack-f", String(pendingFractionRef.current));
-  }, [safeRowIndex]);
-
-  // Drive smooth GPU-only scroll stacking (`u` from `0` to `maxStackIndex`)
-  useEffect(() => {
-    if (totalRows <= 2) {
-      targetURef.current = 0;
-      currentURef.current = 0;
-      activeRowRef.current = 0;
-      pendingFractionRef.current = 0;
-      setActiveRowIndex(0);
-      if (viewportRef.current) {
-        viewportRef.current.style.setProperty("--stack-f", "0");
-      }
-      return;
-    }
-
-    let rafId = 0;
-
-    const applyStackU = (u: number) => {
-      const viewport = viewportRef.current;
-      if (!viewport) return;
-      const clampedU = Math.max(0, Math.min(maxStackIndex, u));
-      const nextK = Math.min(maxStackIndex, Math.floor(clampedU));
-      const nextF = nextK >= maxStackIndex ? 0 : clampedU - nextK;
-
-      if (nextK === activeRowRef.current) {
-        pendingFractionRef.current = nextF;
-        viewport.style.setProperty("--stack-f", String(nextF));
-      } else {
-        pendingFractionRef.current = nextF;
-        activeRowRef.current = nextK;
-        setActiveRowIndex(nextK);
-      }
-    };
-
-    const tick = () => {
-      rafId = 0;
-      const diff = targetURef.current - currentURef.current;
-
-      if (Math.abs(diff) < 0.0005) {
-        currentURef.current = targetURef.current;
-        applyStackU(currentURef.current);
-        return;
-      }
-
-      currentURef.current += diff * 0.055;
-      applyStackU(currentURef.current);
-      rafId = requestAnimationFrame(tick);
-    };
-
-    const syncTargetFromScroll = (snapImmediately = false) => {
-      const runway = runwayRef.current;
-      const stage = stageRef.current;
-      if (!runway || !stage) return;
-
-      const stickyTop = window.innerWidth <= 650 ? 74 : 76;
-      const runwayRect = runway.getBoundingClientRect();
-      const scrollableDistance = runway.offsetHeight - stage.offsetHeight;
-
-      if (scrollableDistance <= 8) {
-        targetURef.current = 0;
-      } else {
-        const scrolled = Math.max(0, stickyTop - runwayRect.top);
-        const progress = Math.min(1, scrolled / scrollableDistance);
-        targetURef.current = progress * maxStackIndex;
-      }
-
-      if (snapImmediately) {
-        currentURef.current = targetURef.current;
-        applyStackU(currentURef.current);
-        return;
-      }
-
-      if (!rafId) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-
-    const onScroll = () => syncTargetFromScroll(false);
-    const onResize = () => syncTargetFromScroll(true);
-
-    syncTargetFromScroll(true);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize, { passive: true });
-
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-    };
-  }, [totalRows, maxStackIndex]);
+    return cols;
+  }, [filteredItems, columnCount, mode]);
 
   useEffect(() => {
     return () => {
@@ -554,7 +426,7 @@ export default function ProductEditingGallery() {
     };
   }, []);
 
-  const selectedItem = selectedItemIndex !== null ? filteredItems[selectedItemIndex] : null;
+  const selectedItem = selectedItemIndex !== null ? activeList[selectedItemIndex] : null;
 
   const handleOpenLightbox = (index: number) => {
     if (closeTimerRef.current) {
@@ -588,151 +460,164 @@ export default function ProductEditingGallery() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedItemIndex, handleCloseLightbox]);
 
-  const runwayBaseVh = columnCount === 1 ? 135 : 100;
-  const perRowVh = columnCount === 1 ? 24 : columnCount === 3 ? 65 : 95;
-  const runwayStyle =
-    totalRows > 2
-      ? ({ minHeight: `calc(${runwayBaseVh}vh + ${maxStackIndex * perRowVh}vh)` } as React.CSSProperties)
-      : undefined;
-
-  const renderRowCards = (items: GalleryBatchItem[]) =>
-    items.map(({ item, globalIndex, aspect }) => (
+  const renderEditorialCard = (item: PhotoGalleryItem | undefined, idx: number, aspect: string) => {
+    if (!item) return null;
+    return (
       <div
-        key={item.id}
-        className="photo-gallery-item photo-pin-card"
-        onClick={() => handleOpenLightbox(globalIndex)}
+        key={`${activeFilter}-${item.id}`}
+        className="editorial-showcase-card"
+        style={{ aspectRatio: aspect }}
+        onClick={() => handleOpenLightbox(idx)}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            handleOpenLightbox(globalIndex);
+            handleOpenLightbox(idx);
           }
         }}
         aria-label={`View photo ${item.title}`}
       >
-        <div className="photo-gallery-img-wrapper" style={{ aspectRatio: aspect }}>
-          <img
-            src={item.image}
-            alt={item.alt}
-            className="photo-gallery-img"
-            decoding="async"
-          />
-          <div className="photo-pin-hover-overlay" aria-hidden="true">
-            <span className="photo-pin-zoom-pill">
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <polyline points="15 3 21 3 21 9" />
-                <polyline points="9 21 3 21 3 15" />
-                <line x1="21" y1="3" x2="14" y2="10" />
-                <line x1="3" y1="21" x2="10" y2="14" />
-              </svg>
-            </span>
+        <img
+          src={item.image}
+          alt={item.alt}
+          className="photo-gallery-img"
+          loading="eager"
+          decoding="async"
+        />
+        <div className="photo-pin-hover-overlay" aria-hidden="true">
+          <div className="photo-pin-meta">
+            <span className="photo-pin-brand">{item.brand}</span>
+            <span className="photo-pin-title">{item.title}</span>
           </div>
         </div>
       </div>
-    ));
-
-  const baseRow = rows[safeRowIndex];
-  const risingRow = safeRowIndex + 1 < totalRows ? rows[safeRowIndex + 1] : null;
-  const incomingRow = safeRowIndex + 2 < totalRows ? rows[safeRowIndex + 2] : null;
+    );
+  };
 
   return (
     <div className="photo-editing-section" id="photo-editing">
-      <div
-        ref={runwayRef}
-        className={cn("photo-scroll-runway", totalRows > 2 && "has-runway")}
-        style={runwayStyle}
-      >
-        <div ref={stageRef} className="photo-sticky-stage">
-          {/* Category Filter Pills */}
-          <Reveal className="product-filter-container">
-            <div className="product-filter-bar" role="tablist" aria-label="Filter photo gallery">
-              {CATEGORIES.map((cat) => {
-                const count =
-                  cat.key === "all"
-                    ? GALLERY_ITEMS.length
-                    : GALLERY_ITEMS.filter((item) => item.categoryKey === cat.key).length;
-                const isActive = activeFilter === cat.key;
-                return (
-                  <button
-                    key={cat.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => {
-                      setActiveFilter(cat.key);
-                      setSelectedItemIndex(null);
-                      setIsLightboxClosing(false);
-                      targetURef.current = 0;
-                      currentURef.current = 0;
-                      activeRowRef.current = 0;
-                      pendingFractionRef.current = 0;
-                      setActiveRowIndex(0);
-                      if (viewportRef.current) {
-                        viewportRef.current.style.setProperty("--stack-f", "0");
-                      }
-                      if (runwayRef.current) {
-                        const stickyTop = window.innerWidth <= 650 ? 74 : 76;
-                        const rect = runwayRef.current.getBoundingClientRect();
-                        if (rect.top < stickyTop) {
-                          window.scrollTo({
-                            top: rect.top + window.scrollY - stickyTop,
-                            behavior: "smooth",
-                          });
-                        }
-                      }
-                    }}
-                    className={cn("product-filter-btn", isActive && "active")}
-                  >
-                    <span>{cat.label}</span>
-                    <span className="filter-count">{count}</span>
-                  </button>
-                );
-              })}
+      {mode === "editorial" ? (
+        <div className="editorial-showcase-layout">
+          <div className="editorial-showcase-header">
+            <Reveal>
+              <span className="editorial-badge">[ COMMERCIAL VISUALS ]</span>
+              <h2>
+                AI Generated Imagery.
+                <br />
+                <span>Commercial Product Showcase.</span>
+              </h2>
+              <p className="editorial-desc">
+                A curated showcase of high-end AI product imagery, luxury product renders, and
+                hyper-realistic commercial visuals.
+              </p>
+
+              <a href="#/gallery" className="editorial-view-all-btn">
+                View All <span aria-hidden="true">→</span>
+              </a>
+            </Reveal>
+          </div>
+
+          <div className="editorial-right-gallery">
+            <div className="editorial-col editorial-col-1">
+              {renderEditorialCard(editorialItems[0], 0, "3 / 4")}
             </div>
-          </Reveal>
 
-          {/* Total 2 Rows — Row 2 stacks smoothly onto Row 1 as user scrolls */}
-          <div ref={viewportRef} className="photo-stack-viewport">
-            {baseRow && (
-              <div
-                ref={baseRowRef}
-                key={`row-${activeFilter}-${safeRowIndex}`}
-                className="photo-masonry-grid photo-stack-row photo-stack-row-base"
-              >
-                {renderRowCards(baseRow)}
-              </div>
-            )}
+            <div className="editorial-col editorial-col-2">
+              {renderEditorialCard(editorialItems[1], 1, "3 / 3.7")}
+              {renderEditorialCard(editorialItems[2], 2, "4 / 3.1")}
+            </div>
 
-            {risingRow && (
-              <div
-                key={`row-${activeFilter}-${safeRowIndex + 1}`}
-                className="photo-masonry-grid photo-stack-row photo-stack-row-rising"
-              >
-                {renderRowCards(risingRow)}
-              </div>
-            )}
+            <div className="editorial-col editorial-col-3">
+              {renderEditorialCard(editorialItems[3], 3, "3 / 4.1")}
+              {renderEditorialCard(editorialItems[4], 4, "1 / 1.02")}
+            </div>
 
-            {incomingRow && (
-              <div
-                key={`row-${activeFilter}-${safeRowIndex + 2}`}
-                className="photo-masonry-grid photo-stack-row photo-stack-row-incoming"
-              >
-                {renderRowCards(incomingRow)}
-              </div>
-            )}
+            <div className="editorial-col editorial-col-4">
+              {renderEditorialCard(editorialItems[5], 5, "2 / 3.1")}
+            </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <>
+          {/* Board Page Toolbar */}
+          <Reveal className="pinterest-toolbar">
+            <div className="product-filter-container">
+              <div className="product-filter-bar" role="tablist" aria-label="Filter photo gallery">
+                {CATEGORIES.map((cat) => {
+                  const count =
+                    cat.key === "all"
+                      ? GALLERY_ITEMS.length
+                      : GALLERY_ITEMS.filter((item) => item.categoryKey === cat.key).length;
+                  const isActive = activeFilter === cat.key;
+                  return (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => {
+                        setActiveFilter(cat.key);
+                        setSelectedItemIndex(null);
+                        setIsLightboxClosing(false);
+                      }}
+                      className={cn("product-filter-btn", isActive && "active")}
+                    >
+                      <span>{cat.label}</span>
+                      <span className="filter-count">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <span className="gallery-count-pill">{filteredItems.length} Visuals</span>
+          </Reveal>
+
+          {/* Full Pinterest Multi-Column Masonry Board */}
+          <div
+            className="photo-masonry-board"
+            style={{ "--pin-cols": columnCount } as React.CSSProperties}
+          >
+            {columns.map((colItems, colIdx) => (
+              <div key={`${activeFilter}-col-${colIdx}`} className="photo-masonry-col">
+                {colItems.map(({ item, globalIndex, aspectCss }) => (
+                  <div
+                    key={item.id}
+                    className="photo-gallery-item photo-pin-card"
+                    onClick={() => handleOpenLightbox(globalIndex)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleOpenLightbox(globalIndex);
+                      }
+                    }}
+                    aria-label={`View photo ${item.title}`}
+                  >
+                    <div className="photo-gallery-img-wrapper" style={{ aspectRatio: aspectCss }}>
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        className="photo-gallery-img"
+                        loading={globalIndex < 10 ? "eager" : "lazy"}
+                        decoding="async"
+                      />
+                      <div className="photo-pin-hover-overlay" aria-hidden="true">
+                        <div className="photo-pin-meta">
+                          <span className="photo-pin-brand">{item.brand}</span>
+                          <span className="photo-pin-title">{item.title}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
 
       {/* Single-Image Smooth Popup Box */}
       {selectedItem !== null && (
@@ -752,6 +637,11 @@ export default function ProductEditingGallery() {
               className="photo-lightbox-single-img"
               decoding="async"
             />
+
+            <div className="photo-lightbox-caption">
+              <span className="photo-lightbox-brand">{selectedItem.brand}</span>
+              <strong>{selectedItem.title}</strong>
+            </div>
 
             <button
               type="button"

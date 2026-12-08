@@ -238,7 +238,7 @@ export default function Work({
         </div>
       ) : (
         <Suspense fallback={<div className="photo-gallery-loading" style={{ minHeight: "300px" }} />}>
-          <ProductEditingGallery />
+          <ProductEditingGallery mode="board" />
         </Suspense>
       )}
 
