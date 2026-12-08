@@ -92,20 +92,18 @@ export default function Hero() {
       const isTablet = width >= 650 && width < 960;
 
       if (isMobile) {
-        const baseScale = 0.64;
-        const boostScale = 0.36; // 1.00x center hero card, ~0.71x side cards (~40% visible left & right)
-        const maxStageH = Math.min(440, Math.max(280, vh * 0.48));
-        const gap = 11;
-        // Budget: C + 0.80 * (0.712 * C) + 2*gap = width => C = (width - 2*gap) / 1.57
-        const widthBasedW = Math.min(276, Math.max(198, (width - gap * 2) / 1.57));
+        const baseScale = 0.68;
+        const boostScale = 0.32; // Center hero image spans ~80% of mobile screen width while side cards peek smoothly
+        const maxStageH = Math.min(500, Math.max(300, vh * 0.54));
+        const gap = 12;
+        const widthBasedW = Math.min(360, Math.max(248, width * 0.8));
         const heightBasedW = (maxStageH - 18) / 1.32;
-        const rawBaseW = Math.max(190, Math.min(widthBasedW, heightBasedW));
+        const rawBaseW = Math.max(220, Math.min(widthBasedW, heightBasedW));
         const baseW = Math.round(rawBaseW / 2) * 2;
         const baseH = Math.round((baseW * 1.32) / 2) * 2;
         const stageH = baseH + 18;
-        // Keeps ~40% of left & right neighbor cards peeking inside the viewport while center card rests dead-center
-        const step = Math.round(baseW * 0.74 + gap);
-        const maxPush = boostScale * baseW * 0.58;
+        const step = Math.round(baseW * 0.76 + gap);
+        const maxPush = boostScale * baseW * 0.52;
         return { baseW, baseH, stageH, baseScale, boostScale, step, maxPush, isMobile: true };
       }
 
@@ -173,8 +171,8 @@ export default function Hero() {
         const expandedX = wrappedX + pushOffset;
         const x = expandedX * splitProgress;
 
-        const maxVisibleDist = isMobile ? width * 0.58 + baseW * 0.75 : width * 0.56 + baseW;
-        const fadeStart = isMobile ? width * 0.56 : width * 0.43;
+        const maxVisibleDist = isMobile ? width * 0.6 + baseW * 0.75 : width * 0.56 + baseW;
+        const fadeStart = isMobile ? width * 0.62 : width * 0.43;
         let opacity = 1;
         if (splitProgress < 1 && Math.abs(signedIndex) > (isMobile ? 3 : 6)) {
           opacity = 0;
@@ -185,7 +183,7 @@ export default function Hero() {
         if (Math.abs(x) > maxVisibleDist) {
           opacity = 0;
         } else if (splitProgress === 1 && Math.abs(x) > fadeStart) {
-          const fadeSpan = Math.max(60, width * (isMobile ? 0.18 : 0.13));
+          const fadeSpan = Math.max(70, width * (isMobile ? 0.2 : 0.13));
           opacity = Math.max(0, Math.min(1, 1 - (Math.abs(x) - fadeStart) / fadeSpan));
         }
 
@@ -200,7 +198,7 @@ export default function Hero() {
         }
 
         const absU = Math.abs(targetU);
-        const bell = Math.exp(-(absU * absU) / (isMobile ? 0.62 : 3.4));
+        const bell = Math.exp(-(absU * absU) / (isMobile ? 0.58 : 3.4));
         const restScale = baseScale + boostScale * bell;
         const splitScaleFactor =
           splitProgress < 1
@@ -280,6 +278,85 @@ export default function Hero() {
   return (
     <section className="hero hero-centered" id="home">
       <div className="hero-header-block">
+        <div className="hero-tools-field" aria-label="AI and design tools we build with">
+          {/* Figma */}
+          <span className="hero-tool-badge hero-tool-figma" title="Figma">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="#0ACF83" d="M8.5 21a3.5 3.5 0 0 0 3.5-3.5V14H8.5a3.5 3.5 0 0 0 0 7Z" />
+              <path fill="#A259FF" d="M5 10.5A3.5 3.5 0 0 1 8.5 7H12v7H8.5A3.5 3.5 0 0 1 5 10.5Z" />
+              <path fill="#F24E1E" d="M5 3.5A3.5 3.5 0 0 1 8.5 0H12v7H8.5A3.5 3.5 0 0 1 5 3.5Z" />
+              <path fill="#FF7262" d="M12 0h3.5a3.5 3.5 0 1 1 0 7H12V0Z" />
+              <path fill="#1ABCFE" d="M19 10.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" />
+            </svg>
+          </span>
+
+          {/* ChatGPT / OpenAI */}
+          <span className="hero-tool-badge hero-tool-chatgpt" title="ChatGPT">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                fill="#10A37F"
+                d="M21.2 10.1a5.2 5.2 0 0 0-.45-4.27 5.28 5.28 0 0 0-5.68-2.53A5.2 5.2 0 0 0 11.15 1.5a5.28 5.28 0 0 0-5.04 3.65 5.2 5.2 0 0 0-3.48 2.52 5.28 5.28 0 0 0 .65 6.19 5.2 5.2 0 0 0 .45 4.27 5.28 5.28 0 0 0 5.68 2.53 5.2 5.2 0 0 0 3.92 1.8 5.28 5.28 0 0 0 5.04-3.65 5.2 5.2 0 0 0 3.48-2.52 5.28 5.28 0 0 0-.65-6.19Zm-7.87 10.95a3.9 3.9 0 0 1-2.51-.9l.13-.07 4.16-2.4a.68.68 0 0 0 .34-.59v-5.86l1.76 1.02a.06.06 0 0 1 .03.05v4.85a3.93 3.93 0 0 1-3.91 3.9Zm-8.44-3.6a3.9 3.9 0 0 1-.47-2.63l.12.08 4.17 2.4a.68.68 0 0 0 .68 0l5.08-2.93v2.03a.06.06 0 0 1-.02.05l-4.21 2.43a3.93 3.93 0 0 1-5.35-1.43Zm-1.1-9.1A3.9 3.9 0 0 1 5.83 6.6v4.97a.68.68 0 0 0 .34.59l5.08 2.93-1.76 1.01a.06.06 0 0 1-.06 0L5.23 13.7a3.93 3.93 0 0 1-1.44-5.35Zm14.43 3.36-5.08-2.93 1.76-1.02a.06.06 0 0 1 .06 0l4.2 2.43a3.92 3.92 0 0 1-.61 7.08v-4.97a.68.68 0 0 0-.33-.59Zm1.75-2.64-.12-.08-4.17-2.4a.68.68 0 0 0-.68 0L9.81 9.52V7.49a.06.06 0 0 1 .02-.05l4.21-2.43a3.92 3.92 0 0 1 5.83 4.06ZM8.98 12.7l-1.76-1.02a.06.06 0 0 1-.03-.05V6.78a3.92 3.92 0 0 1 6.43-3l-.13.07-4.16 2.4a.68.68 0 0 0-.34.59l-.01 5.86Zm.95-2.06 2.26-1.3 2.26 1.3v2.6l-2.26 1.3-2.26-1.3v-2.6Z"
+              />
+            </svg>
+          </span>
+
+          {/* Antigravity */}
+          <span className="hero-tool-badge hero-tool-antigravity" title="Antigravity">
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <defs>
+                <linearGradient id="ag-grad" x1="4" y1="20" x2="20" y2="4" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#0331D0" />
+                  <stop offset="55%" stopColor="#3B82F6" />
+                  <stop offset="100%" stopColor="#22C55E" />
+                </linearGradient>
+              </defs>
+              <path
+                fill="url(#ag-grad)"
+                d="M12 3.2c-.8 0-1.45.48-1.85 1.25L4.3 18.1c-.45 1.03.32 2.02 1.33 1.72 1.85-.55 3.32-1.7 4.46-3.15.65-.83 1.27-1.72 1.91-1.72s1.26.89 1.91 1.72c1.14 1.45 2.61 2.6 4.46 3.15 1.01.3 1.78-.69 1.33-1.72L13.85 4.45C13.45 3.68 12.8 3.2 12 3.2Zm0 4.6 2.35 5.3a3.7 3.7 0 0 0-4.7 0L12 7.8Z"
+              />
+            </svg>
+          </span>
+
+          {/* Gemini */}
+          <span className="hero-tool-badge hero-tool-gemini" title="Gemini">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <defs>
+                <linearGradient id="gem-grad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#4285F4" />
+                  <stop offset="50%" stopColor="#9B72CB" />
+                  <stop offset="100%" stopColor="#D96570" />
+                </linearGradient>
+              </defs>
+              <path
+                fill="url(#gem-grad)"
+                d="M12 2c.35 5.2 4.8 9.65 10 10-5.2.35-9.65 4.8-10 10-.35-5.2-4.8-9.65-10-10 5.2-.35 9.65-4.8 10-10Z"
+              />
+            </svg>
+          </span>
+
+          {/* Claude */}
+          <span className="hero-tool-badge hero-tool-claude" title="Claude">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path
+                fill="#D97757"
+                d="M12 2.5 13.45 9l5.8-3.25-3.25 5.8 6.5 1.45-6.5 1.45 3.25 5.8-5.8-3.25L12 23.5l-1.45-6.5-5.8 3.25 3.25-5.8-6.5-1.45 6.5-1.45-3.25-5.8 5.8 3.25L12 2.5Z"
+              />
+            </svg>
+          </span>
+
+          {/* React */}
+          <span className="hero-tool-badge hero-tool-react" title="React">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="12" cy="12" r="2.1" fill="#0EA5E9" />
+              <g fill="none" stroke="#0EA5E9" strokeWidth="1.45">
+                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" />
+                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" />
+                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" />
+              </g>
+            </svg>
+          </span>
+        </div>
+
         <Reveal>
           <h1>
             <span className="hero-line-top">Building with</span>
