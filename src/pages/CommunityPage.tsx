@@ -55,33 +55,6 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
   },
 ];
 
-const FEATURE_PILLARS = [
-  {
-    num: "01",
-    id: "jobs",
-    title: "Job Opportunities",
-    desc: "Get early WhatsApp alerts for startup roles, paid internships, and vetted freelance gigs before they reach public boards.",
-  },
-  {
-    num: "02",
-    id: "funding",
-    title: "Startup Funding",
-    desc: "Discover active angel circles, government grants, demo days, and direct pitch feedback from experienced operators.",
-  },
-  {
-    num: "03",
-    id: "helping",
-    title: "Helping & Debugging",
-    desc: "Stuck on code, product design, AI workflows, or pricing? Ask the community and get practical answers fast.",
-  },
-  {
-    num: "04",
-    id: "networking",
-    title: "Networking & Extra",
-    desc: "Attend Navsari & Surat meetups, meet co-founders, unlock curated AI templates, and join weekly live AMAs.",
-  },
-];
-
 const TICKER_ITEMS = [
   "JOB OPPORTUNITIES",
   "STARTUP FUNDING",
@@ -91,40 +64,6 @@ const TICKER_ITEMS = [
   "AI WORKFLOWS",
   "LIVE AMAS & EVENTS",
 ];
-
-function FeatureIcon({ id }: { id: string }) {
-  switch (id) {
-    case "jobs":
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" strokeWidth="1.9" />
-          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" strokeWidth="1.9" />
-          <path d="M3 12h18" stroke="currentColor" strokeWidth="1.7" />
-        </svg>
-      );
-    case "funding":
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 3v18M16.5 7.5a4 4 0 0 0-4-2.5H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H9.5a4 4 0 0 1-3.5-2" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "helping":
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    default:
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="7" r="3" stroke="currentColor" strokeWidth="1.9" />
-          <circle cx="5.5" cy="17.5" r="2.5" stroke="currentColor" strokeWidth="1.9" />
-          <circle cx="18.5" cy="17.5" r="2.5" stroke="currentColor" strokeWidth="1.9" />
-          <path d="M10.2 9.4 7 15.2M13.8 9.4l3.2 5.8M8 17.5h8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-      );
-  }
-}
 
 export default function CommunityPage() {
   const [selectedRoomId, setSelectedRoomId] = useState<string>("all");
@@ -649,114 +588,305 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* 2. 4-Column Feature Grid */}
-      <section className="section comm-features-section">
-        <Reveal>
-          <span className="section-label">WHAT&rsquo;S INSIDE</span>
-          <h2 className="comm-section-heading">
-            Built around real <span>value</span>
-            <br />
-            for every builder.
-          </h2>
-        </Reveal>
-
-        <div className="comm-features-grid">
-          {FEATURE_PILLARS.map((item, idx) => (
-            <Reveal
-              key={item.id}
-              delay={(idx % 3) as 0 | 1 | 2}
-              className="comm-feature-card"
-            >
-              <div className="comm-feature-top">
-                <span className="comm-feature-icon-wrap">
-                  <FeatureIcon id={item.id} />
-                </span>
-                <span className="comm-feature-num">{item.num}</span>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. Viby Blue-Soft Highlight Banner */}
-      <section className="section comm-highlight-section">
-        <Reveal className="comm-highlight-banner">
-          <div className="comm-highlight-copy">
-            <span className="section-label">CURATED ROOMS</span>
-            <h2>
-              Be the <span>first-in</span> on high-signal WhatsApp rooms.
-            </h2>
-            <p>
-              Whether you&rsquo;re hiring talent, raising early capital, asking for quick help, or
-              expanding your circle — tap any room below to scan its QR code right away.
-            </p>
-            <div className="comm-room-pills">
-              {WHATSAPP_ROOMS.map((room) => (
-                <button
-                  key={room.id}
-                  type="button"
-                  className={cn("comm-room-pill-btn", room.id === selectedRoomId && "active")}
-                  onClick={() => scrollToQr(room.id)}
-                >
-                  {room.chip}
-                </button>
-              ))}
+      {/* 2. Three-Card Community Insights & Hub Bento Grid */}
+      <section className="comm-peek-section">
+        <div className="comm-peek-container">
+          {/* Wide Full-Width Top Bento Card */}
+          <Reveal className="comm-peek-wide">
+            <div className="comm-peek-copy">
+              <h2>Take a peek around.</h2>
+              <p>
+                Peruse live activity from job boards, startup funding threads, and peer help rooms
+                to see how builders learn, ship, and grow together.
+              </p>
+              <button
+                type="button"
+                className="comm-dual-link"
+                onClick={() => scrollToQr("all")}
+              >
+                Explore All Rooms <span aria-hidden="true">···</span>
+              </button>
             </div>
-          </div>
 
-          <div className="comm-highlight-art" aria-hidden="true">
-            <svg viewBox="0 0 340 240" fill="none" className="comm-banner-svg">
-              <rect
-                x="56"
-                y="34"
-                width="216"
-                height="168"
-                rx="14"
-                fill="#ffffff"
-                stroke="#0331d0"
-                strokeWidth="2.2"
-              />
-              {/* Floating community cards */}
-              <g transform="translate(22 20) rotate(-10)">
-                <rect x="0" y="0" width="44" height="34" rx="8" fill="#0331d0" />
-                <path d="M12 17h20M12 11h12" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
-              </g>
-              <g transform="translate(242 32) rotate(10)">
-                <rect x="0" y="0" width="42" height="52" rx="8" fill="#ffffff" stroke="#111111" strokeWidth="2" />
-                <rect x="7" y="9" width="28" height="32" rx="4" fill="#eef2ff" stroke="#0331d0" strokeWidth="1.5" />
-              </g>
-              <g transform="translate(26 142) rotate(-14)">
-                <rect x="0" y="0" width="38" height="38" rx="19" fill="#ffffff" stroke="#0331d0" strokeWidth="2" />
-                <path d="M19 11v16M13 19h12" stroke="#0331d0" strokeWidth="2.2" strokeLinecap="round" />
-              </g>
-              <g transform="translate(244 136) rotate(12)">
-                <rect x="0" y="0" width="46" height="38" rx="9" fill="#111111" />
-                <path d="M12 19h22M12 13h14" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
-              </g>
-              {/* Center builder character */}
-              <path
-                d="M114 202c6-42 26-66 56-66s48 24 54 66"
-                fill="#ffffff"
-                stroke="#111111"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-              <circle cx="170" cy="96" r="24" fill="#ffffff" stroke="#111111" strokeWidth="2.4" />
-              <path
-                d="M145 92c4-22 44-24 50 0 4 14 2 28-6 31-5-13-29-18-44-31Z"
-                fill="#111111"
-              />
-              <path
-                d="M118 158h66l-10 42h-46l-10-42Z"
-                fill="#eef2ff"
-                stroke="#0331d0"
-                strokeWidth="2.2"
-              />
-            </svg>
+            <div className="comm-peek-visual" aria-hidden="true">
+              {/* Vertical dashed lines + black sweeping bezier curve */}
+              <svg
+                viewBox="0 0 560 280"
+                fill="none"
+                preserveAspectRatio="none"
+                className="comm-peek-curve-svg"
+              >
+                <line x1="120" y1="0" x2="120" y2="280" stroke="rgba(17,17,17,0.16)" strokeWidth="1" strokeDasharray="2 3" />
+                <line x1="280" y1="0" x2="280" y2="280" stroke="rgba(17,17,17,0.16)" strokeWidth="1" strokeDasharray="2 3" />
+                <line x1="440" y1="0" x2="440" y2="280" stroke="rgba(17,17,17,0.16)" strokeWidth="1" strokeDasharray="2 3" />
+                <path
+                  d="M42 280 C92 178, 175 170, 212 195 C255 224, 286 155, 342 152 C408 148, 466 196, 514 82"
+                  stroke="#111111"
+                  strokeWidth="4.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              {/* Floating # Badges & Soft Nodes */}
+              <span className="comm-float-hash hash-top">#</span>
+              <span className="comm-float-hash hash-btm">#</span>
+
+              {/* Card A: Top Center-Left (550 New Members) */}
+              <div className="comm-peek-node node-members">
+                <span className="comm-node-label">New members</span>
+                <div className="comm-node-big">
+                  <strong>550</strong>
+                  <svg width="22" height="14" viewBox="0 0 22 14" fill="none">
+                    <path
+                      d="M1 12L7 6.5L11.5 9.5L20.5 1.5M20.5 1.5H16M20.5 1.5V6"
+                      stroke="#0331d0"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div className="comm-node-avatars">
+                  <span className="comm-n-av ring-blue"><img src={member2Img} alt="" /></span>
+                  <span className="comm-n-av ring-soft"><img src={member3Img} alt="" /></span>
+                  <span className="comm-n-av ring-periwinkle"><img src={member1Img} alt="" /></span>
+                  <span className="comm-n-av ring-soft"><img src={member2Img} alt="" /></span>
+                </div>
+              </div>
+
+              {/* Card B: Bottom-Left (+8,173 New Messages) */}
+              <div className="comm-peek-node node-messages">
+                <div className="comm-node-top-row">
+                  <span className="comm-node-ico ico-blue">W</span>
+                  <div className="comm-node-skels">
+                    <span className="comm-skel comm-skel-md" />
+                    <span className="comm-skel comm-skel-sm" />
+                  </div>
+                </div>
+                <span className="comm-node-label">New messages</span>
+                <strong className="comm-node-mid">+8,173</strong>
+              </div>
+
+              {/* Small Floating Rocket/Spark Badge */}
+              <span className="comm-float-circle circle-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h14M12 5l7 7-7 7" stroke="#111111" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+
+              {/* Card C: Center-Right (305 Job placements / 1.2K Active) */}
+              <div className="comm-peek-node node-enroll">
+                <div className="comm-node-split">
+                  <span className="comm-node-ico ico-wa">J:</span>
+                  <div>
+                    <span className="comm-node-label">Job referrals</span>
+                    <strong className="comm-node-sm-val">305</strong>
+                    <span className="comm-node-label">Active builders</span>
+                    <strong className="comm-node-sm-val">1.2K</strong>
+                  </div>
+                </div>
+              </div>
+
+              {/* Small Floating Bolt Badge */}
+              <span className="comm-float-circle circle-right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z" stroke="#0331d0" strokeWidth="2" strokeLinejoin="round" fill="#ffffff" />
+                </svg>
+              </span>
+
+              {/* Card D: Top-Right (+291 New Builders) */}
+              <div className="comm-peek-node node-discord">
+                <div className="comm-node-split">
+                  <span className="comm-node-ico ico-indigo">₹</span>
+                  <div>
+                    <span className="comm-node-label">Funding leads</span>
+                    <strong className="comm-node-sm-val">+291</strong>
+                    <span className="comm-skel comm-skel-sm" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Two Equal-Width Bottom Bento Cards */}
+          <div className="comm-peek-bottom-grid">
+            {/* Bottom-Left Card: Gather Everything Under One Roof */}
+            <Reveal className="comm-peek-half">
+              <div className="comm-roof-ui">
+                <div className="comm-roof-card">
+                  <div className="comm-roof-icons" aria-hidden="true">
+                    <span className="comm-roof-badge badge-dark">#</span>
+                    <span className="comm-roof-badge badge-indigo is-selected">W</span>
+                    <span className="comm-roof-badge badge-blue">J:</span>
+                    <span className="comm-roof-badge badge-periwinkle">C</span>
+                    <span className="comm-roof-badge badge-dark">₹</span>
+                    <span className="comm-roof-badge badge-ghost" />
+                    <span className="comm-roof-badge badge-ghost" />
+                  </div>
+
+                  <div className="comm-roof-profile">
+                    <div className="comm-roof-person">
+                      <img src={member2Img} alt="" />
+                      <div>
+                        <span>Name</span>
+                        <strong>Diya Patel</strong>
+                      </div>
+                    </div>
+                    <div>
+                      <span>Messages</span>
+                      <strong>9,127</strong>
+                    </div>
+                    <div>
+                      <span>Helpful</span>
+                      <strong>872 👍 🚀 ⚡</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="comm-roof-engage">
+                  <div className="comm-roof-skel-col" aria-hidden="true">
+                    <span className="comm-skel comm-skel-md" />
+                    <span className="comm-skel comm-skel-sm" />
+                  </div>
+                  <div className="comm-engage-center">
+                    <span>Engagement</span>
+                    <strong>
+                      High{" "}
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none">
+                        <path d="M1 10L6 5.5L10 8L16.5 1.5M16.5 1.5H13M16.5 1.5V5" stroke="#0331d0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </strong>
+                  </div>
+                  <div className="comm-roof-skel-col align-right" aria-hidden="true">
+                    <span className="comm-skel comm-skel-lg" />
+                    <span className="comm-skel comm-skel-md" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="comm-peek-copy-sm">
+                <h3>Gather everything you need under one roof.</h3>
+                <p>
+                  Access job alerts, startup funding updates, tech troubleshooting, and peer
+                  profiles cleanly in one curated WhatsApp network.
+                </p>
+                <button
+                  type="button"
+                  className="comm-dual-link"
+                  onClick={() => scrollToQr("all")}
+                >
+                  Open Hub QR <span aria-hidden="true">···</span>
+                </button>
+              </div>
+            </Reveal>
+
+            {/* Bottom-Right Card: Declunkify / Zero Noise */}
+            <Reveal delay={1} className="comm-peek-half">
+              <div className="comm-peek-copy-sm">
+                <h3>Zero noise. Pure signal.</h3>
+                <p>
+                  Skip cluttered group chats. Track real opportunities across jobs, funding,
+                  mentorship, and builder networking effortlessly.
+                </p>
+                <button
+                  type="button"
+                  className="comm-dual-link"
+                  onClick={() => scrollToQr("networking")}
+                >
+                  Join Networking <span aria-hidden="true">···</span>
+                </button>
+              </div>
+
+              <div className="comm-declunk-grid">
+                {/* Left Column: Most Active */}
+                <div className="comm-declunk-card">
+                  <div className="comm-declunk-tabs">
+                    <span className="is-active">Most Active</span>
+                    <span className="comm-skel comm-skel-sm" aria-hidden="true" />
+                  </div>
+
+                  <div className="comm-active-list">
+                    <div className="comm-active-row">
+                      <span className="comm-act-av ring-soft">
+                        <img src={member1Img} alt="" />
+                      </span>
+                      <div>
+                        <strong>Het Chag</strong>
+                        <span className="comm-skel comm-skel-md" aria-hidden="true" />
+                      </div>
+                    </div>
+
+                    <div className="comm-active-row">
+                      <span className="comm-act-av ring-blue">
+                        <img src={member3Img} alt="" />
+                      </span>
+                      <div>
+                        <strong>Rohan Desai</strong>
+                        <span className="comm-act-role">AI &amp; Full-Stack</span>
+                      </div>
+                    </div>
+
+                    <div className="comm-active-row">
+                      <span className="comm-act-av ring-soft">
+                        <img src={member2Img} alt="" />
+                      </span>
+                      <div>
+                        <span className="comm-skel comm-skel-md" aria-hidden="true" />
+                        <span className="comm-act-role">Creative &amp; UI/UX</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column: Popular Days + Growth Chart */}
+                <div className="comm-declunk-stack">
+                  <div className="comm-declunk-card">
+                    <span className="comm-declunk-label">Popular Days</span>
+                    <div className="comm-bars-row" aria-hidden="true">
+                      <span style={{ height: "28%" }} />
+                      <span style={{ height: "42%" }} />
+                      <span style={{ height: "38%" }} />
+                      <span style={{ height: "62%" }} />
+                      <span className="is-peak" style={{ height: "94%" }} />
+                      <span style={{ height: "68%" }} />
+                      <span style={{ height: "24%" }} />
+                    </div>
+                  </div>
+
+                  <div className="comm-declunk-card">
+                    <span className="comm-declunk-label">New Builders Weekly</span>
+                    <div className="comm-growth-val">
+                      <strong>+1.2K</strong>
+                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none">
+                        <path d="M1 10L6 5.5L10 8L16.5 1.5M16.5 1.5H13M16.5 1.5V5" stroke="#0331d0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+                    <svg viewBox="0 0 180 46" fill="none" className="comm-spark-svg" aria-hidden="true">
+                      <line x1="25" y1="0" x2="25" y2="46" stroke="#eceff4" strokeWidth="1" />
+                      <line x1="65" y1="0" x2="65" y2="46" stroke="#eceff4" strokeWidth="1" />
+                      <line x1="105" y1="0" x2="105" y2="46" stroke="#eceff4" strokeWidth="1" />
+                      <line x1="145" y1="0" x2="145" y2="46" stroke="#eceff4" strokeWidth="1" />
+                      <path
+                        d="M2 40 L28 32 L54 37 L82 22 L106 28 L132 18 L156 26 L178 14"
+                        stroke="#c7d6ff"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M2 36 L26 24 L52 33 L78 16 L104 26 L130 12 L154 20 L178 4"
+                        stroke="#0331d0"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* 4. Bottom Patterned Discovery + React QR Code Join Section */}
