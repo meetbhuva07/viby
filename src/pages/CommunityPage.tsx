@@ -889,6 +889,310 @@ export default function CommunityPage() {
         </div>
       </section>
 
+      {/* 3. Staggered Pastel-Blue Builder Testimonials Section */}
+      <section className="comm-love-section">
+        <div className="comm-love-scallop" aria-hidden="true" />
+
+        <div className="comm-love-inner">
+          {/* Top Row: Mega Heading (2 cols) + Card 1 (Right Col) */}
+          <div className="comm-love-top-grid">
+            <Reveal className="comm-love-heading-wrap">
+              <h2 className="comm-love-heading">
+                <span className="comm-love-line-1">Our</span>
+                <span className="comm-love-line-2">members</span>
+                <span className="comm-love-line-3">
+                  l
+                  <span className="comm-love-badge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 20.5s-6.5-4.35-8.5-8.2C1.9 9.2 3.7 5.5 7.2 5.5c2 0 3.5 1.1 4.8 2.6 1.3-1.5 2.8-2.6 4.8-2.6 3.5 0 5.3 3.7 3.7 6.8-2 3.85-8.5 8.2-8.5 8.2Z"
+                        fill="#0331d0"
+                        stroke="#ffffff"
+                        strokeWidth="1.5"
+                      />
+                    </svg>
+                  </span>
+                  ve us.
+                </span>
+              </h2>
+            </Reveal>
+
+            <Reveal delay={1} className="comm-love-card">
+              <div className="comm-love-author">
+                <span className="comm-love-av">
+                  <img src={member2Img} alt="" />
+                </span>
+                <div>
+                  <strong>Diya Patel</strong>
+                  <span>Creative &amp; UI/UX Lead · Viby</span>
+                </div>
+              </div>
+              <p>
+                Viby Community is built around real builder connection — it helps interns land paid
+                gigs faster while growing meaningful mentorship and peer energy every day.
+              </p>
+            </Reveal>
+          </div>
+
+          {/* Lower Row: 3 Staggered Columns */}
+          <div className="comm-love-bottom-grid">
+            {/* Column 1: 2 Stacked Cards */}
+            <div className="comm-love-col-left">
+              <Reveal className="comm-love-card">
+                <div className="comm-love-author">
+                  <span className="comm-love-av">
+                    <img src={member3Img} alt="" />
+                  </span>
+                  <div>
+                    <strong>Kavya Shah</strong>
+                    <span>Brand Strategist · Kizzo</span>
+                  </div>
+                </div>
+                <p>
+                  A high-signal WhatsApp circle run by driven builders.{" "}
+                  <button
+                    type="button"
+                    className="comm-love-inline-link"
+                    onClick={() => scrollToQr("jobs")}
+                  >
+                    Explore Jobs
+                  </button>
+                </p>
+              </Reveal>
+
+              <Reveal delay={1} className="comm-love-card">
+                <div className="comm-love-author">
+                  <span className="comm-love-av">
+                    <img src={member1Img} alt="" />
+                  </span>
+                  <div>
+                    <strong>Yash Solanki</strong>
+                    <span>Founder · D2C Ventures</span>
+                  </div>
+                </div>
+                <p>
+                  Viby helps me meet vetted developers, designers, and early hires straight inside
+                  one active circle — the team energy is INCREDIBLE!
+                </p>
+              </Reveal>
+            </div>
+
+            {/* Column 2: Middle Staggered Card */}
+            <div className="comm-love-col-mid">
+              <Reveal delay={1} className="comm-love-card">
+                <div className="comm-love-author">
+                  <span className="comm-love-av">
+                    <img src={member3Img} alt="" />
+                  </span>
+                  <div>
+                    <strong>Rohan Desai</strong>
+                    <span>AI &amp; Full-Stack Lead · Aijamin</span>
+                  </div>
+                </div>
+                <p>
+                  The peer helping room unblocks tough React bugs and AI workflows in minutes
+                  instead of days.
+                </p>
+              </Reveal>
+            </div>
+
+            {/* Column 3: Right Staggered Card */}
+            <div className="comm-love-col-right">
+              <Reveal delay={2} className="comm-love-card">
+                <div className="comm-love-author">
+                  <span className="comm-love-av">
+                    <img src={member2Img} alt="" />
+                  </span>
+                  <div>
+                    <strong>Meera Joshi</strong>
+                    <span>Product Mentor · Viby Academy</span>
+                  </div>
+                </div>
+                <p>
+                  Our cohort members got connected to 50+ warm founder intros in weeks.{" "}
+                  <button
+                    type="button"
+                    className="comm-love-inline-link"
+                    onClick={() => scrollToQr("funding")}
+                  >
+                    Join Circle
+                  </button>
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3.5 Integrations Dark Bento Block */}
+      <section className="comm-int-section">
+        <div className="comm-int-ticker" aria-hidden="true">
+          <div className="comm-ticker-track">
+            {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
+              <span key={`int-${item}-${idx}`} className="comm-int-ticker-item">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="comm-int-stage">
+          <div className="comm-int-box-wrap">
+            <Reveal className="comm-int-box">
+              <div className="comm-int-header">
+                <h2>
+                  <span className="comm-word-periwinkle">Integrations</span>
+                  <br />
+                  We&rsquo;ve got &rsquo;em
+                </h2>
+                <p>
+                  Don&rsquo;t worry, we connect smoothly with the tools and platforms builders are
+                  already using.
+                </p>
+              </div>
+
+              <div className="comm-int-grid">
+                {/* 1. Notion */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile tile-navy">
+                    <span className="comm-int-wordmark ls-wide">NOTION</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Notion</strong>
+                    <span>Funding Lists &amp; Playbooks</span>
+                  </div>
+                </div>
+
+                {/* 2. WhatsApp */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile tile-emerald">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M12 21c4.97 0 9-3.82 9-8.5S16.97 4 12 4 3 7.82 3 12.5c0 1.98.72 3.8 1.93 5.24L4 21l3.6-.88c1.32.57 2.82.88 4.4.88Z"
+                        stroke="#ffffff"
+                        strokeWidth="2.1"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="comm-int-wordmark">WhatsApp</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>WhatsApp</strong>
+                    <span>Daily Builder Rooms</span>
+                  </div>
+                </div>
+
+                {/* 3. Google */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile tile-light">
+                    <span className="comm-google-word" aria-label="Google">
+                      <span className="g-blue">G</span>
+                      <span className="g-red">o</span>
+                      <span className="g-yellow">o</span>
+                      <span className="g-blue">g</span>
+                      <span className="g-green">l</span>
+                      <span className="g-red">e</span>
+                    </span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Google Workspace</strong>
+                    <span>Live Meets &amp; Docs</span>
+                  </div>
+                </div>
+
+                {/* 4. LinkedIn */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile tile-periwinkle">
+                    <span className="comm-int-wordmark lg">LinkedIn</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>LinkedIn</strong>
+                    <span>Hiring &amp; Warm Intros</span>
+                  </div>
+                </div>
+
+                {/* 5. Figma */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile tile-viby">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="6" y="3" width="6" height="6" rx="3" fill="#ffffff" />
+                      <rect x="12" y="3" width="6" height="6" rx="3" fill="#c7d6ff" />
+                      <rect x="6" y="9" width="6" height="6" rx="3" fill="#c7d6ff" />
+                      <circle cx="15" cy="12" r="3" fill="#ffffff" />
+                      <path d="M6 18a3 3 0 0 1 3-3h3v3a3 3 0 0 1-6 0Z" fill="#ffffff" />
+                    </svg>
+                    <span className="comm-int-wordmark">Figma</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Figma</strong>
+                    <span>UI Critiques &amp; Kits</span>
+                  </div>
+                </div>
+
+                {/* 6. Slack */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile tile-plum">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="4" y="10" width="5" height="2.4" rx="1.2" fill="#36c5f0" />
+                      <rect x="10" y="4" width="2.4" height="5" rx="1.2" fill="#2eb67d" />
+                      <rect x="15" y="11.6" width="5" height="2.4" rx="1.2" fill="#e01e5a" />
+                      <rect x="11.6" y="15" width="2.4" height="5" rx="1.2" fill="#ecb22e" />
+                    </svg>
+                    <span className="comm-int-wordmark">slack</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Slack</strong>
+                    <span>Async Dev Channels</span>
+                  </div>
+                </div>
+
+                {/* 7. GitHub */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile tile-teal">
+                    <span className="comm-int-wordmark mono">github:live</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>GitHub</strong>
+                    <span>Open Source &amp; Demos</span>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Bottom Cascading Dots Transition */}
+            <div className="comm-dots-strip comm-dots-int" aria-hidden="true">
+              <svg viewBox="0 0 1200 105" preserveAspectRatio="none" className="comm-dots-svg">
+                {Array.from({ length: 44 }).map((_, col) =>
+                  Array.from({ length: 4 }).map((__, row) => {
+                    const show =
+                      row < 2 ||
+                      (row === 2 && (col % 4 !== 2 || (col >= 9 && col <= 13))) ||
+                      (row === 3 && (col === 9 || col === 10 || col === 24 || col === 38));
+                    if (!show) return null;
+                    const isSoftBlue = (col + row) % 6 === 0;
+                    const isPeriwinkle = (col * 3 + row) % 10 === 0;
+                    const fill = isSoftBlue
+                      ? "#7ea3ff"
+                      : isPeriwinkle
+                        ? "#c7d6ff"
+                        : "#000000";
+                    return (
+                      <circle
+                        key={`int-dot-${col}-${row}`}
+                        cx={14 + col * 27}
+                        cy={12 + row * 24}
+                        r={9.5}
+                        fill={fill}
+                      />
+                    );
+                  }),
+                )}
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 4. Bottom Patterned Discovery + React QR Code Join Section */}
       <section id="community-qr-join" className="section comm-qr-section">
         <div className="comm-qr-bg-grid" aria-hidden="true">
