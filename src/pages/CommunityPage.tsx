@@ -1268,6 +1268,118 @@ export default function CommunityPage() {
           </div>
         </Reveal>
       </section>
+
+      {/* 5. Closing Dark CTA Section with Circle-Mosaic Portrait Strip */}
+      <section className="comm-burbs-section">
+        <div className="comm-burbs-card">
+          <div className="comm-burbs-top">
+            <h2 className="comm-burbs-title">
+              Join us
+              <br />
+              in the
+              <br />
+              <span className="comm-word-periwinkle">&rsquo;viby</span>
+            </h2>
+
+            <div className="comm-burbs-copy">
+              <p>
+                We connect ambitious builders across jobs, startup funding, and fast peer help—so
+                you always have the space and network to grow further.
+              </p>
+
+              <a
+                href={activeRoom.inviteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="comm-bento-cta-pill comm-burbs-btn"
+              >
+                JOIN WHATSAPP COMMUNITY <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="comm-mosaic-strip" aria-hidden="true">
+            <svg
+              viewBox="0 0 1120 144"
+              preserveAspectRatio="xMidYMid slice"
+              className="comm-mosaic-svg"
+            >
+              <defs>
+                <pattern
+                  id="comm-mosaic-pattern"
+                  width="36"
+                  height="36"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="18" cy="18" r="17.4" fill="#ffffff" />
+                </pattern>
+                <mask id="comm-mosaic-mask">
+                  <rect width="1120" height="144" fill="#000000" />
+                  <rect width="1120" height="144" fill="url(#comm-mosaic-pattern)" />
+                </mask>
+              </defs>
+
+              <g mask="url(#comm-mosaic-mask)">
+                <rect width="1120" height="144" fill="#c7d6ff" />
+                <image
+                  href={member2Img}
+                  x="0"
+                  y="0"
+                  width="190"
+                  height="160"
+                  preserveAspectRatio="xMidYMin slice"
+                  style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
+                />
+                <image
+                  href={member1Img}
+                  x="186"
+                  y="0"
+                  width="190"
+                  height="160"
+                  preserveAspectRatio="xMidYMin slice"
+                  style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
+                />
+                <image
+                  href={member3Img}
+                  x="372"
+                  y="0"
+                  width="190"
+                  height="160"
+                  preserveAspectRatio="xMidYMin slice"
+                  style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
+                />
+                <image
+                  href={member2Img}
+                  x="558"
+                  y="0"
+                  width="190"
+                  height="160"
+                  preserveAspectRatio="xMidYMin slice"
+                  style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
+                />
+                <image
+                  href={member1Img}
+                  x="744"
+                  y="0"
+                  width="190"
+                  height="160"
+                  preserveAspectRatio="xMidYMin slice"
+                  style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
+                />
+                <image
+                  href={member3Img}
+                  x="930"
+                  y="0"
+                  width="190"
+                  height="160"
+                  preserveAspectRatio="xMidYMin slice"
+                  style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
+                />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
