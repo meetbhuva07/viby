@@ -363,6 +363,292 @@ export default function CommunityPage() {
         </div>
       </section>
 
+      {/* 1.5 Dotted Transition + Quote + Overlapping Black Dual Bento Showcase */}
+      <section className="comm-showcase-section">
+        {/* Top Cascading Circle Dots Transition */}
+        <div className="comm-dots-strip" aria-hidden="true">
+          <svg viewBox="0 0 1200 110" preserveAspectRatio="none" className="comm-dots-svg">
+            {Array.from({ length: 44 }).map((_, col) =>
+              Array.from({ length: 4 }).map((__, row) => {
+                // Organic cascading edge matching reference
+                const show =
+                  row < 2 ||
+                  (row === 2 && (col % 3 !== 1 || (col >= 7 && col <= 11))) ||
+                  (row === 3 && ((col >= 8 && col <= 10) || col === 21 || col === 35));
+                if (!show) return null;
+                const isSoftBlue = (col + row) % 7 === 0;
+                const isPeriwinkle = (col * 3 + row) % 11 === 0;
+                const fill = isSoftBlue
+                  ? "#7ea3ff"
+                  : isPeriwinkle
+                    ? "#c7d6ff"
+                    : "#000000";
+                return (
+                  <circle
+                    key={`${col}-${row}`}
+                    cx={14 + col * 27}
+                    cy={12 + row * 24}
+                    r={9.5}
+                    fill={fill}
+                  />
+                );
+              }),
+            )}
+          </svg>
+        </div>
+
+        <div className="comm-showcase-inner">
+          {/* Quote + Left Stepping Avatars Row */}
+          <Reveal className="comm-quote-band">
+            <div className="comm-quote-avatars" aria-hidden="true">
+              <span className="comm-q-av comm-q-av-1">
+                <img src={member3Img} alt="" />
+              </span>
+              <span className="comm-q-av comm-q-av-2">
+                <img src={member2Img} alt="" />
+              </span>
+              <span className="comm-q-av comm-q-av-3">
+                <img src={member1Img} alt="" />
+              </span>
+            </div>
+
+            <div className="comm-quote-copy">
+              <blockquote>
+                &ldquo;Viby Community gives founders and learners real job leads, startup funding
+                connects, and instant peer help every single week.&rdquo;
+              </blockquote>
+              <div className="comm-quote-author">
+                <strong>Het Chag</strong>
+                <span>Founder, Viby Solution · Navsari</span>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Black Rounded Spotlight Container + Overlapping Dual Bento Cards */}
+          <div className="comm-dark-showcase-wrap">
+            <div className="comm-dark-box">
+              {/* Top-Right Clover Group Cutout */}
+              <div className="comm-clover-cluster" aria-hidden="true">
+                <svg width="0" height="0" className="comm-clover-defs">
+                  <defs>
+                    <clipPath id="viby-clover-clip" clipPathUnits="objectBoundingBox">
+                      <circle cx="0.28" cy="0.28" r="0.25" />
+                      <circle cx="0.72" cy="0.28" r="0.25" />
+                      <circle cx="0.28" cy="0.72" r="0.25" />
+                      <circle cx="0.72" cy="0.72" r="0.25" />
+                    </clipPath>
+                  </defs>
+                </svg>
+
+                <div className="comm-clover-masked">
+                  <img src={member2Img} alt="" className="comm-clover-person person-left" />
+                  <img src={member3Img} alt="" className="comm-clover-person person-center" />
+                  <img src={member1Img} alt="" className="comm-clover-person person-right" />
+                </div>
+
+                <svg viewBox="0 0 200 200" className="comm-clover-star">
+                  <path
+                    d="M100 79 Q104.5 95.5 121 100 Q104.5 104.5 100 121 Q95.5 104.5 79 100 Q95.5 95.5 100 79 Z"
+                    fill="#ffffff"
+                  />
+                </svg>
+              </div>
+
+              <h2 className="comm-dark-box-heading">
+                <span className="comm-word-periwinkle">Connect with builders</span>
+                <br />
+                <span className="comm-word-periwinkle">across jobs</span>{" "}
+                <span className="comm-dark-inline-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 17V9l8-4 8 4v8"
+                      stroke="#111111"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path d="M9 17v-5h6v5" stroke="#0331d0" strokeWidth="2.1" />
+                  </svg>
+                </span>{" "}
+                while we grow
+                <br />
+                together{" "}
+                <span className="comm-dark-inline-icon icon-soft" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 20V10M12 10l4 4M12 10l-4 4M5 6h14"
+                      stroke="#0331d0"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>{" "}
+                in the background.
+              </h2>
+            </div>
+
+            {/* Two Overlapping Feature Bento Cards */}
+            <div className="comm-dual-grid">
+              {/* Left Card */}
+              <Reveal className="comm-dual-card">
+                <div className="comm-dual-copy">
+                  <h3>Never miss real openings.</h3>
+                  <p>
+                    Start conversations with hiring startups, get paid freelance projects, and unlock
+                    direct internships posted in real time on WhatsApp.
+                  </p>
+                  <button
+                    type="button"
+                    className="comm-dual-link"
+                    onClick={() => scrollToQr("jobs")}
+                  >
+                    Explore Jobs Room <span aria-hidden="true">···</span>
+                  </button>
+                </div>
+
+                <div className="comm-dual-ui-left">
+                  <div className="comm-mini-school-card">
+                    <div className="comm-mini-photo-wrap">
+                      <span className="comm-mini-photo-bg" aria-hidden="true" />
+                      <img src={member2Img} alt="" />
+                      <img src={member3Img} alt="" />
+                    </div>
+                    <div className="comm-mini-card-body">
+                      <strong>Viby Jobs &amp; Gigs</strong>
+                      <span className="comm-skel comm-skel-title-bar" aria-hidden="true" />
+
+                      <div className="comm-mini-meta-grid">
+                        <div>
+                          <span className="comm-mini-members">1,200+ members</span>
+                          <span className="comm-skel comm-skel-md" aria-hidden="true" />
+                        </div>
+                        <div className="comm-mini-right-skels" aria-hidden="true">
+                          <span className="comm-skel comm-skel-md" />
+                          <span className="comm-skel comm-skel-sm" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="comm-mini-checklist-card">
+                    <div className="comm-chk-row is-ghost" aria-hidden="true">
+                      <span className="comm-chk-dot dot-blue">V</span>
+                      <span className="comm-skel comm-skel-pill" />
+                    </div>
+                    <div className="comm-chk-row">
+                      <img src={member1Img} alt="" className="comm-chk-av" />
+                      <span>DM @het_chag</span>
+                      <span className="comm-chk-mark">✓</span>
+                    </div>
+                    <div className="comm-chk-row is-ghost" aria-hidden="true">
+                      <span className="comm-chk-dot dot-blank" />
+                      <span className="comm-skel comm-skel-pill" />
+                    </div>
+                    <div className="comm-chk-row">
+                      <span className="comm-chk-dot dot-indigo">#</span>
+                      <span>#jobs-and-gigs</span>
+                      <span className="comm-chk-mark">✓</span>
+                    </div>
+                    <div className="comm-chk-actions" aria-hidden="true">
+                      <span className="comm-chk-action-btn">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.1" />
+                          <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+                        </svg>
+                      </span>
+                      <span className="comm-chk-action-btn">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                          <path
+                            d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7Z"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+
+              {/* Right Card */}
+              <Reveal delay={1} className="comm-dual-card">
+                <div className="comm-dual-ui-right">
+                  <div className="comm-tiles-2x2">
+                    <div className="comm-tile-card">
+                      <span className="comm-tile-dot dot-blue">F:</span>
+                      <div className="comm-tile-text">
+                        <span className="comm-tile-label">Funding Alerts</span>
+                        <span className="comm-skel comm-skel-md" aria-hidden="true" />
+                      </div>
+                      <span className="comm-tile-chk">✓</span>
+                    </div>
+                    <div className="comm-tile-card" aria-hidden="true">
+                      <span className="comm-tile-dot dot-dark">G</span>
+                      <div className="comm-tile-text">
+                        <span className="comm-skel comm-skel-sm" />
+                        <span className="comm-skel comm-skel-lg" />
+                      </div>
+                      <span className="comm-tile-chk">✓</span>
+                    </div>
+                    <div className="comm-tile-card" aria-hidden="true">
+                      <span className="comm-tile-dot dot-indigo">AI</span>
+                      <div className="comm-tile-text">
+                        <span className="comm-skel comm-skel-lg" />
+                        <span className="comm-skel comm-skel-md" />
+                      </div>
+                      <span className="comm-tile-chk">✓</span>
+                    </div>
+                    <div className="comm-tile-card">
+                      <span className="comm-tile-dot dot-periwinkle">C</span>
+                      <div className="comm-tile-text">
+                        <span className="comm-tile-label">#founder-circle</span>
+                        <span className="comm-skel comm-skel-sm" aria-hidden="true" />
+                      </div>
+                      <span className="comm-tile-chk">✓</span>
+                    </div>
+                  </div>
+
+                  <div className="comm-join-bar">
+                    <div className="comm-join-bar-left">
+                      <div className="comm-dash-avatars">
+                        <img src={member1Img} alt="" />
+                        <img src={member2Img} alt="" />
+                        <img src={member3Img} alt="" />
+                      </div>
+                      <strong>+25</strong>
+                    </div>
+                    <button
+                      type="button"
+                      className="comm-join-bar-btn"
+                      onClick={() => scrollToQr("funding")}
+                    >
+                      JOIN
+                    </button>
+                  </div>
+                </div>
+
+                <div className="comm-dual-copy comm-dual-copy-bottom">
+                  <h3>Funding, help &amp; quick rooms.</h3>
+                  <p>
+                    Automatically enter startup funding chats, peer code debugging threads, and
+                    Navsari/Surat founder circles without lifting a finger.
+                  </p>
+                  <button
+                    type="button"
+                    className="comm-dual-link"
+                    onClick={() => scrollToQr("funding")}
+                  >
+                    Scan Room QR <span aria-hidden="true">···</span>
+                  </button>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 2. 4-Column Feature Grid */}
       <section className="section comm-features-section">
         <Reveal>
