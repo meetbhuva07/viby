@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import member1Img from "../assets/team/member-1.jpg";
 import member2Img from "../assets/team/member-2.jpg";
@@ -68,11 +68,22 @@ const TICKER_ITEMS = [
 export default function CommunityPage() {
   const [selectedRoomId, setSelectedRoomId] = useState<string>("all");
   const [copiedUrl, setCopiedUrl] = useState(false);
+  const [showQrModal, setShowQrModal] = useState(false);
+  const [stepWelcomeOn, setStepWelcomeOn] = useState(true);
   const [alertToggles, setAlertToggles] = useState({
     jobs: true,
     funding: false,
     help: true,
   });
+
+  useEffect(() => {
+    if (!showQrModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowQrModal(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showQrModal]);
 
   const activeRoom =
     WHATSAPP_ROOMS.find((room) => room.id === selectedRoomId) ?? WHATSAPP_ROOMS[0];
@@ -85,10 +96,7 @@ export default function CommunityPage() {
 
   const scrollToQr = (roomId?: string) => {
     if (roomId) setSelectedRoomId(roomId);
-    const el = document.getElementById("community-qr-join");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+    setShowQrModal(true);
   };
 
   return (
@@ -283,7 +291,7 @@ export default function CommunityPage() {
                   className="comm-bento-qr-link"
                   onClick={() => scrollToQr()}
                 >
-                  Scan QR Code ↓
+                  Scan QR Code ↗
                 </button>
               </div>
             </div>
@@ -1193,80 +1201,215 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* 4. Bottom Patterned Discovery + React QR Code Join Section */}
-      <section id="community-qr-join" className="section comm-qr-section">
-        <div className="comm-qr-bg-grid" aria-hidden="true">
-          <div className="comm-bg-card" />
-          <div className="comm-bg-card" />
-          <div className="comm-bg-card" />
-          <div className="comm-bg-card" />
-          <div className="comm-bg-card" />
-          <div className="comm-bg-card" />
+      {/* 4. Here's How It Works 3-Step Section */}
+      <section className="comm-how-section">
+        <div className="comm-how-inner">
+          <Reveal className="comm-how-header">
+            <h2 className="comm-how-title">
+              Here&rsquo;s how <span className="comm-word-periwinkle">it works</span>
+              <span className="comm-how-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 19h14M12 19V5l7 5h-7"
+                    stroke="#111111"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M17 10v4" stroke="#0331d0" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </span>
+            </h2>
+            <p className="comm-how-sub">You&rsquo;re busy, so we&rsquo;ll make joining easy.</p>
+          </Reveal>
+
+          <div className="comm-how-grid">
+            {/* Step 1 */}
+            <Reveal className="comm-how-card">
+              <div className="comm-how-box">
+                <div className="comm-step1-grid">
+                  <div className="comm-step1-pill is-outlined">
+                    <span className="comm-chk-dot dot-indigo">W</span>
+                    <span>WhatsApp</span>
+                    <span className="comm-chk-mark">✓</span>
+                  </div>
+                  <div className="comm-step1-pill is-ghost" aria-hidden="true">
+                    <span className="comm-chk-dot dot-dark">G</span>
+                    <span className="comm-skel comm-skel-sm" />
+                  </div>
+                  <div className="comm-step1-pill is-ghost" aria-hidden="true">
+                    <span className="comm-chk-dot dot-blue">C</span>
+                    <span className="comm-skel comm-skel-sm" />
+                  </div>
+                  <div className="comm-step1-pill is-outlined">
+                    <span className="comm-chk-dot dot-indigo">#</span>
+                    <span>Jobs Room</span>
+                    <span className="comm-chk-mark">✓</span>
+                  </div>
+                  <div className="comm-step1-pill is-outlined" aria-hidden="true">
+                    <span className="comm-chk-dot dot-blank" />
+                    <span className="comm-skel comm-skel-sm" />
+                    <span className="comm-chk-mark">✓</span>
+                  </div>
+                  <div className="comm-step1-pill is-ghost" aria-hidden="true">
+                    <span className="comm-chk-dot dot-periwinkle">₹</span>
+                    <span className="comm-skel comm-skel-sm" />
+                  </div>
+                </div>
+
+                <div className="comm-step1-footer">
+                  <span className="comm-skel comm-skel-lg" aria-hidden="true" />
+                  <button
+                    type="button"
+                    className="comm-step-connect-btn"
+                    onClick={() => scrollToQr("all")}
+                  >
+                    CONNECT
+                  </button>
+                </div>
+              </div>
+
+              <div className="comm-how-copy">
+                <h3>Step 1</h3>
+                <p>
+                  Connect your WhatsApp account and pick your interest rooms—Jobs, Funding, Peer
+                  Help, or Networking.
+                </p>
+              </div>
+            </Reveal>
+
+            {/* Step 2 */}
+            <Reveal delay={1} className="comm-how-card">
+              <div className="comm-how-box comm-step2-box">
+                <span className="comm-step-kicker">Most Active</span>
+
+                <div className="comm-step2-top">
+                  <div className="comm-dash-avatars">
+                    <img src={member2Img} alt="" />
+                    <img src={member1Img} alt="" />
+                    <img src={member3Img} alt="" />
+                  </div>
+                  <strong>500</strong>
+                </div>
+
+                <svg viewBox="0 0 220 96" fill="none" className="comm-step2-svg" aria-hidden="true">
+                  <path
+                    d="M36 6 C52 44, 78 44, 96 22 C110 6, 128 24, 146 34"
+                    stroke="#111111"
+                    strokeWidth="1.2"
+                    strokeDasharray="3 3"
+                  />
+                  <circle cx="148" cy="35" r="2.8" fill="#111111" />
+                  {/* Donut Chart */}
+                  <circle cx="172" cy="54" r="26" stroke="#c7d6ff" strokeWidth="14" />
+                  <circle
+                    cx="172"
+                    cy="54"
+                    r="26"
+                    stroke="#0331d0"
+                    strokeWidth="14"
+                    strokeDasharray="58 164"
+                    strokeDashoffset="-12"
+                  />
+                  <circle
+                    cx="172"
+                    cy="54"
+                    r="26"
+                    stroke="#7ea3ff"
+                    strokeWidth="14"
+                    strokeDasharray="44 164"
+                    strokeDashoffset="-74"
+                  />
+                </svg>
+
+                <span className="comm-step2-bottom-label">Messages Sent</span>
+              </div>
+
+              <div className="comm-how-copy">
+                <h3>Step 2</h3>
+                <p>
+                  Discover real openings, share funding opportunities, and track peer insights and
+                  discussions across every channel.
+                </p>
+              </div>
+            </Reveal>
+
+            {/* Step 3 */}
+            <Reveal delay={2} className="comm-how-card">
+              <div className="comm-how-box">
+                <div className="comm-step3-head">
+                  <span>Send Welcome Alert</span>
+                  <button
+                    type="button"
+                    aria-label="Toggle welcome alerts"
+                    className={cn("comm-switch", stepWelcomeOn && "on")}
+                    onClick={() => setStepWelcomeOn((v) => !v)}
+                  />
+                </div>
+
+                <div className="comm-step3-icons" aria-hidden="true">
+                  <span className="comm-chk-dot dot-indigo">#</span>
+                  <span className="comm-chk-dot dot-dark">W</span>
+                  <span className="comm-chk-dot dot-blue">₹</span>
+                </div>
+
+                <div className="comm-step3-chart-row" aria-hidden="true">
+                  <svg viewBox="0 0 110 38" fill="none" className="comm-step3-spark">
+                    <line x1="28" y1="0" x2="28" y2="38" stroke="#e5e7eb" strokeDasharray="2 2" />
+                    <line x1="62" y1="0" x2="62" y2="38" stroke="#e5e7eb" strokeDasharray="2 2" />
+                    <line x1="94" y1="0" x2="94" y2="38" stroke="#e5e7eb" strokeDasharray="2 2" />
+                    <path
+                      d="M4 28 L22 14 L38 24 L56 10 L74 22 L92 14 L106 8"
+                      stroke="#7ea3ff"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <div className="comm-step3-skels">
+                    <span className="comm-skel comm-skel-md" />
+                    <span className="comm-skel comm-skel-lg" />
+                  </div>
+                </div>
+
+                <div className="comm-step3-footer">
+                  <span className="comm-step3-count">481 Scheduled</span>
+                  <div className="comm-step3-actions">
+                    <span className="comm-step3-clock" aria-hidden="true">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="9" stroke="#ffffff" strokeWidth="2.1" />
+                        <path d="M12 7v5l3 2" stroke="#ffffff" strokeWidth="2.1" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                    <button
+                      type="button"
+                      className="comm-step3-send"
+                      aria-label="Open WhatsApp QR"
+                      onClick={() => scrollToQr("all")}
+                    >
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7Z"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="comm-how-copy">
+                <h3>Step 3</h3>
+                <p>
+                  Join daily room alerts, build warm founder relationships, and accelerate your
+                  projects with the Viby community.
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </div>
-
-        <Reveal className="comm-qr-center">
-          <span className="team-pill">WhatsApp Community · React QR</span>
-          <h2 className="comm-section-heading">
-            Scan &amp; join on <span>WhatsApp.</span>
-          </h2>
-          <p className="comm-qr-sub">
-            Switch between rooms below, scan the live React QR code with your phone camera, or click
-            directly to enter.
-          </p>
-
-          {/* Room Tabs */}
-          <div className="comm-qr-tabs" role="tablist" aria-label="WhatsApp Community Rooms">
-            {WHATSAPP_ROOMS.map((room) => (
-              <button
-                key={room.id}
-                type="button"
-                role="tab"
-                aria-selected={room.id === activeRoom.id}
-                className={cn("comm-qr-tab", room.id === activeRoom.id && "active")}
-                onClick={() => setSelectedRoomId(room.id)}
-              >
-                {room.label}
-              </button>
-            ))}
-          </div>
-
-          {/* React QR Card */}
-          <div className="comm-qr-card">
-            <div className="comm-qr-code-frame">
-              <QRCodeSVG
-                value={activeRoom.inviteUrl}
-                size={176}
-                level="M"
-                bgColor="#ffffff"
-                fgColor="#02249a"
-                title={`Scan to join ${activeRoom.title} on WhatsApp`}
-              />
-            </div>
-
-            <div className="comm-qr-info">
-              <div className="comm-qr-meta-row">
-                <span className="comm-wa-dot" aria-hidden="true" />
-                <span>{activeRoom.members}</span>
-              </div>
-              <h3>{activeRoom.title}</h3>
-              <p>{activeRoom.desc}</p>
-
-              <div className="comm-qr-btns">
-                <a
-                  href={activeRoom.inviteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="button button-blue comm-primary-btn"
-                >
-                  Open in WhatsApp <span>↗</span>
-                </a>
-                <button type="button" className="comm-btn-copy" onClick={handleCopyInvite}>
-                  {copiedUrl ? "Link Copied ✓" : "Copy Invite Link"}
-                </button>
-              </div>
-            </div>
-          </div>
-        </Reveal>
       </section>
 
       {/* 5. Closing Dark CTA Section with Circle-Mosaic Portrait Strip */}
@@ -1380,6 +1523,79 @@ export default function CommunityPage() {
           </div>
         </div>
       </section>
+
+      {/* React QR Modal Popup */}
+      {showQrModal && (
+        <div
+          className="comm-qr-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="comm-qr-modal-title"
+          onClick={() => setShowQrModal(false)}
+        >
+          <div className="comm-qr-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="comm-qr-modal-close"
+              aria-label="Close QR dialog"
+              onClick={() => setShowQrModal(false)}
+            >
+              ✕
+            </button>
+
+            <div className="comm-qr-tabs" role="tablist" aria-label="WhatsApp Community Rooms">
+              {WHATSAPP_ROOMS.map((room) => (
+                <button
+                  key={room.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={room.id === activeRoom.id}
+                  className={cn("comm-qr-tab", room.id === activeRoom.id && "active")}
+                  onClick={() => setSelectedRoomId(room.id)}
+                >
+                  {room.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="comm-qr-card">
+              <div className="comm-qr-code-frame">
+                <QRCodeSVG
+                  value={activeRoom.inviteUrl}
+                  size={172}
+                  level="M"
+                  bgColor="#ffffff"
+                  fgColor="#02249a"
+                  title={`Scan to join ${activeRoom.title} on WhatsApp`}
+                />
+              </div>
+
+              <div className="comm-qr-info">
+                <div className="comm-qr-meta-row">
+                  <span className="comm-wa-dot" aria-hidden="true" />
+                  <span>{activeRoom.members}</span>
+                </div>
+                <h3 id="comm-qr-modal-title">{activeRoom.title}</h3>
+                <p>{activeRoom.desc}</p>
+
+                <div className="comm-qr-btns">
+                  <a
+                    href={activeRoom.inviteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="button button-blue comm-primary-btn"
+                  >
+                    Open in WhatsApp <span>↗</span>
+                  </a>
+                  <button type="button" className="comm-btn-copy" onClick={handleCopyInvite}>
+                    {copiedUrl ? "Link Copied ✓" : "Copy Invite Link"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
