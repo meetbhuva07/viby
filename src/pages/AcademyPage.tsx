@@ -1,5 +1,6 @@
 import Reveal from "../components/Reveal";
 import Cta from "../components/Cta";
+import { TeamSection } from "../components/TeamSection";
 
 const DOMAINS = [
   "Digital Marketing",
@@ -65,23 +66,6 @@ export default function AcademyPage() {
         </Reveal>
       </section>
 
-      {/* Philosophy */}
-      <section className="section philosophy-section">
-        <Reveal className="reasons-top">
-          <h2>
-            Because experience can&rsquo;t be <span>taught from a textbook.</span>
-          </h2>
-          <div>
-            <p>Courses can teach you the basics. Real projects teach you how things actually work.</p>
-            <p style={{ marginTop: "16px" }}>
-              At Viby Academy, students get the opportunity to work on real Viby and client
-              projects, learn from practical situations and build work they can talk about when
-              applying for jobs.
-            </p>
-          </div>
-        </Reveal>
-      </section>
-
       {/* Programs */}
       <section className="section programs-section" id="programs">
         <div className="section-heading">
@@ -95,8 +79,7 @@ export default function AcademyPage() {
           {/* Freshers Program */}
           <Reveal className="program-card program-freshers">
             <div className="program-badge">FOR FRESHERS</div>
-            <span className="program-duration">2-Month Unpaid Internship</span>
-            <h3>Practical Launchpad</h3>
+            <h3>Internship</h3>
             <p className="program-summary">
               Designed for freshers looking to gain their first practical real-world experience.
             </p>
@@ -121,8 +104,7 @@ export default function AcademyPage() {
           {/* College Students Program */}
           <Reveal delay={1} className="program-card program-college">
             <div className="program-badge">FOR COLLEGE STUDENTS</div>
-            <span className="program-duration">3-Month Paid Training + Internship</span>
-            <h3>Skill &amp; Build Track</h3>
+            <h3>Training</h3>
             <p className="program-summary">
               A structured learning and internship experience designed for college students who
               want to develop practical skills before entering the workforce.
@@ -165,6 +147,8 @@ export default function AcademyPage() {
           ))}
         </div>
       </section>
+
+      <TeamSection />
 
       {/* What You Get */}
       <section className="section what-you-get-section">

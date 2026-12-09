@@ -3155,7 +3155,7 @@ p {
   font: 10px "DM Mono", monospace;
   color: var(--blue);
   letter-spacing: 0.1em;
-  margin-bottom: 6px;
+  margin-bottom: 14px;
 }
 
 .program-duration {
@@ -3258,6 +3258,411 @@ p {
 .domain-pill-card b {
   font-size: 16px;
   letter-spacing: -0.03em;
+}
+
+/* ============ ACADEMY OUR TEAM SECTION ============ */
+.academy-team-section {
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.team-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.team-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.22);
+  font: 600 10.5px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.team-header-left h2 {
+  font-size: clamp(32px, 3.8vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+.team-header-left h2 span {
+  color: var(--blue);
+}
+
+.team-nav-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.team-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--blue);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(3, 49, 208, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.team-arrow-btn:hover {
+  background: var(--blue-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(3, 49, 208, 0.3);
+}
+
+.team-arrow-btn:active {
+  transform: scale(0.95);
+}
+
+.team-carousel-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.team-card {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(17, 17, 17, 0.1);
+}
+
+.team-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.5;
+  background: #e5e7eb;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.team-card-blue-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(155deg, #0b46ff 0%, #0331d0 55%, #02249a 100%);
+  color: #ffffff;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-card-media.is-blue-visible .team-card-blue-layer {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.team-blue-kicker {
+  font: 600 10.5px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 8px;
+}
+
+.team-blue-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.team-blue-role {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0;
+}
+
+.team-blue-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+}
+
+.team-card-body {
+  padding: 20px 20px 22px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.team-card-name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #111827;
+  margin: 0 0 3px;
+}
+
+.team-card-role {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #525866;
+  margin: 0 0 14px;
+}
+
+.team-working-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.team-working-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4b5563;
+}
+
+.team-company-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #111827;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.team-company-logo {
+  height: 20px;
+  width: auto;
+  max-width: 96px;
+  object-fit: contain;
+  display: block;
+}
+
+.team-company-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--blue);
+  flex-shrink: 0;
+}
+
+.team-card-bio {
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: #4b5563;
+  margin: 0 0 16px;
+}
+
+.team-read-more-btn {
+  display: inline;
+  padding: 0;
+  margin-left: 2px;
+  border: 0;
+  background: transparent;
+  color: #111827;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.team-read-more-btn:hover {
+  color: var(--blue);
+}
+
+.team-card-footer {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-linkedin-link,
+.team-portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.team-linkedin-link:hover,
+.team-portfolio-link:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+}
+
+.team-linkedin-badge,
+.team-portfolio-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: transparent;
+  color: #0a66c2;
+  border: 1px solid rgba(10, 102, 194, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.team-linkedin-link:hover .team-linkedin-badge,
+.team-portfolio-link:hover .team-portfolio-badge {
+  background: rgba(10, 102, 194, 0.08);
+  border-color: #0a66c2;
+  color: #0a66c2;
+}
+
+.team-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-card:hover .team-card-photo {
+  transform: scale(1.03);
+}
+
+.team-photo-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 56px 16px 20px;
+  background: linear-gradient(180deg, rgba(10, 12, 18, 0) 0%, rgba(10, 12, 18, 0.72) 56%, rgba(8, 10, 16, 0.92) 100%);
+  text-align: center;
+  color: #ffffff;
+}
+
+.team-photo-overlay h3 {
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0 0 3px;
+}
+
+.team-photo-overlay span {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.78);
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .team-carousel-track {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .team-header-row {
+    align-items: flex-end;
+    margin-bottom: 24px;
+  }
+
+  .team-header-left h2 {
+    font-size: clamp(26px, 7.2vw, 34px);
+  }
+
+  .team-carousel-track {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .team-card {
+    border-radius: 14px;
+  }
+
+  .team-card-body {
+    padding: 14px 12px 16px;
+  }
+
+  .team-card-name {
+    font-size: 15.5px;
+  }
+
+  .team-card-role {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .team-working-row {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .team-working-label {
+    font-size: 10px;
+  }
+
+  .team-company-mark {
+    font-size: 11.5px;
+  }
+
+  .team-company-logo {
+    height: 16px;
+    max-width: 74px;
+  }
+
+  .team-linkedin-badge,
+  .team-portfolio-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+
+  .team-card-blue-layer {
+    padding: 14px 12px;
+  }
+
+  .team-blue-title {
+    font-size: 16px;
+  }
+
+  .team-blue-role {
+    font-size: 12px;
+  }
 }
 
 .get-grid {
