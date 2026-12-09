@@ -9,6 +9,7 @@ const NAV_LINKS: { label: string; href: string; path: RoutePath }[] = [
   { label: "Solution", href: "#/solution", path: "/solution" },
   { label: "Academy", href: "#/academy", path: "/academy" },
   { label: "Ventures", href: "#/ventures", path: "/ventures" },
+  { label: "Community", href: "#/community", path: "/community" },
   { label: "About", href: "#/about", path: "/about" },
 ];
 

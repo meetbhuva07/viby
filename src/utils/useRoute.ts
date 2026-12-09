@@ -5,6 +5,7 @@ export type RoutePath =
   | "/solution"
   | "/academy"
   | "/ventures"
+  | "/community"
   | "/about"
   | "/work"
   | "/gallery"
@@ -23,6 +24,10 @@ function parseHash(hash: string): RoutePath {
     case "ventures":
     case "viby-ventures":
       return "/ventures";
+    case "community":
+    case "whatsapp":
+    case "whatsapp-community":
+      return "/community";
     case "about":
     case "about-us":
       return "/about";

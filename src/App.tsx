@@ -11,6 +11,7 @@ import GalleryPage from "./pages/GalleryPage";
 const SolutionPage = lazy(() => import("./pages/SolutionPage"));
 const AcademyPage = lazy(() => import("./pages/AcademyPage"));
 const VenturesPage = lazy(() => import("./pages/VenturesPage"));
+const CommunityPage = lazy(() => import("./pages/CommunityPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const WorkPage = lazy(() => import("./pages/WorkPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
@@ -33,6 +34,8 @@ export default function App() {
         return <AcademyPage />;
       case "/ventures":
         return <VenturesPage />;
+      case "/community":
+        return <CommunityPage />;
       case "/about":
         return <AboutPage />;
       case "/work":

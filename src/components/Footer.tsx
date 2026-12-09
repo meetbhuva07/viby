@@ -46,6 +46,7 @@ export default function Footer() {
           <a href="#/solution">Solution</a>
           <a href="#/academy">Academy</a>
           <a href="#/ventures">Ventures</a>
+          <a href="#/community">Community</a>
         </div>
         <div>
           <b>Connect</b>
