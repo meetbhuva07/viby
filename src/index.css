@@ -8147,18 +8147,18 @@ p {
 }
 
 .comm-step2-avs img:nth-child(1) {
-  background: #fbd2bd;
-  border-color: #fbd2bd;
+  background: #dbe6ff;
+  border-color: #7da2ff;
 }
 
 .comm-step2-avs img:nth-child(2) {
-  background: #cdecd4;
-  border-color: #cdecd4;
+  background: #c7d6ff;
+  border-color: #022fd1;
 }
 
 .comm-step2-avs img:nth-child(3) {
-  background: #fad9e3;
-  border-color: #fad9e3;
+  background: #dbe6ff;
+  border-color: #4b73ff;
 }
 
 .comm-step2-count-col {

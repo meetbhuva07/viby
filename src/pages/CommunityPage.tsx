@@ -1471,25 +1471,12 @@ export default function CommunityPage() {
                         className="comm-step2-donut-svg"
                         aria-hidden="true"
                       >
-                        <circle cx="50" cy="50" r="32" stroke="#fad9e3" strokeWidth="18" />
-                        <circle
-                          cx="50"
-                          cy="50"
-                          r="32"
-                          stroke="#cdecd4"
-                          strokeWidth="18"
-                          strokeDasharray="92 202"
-                          strokeDashoffset="0"
-                        />
-                        <circle
-                          cx="50"
-                          cy="50"
-                          r="32"
-                          stroke="#fbd2bd"
-                          strokeWidth="18"
-                          strokeDasharray="50.3 202"
-                          strokeDashoffset="50.3"
-                        />
+                        <g transform="rotate(-15 50 50)" strokeWidth="18" fill="none">
+                          <path d="M 18 50 A 32 32 0 0 1 50 18" stroke="#dbe6ff" />
+                          <path d="M 50 18 A 32 32 0 0 1 82 50" stroke="#7da2ff" />
+                          <path d="M 82 50 A 32 32 0 0 1 50 82" stroke="#022fd1" />
+                          <path d="M 50 82 A 32 32 0 0 1 18 50" stroke="#4b73ff" />
+                        </g>
                         <path
                           d="M -64 -18 C -64 14, -18 20, -14 -4 C -10 -17, -36 -18, -32 4 C -26 26, -2 24, 25 30"
                           stroke="#111111"
