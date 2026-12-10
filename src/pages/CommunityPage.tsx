@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import { ArrowUpRight, Building2, Wrench } from "lucide-react";
 import member1Img from "../assets/team/member-1.jpg";
 import member2Img from "../assets/team/member-2.jpg";
 import member3Img from "../assets/team/member-3.jpg";
@@ -431,47 +432,45 @@ export default function CommunityPage() {
           {/* Black Rounded Spotlight Container + Overlapping Dual Bento Cards */}
           <div className="comm-dark-showcase-wrap">
             <div className="comm-dark-box">
-              {/* Top-Right Scalloped 3-Lobe Portrait Cluster */}
+              {/* Top-Right 4-Circle Clover Cutout */}
               <div className="comm-clover-cluster" aria-hidden="true">
-                <svg viewBox="0 0 320 170" className="comm-clover-lobes" fill="none">
-                  <circle cx="88" cy="118" r="68" fill="#c7d6ff" />
-                  <circle cx="164" cy="96" r="76" fill="#7da2ff" />
-                  <circle cx="242" cy="122" r="64" fill="#c7d6ff" />
+                <svg width="0" height="0" className="comm-clover-defs">
+                  <defs>
+                    <clipPath id="viby-clover-clip" clipPathUnits="objectBoundingBox">
+                      <circle cx="0.28" cy="0.28" r="0.25" />
+                      <circle cx="0.72" cy="0.28" r="0.25" />
+                      <circle cx="0.28" cy="0.72" r="0.25" />
+                      <circle cx="0.72" cy="0.72" r="0.25" />
+                    </clipPath>
+                  </defs>
                 </svg>
-                <img src={member1Img} alt="" className="comm-clover-person person-left" />
-                <img src={member2Img} alt="" className="comm-clover-person person-center" />
-                <img src={member3Img} alt="" className="comm-clover-person person-right" />
+
+                <div className="comm-clover-masked">
+                  <img src={member2Img} alt="" className="comm-clover-person person-left" />
+                  <img src={member3Img} alt="" className="comm-clover-person person-center" />
+                  <img src={member1Img} alt="" className="comm-clover-person person-right" />
+                </div>
+
+                <svg viewBox="0 0 200 200" className="comm-clover-star">
+                  <path
+                    d="M100 79 Q104.5 95.5 121 100 Q104.5 104.5 100 121 Q95.5 104.5 79 100 Q95.5 95.5 100 79 Z"
+                    fill="#ffffff"
+                  />
+                </svg>
               </div>
 
               <h2 className="comm-dark-box-heading">
-                <span className="comm-word-periwinkle">Connect with builders</span>
+                <span className="comm-word-primary">Connect with your</span>
                 <br />
-                <span className="comm-word-periwinkle">across jobs</span>{" "}
+                <span className="comm-word-primary">community</span>{" "}
                 <span className="comm-dark-inline-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M4 17V9l8-4 8 4v8"
-                      stroke="#111111"
-                      strokeWidth="2.1"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path d="M9 17v-5h6v5" stroke="#022fd1" strokeWidth="2.1" />
-                  </svg>
+                  <Building2 className="comm-dark-react-ico" strokeWidth={2.2} />
                 </span>{" "}
-                while we grow
+                while we get
                 <br />
-                together{" "}
+                busy{" "}
                 <span className="comm-dark-inline-icon icon-soft" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M12 20V10M12 10l4 4M12 10l-4 4M5 6h14"
-                      stroke="#022fd1"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <Wrench className="comm-dark-react-ico" strokeWidth={2.2} />
                 </span>{" "}
                 in the background.
               </h2>
@@ -492,7 +491,10 @@ export default function CommunityPage() {
                     className="comm-dual-link"
                     onClick={() => scrollToQr("jobs")}
                   >
-                    Explore Jobs Room <span aria-hidden="true">···</span>
+                    Explore Jobs Room{" "}
+                    <span className="comm-dual-link-badge" aria-hidden="true">
+                      <ArrowUpRight className="comm-dual-link-ico" strokeWidth={2.4} />
+                    </span>
                   </button>
                 </div>
 
@@ -629,7 +631,10 @@ export default function CommunityPage() {
                     className="comm-dual-link"
                     onClick={() => scrollToQr("funding")}
                   >
-                    Scan Room QR <span aria-hidden="true">···</span>
+                    Scan Room QR{" "}
+                    <span className="comm-dual-link-badge" aria-hidden="true">
+                      <ArrowUpRight className="comm-dual-link-ico" strokeWidth={2.4} />
+                    </span>
                   </button>
                 </div>
               </Reveal>
@@ -654,7 +659,10 @@ export default function CommunityPage() {
                 className="comm-dual-link"
                 onClick={() => scrollToQr("all")}
               >
-                Explore All Rooms <span aria-hidden="true">···</span>
+                Explore All Rooms{" "}
+                <span className="comm-dual-link-badge" aria-hidden="true">
+                  <ArrowUpRight className="comm-dual-link-ico" strokeWidth={2.4} />
+                </span>
               </button>
             </div>
 
@@ -825,7 +833,10 @@ export default function CommunityPage() {
                   className="comm-dual-link"
                   onClick={() => scrollToQr("all")}
                 >
-                  Open Hub QR <span aria-hidden="true">···</span>
+                  Open Hub QR{" "}
+                  <span className="comm-dual-link-badge" aria-hidden="true">
+                    <ArrowUpRight className="comm-dual-link-ico" strokeWidth={2.4} />
+                  </span>
                 </button>
               </div>
             </Reveal>
@@ -843,7 +854,10 @@ export default function CommunityPage() {
                   className="comm-dual-link"
                   onClick={() => scrollToQr("networking")}
                 >
-                  Join Networking <span aria-hidden="true">···</span>
+                  Join Networking{" "}
+                  <span className="comm-dual-link-badge" aria-hidden="true">
+                    <ArrowUpRight className="comm-dual-link-ico" strokeWidth={2.4} />
+                  </span>
                 </button>
               </div>
 
