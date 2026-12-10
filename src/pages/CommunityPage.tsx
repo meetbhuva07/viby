@@ -12,7 +12,6 @@ interface WhatsAppRoom {
   label: string;
   title: string;
   desc: string;
-  members: string;
   inviteUrl: string;
 }
 
@@ -23,7 +22,6 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
     label: "All Community",
     title: "Viby Builders Hub",
     desc: "Main WhatsApp announcement hub for jobs, funding drops, AMAs & member introductions.",
-    members: "1,200+ Builders · Open",
     inviteUrl: "https://chat.whatsapp.com/VibyBuildersCommunity",
   },
   {
@@ -32,7 +30,6 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
     label: "Jobs & Gigs",
     title: "Jobs & Freelance Room",
     desc: "Verified internships, startup openings & paid freelance projects straight from founders.",
-    members: "Direct Founder Hiring",
     inviteUrl: "https://chat.whatsapp.com/VibyJobsAndGigs",
   },
   {
@@ -41,7 +38,6 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
     label: "Funding",
     title: "Startup Funding & Grants",
     desc: "Angel connects, grant alerts, pitch deck reviews & co-founder matching for early builders.",
-    members: "Founders & Angels",
     inviteUrl: "https://chat.whatsapp.com/VibyFundingCircle",
   },
   {
@@ -50,7 +46,6 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
     label: "Help & Networking",
     title: "Helping & Networking Room",
     desc: "Fast tech & UI troubleshooting, AI toolkits, Navsari/Surat meetups & peer support.",
-    members: "24/7 Builder Support",
     inviteUrl: "https://chat.whatsapp.com/VibyHelpNetworking",
   },
 ];
@@ -1524,7 +1519,7 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* React QR Modal Popup */}
+      {/* React QR Modal Popup (Styled in Community Bento Aesthetic) */}
       {showQrModal && (
         <div
           className="comm-qr-modal-backdrop"
@@ -1534,6 +1529,27 @@ export default function CommunityPage() {
           onClick={() => setShowQrModal(false)}
         >
           <div className="comm-qr-modal" onClick={(e) => e.stopPropagation()}>
+            <svg className="comm-qr-modal-circles" aria-hidden="true">
+              <defs>
+                <pattern
+                  id="comm-modal-circle-grid"
+                  width="86"
+                  height="86"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle
+                    cx="43"
+                    cy="43"
+                    r="42"
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.08)"
+                    strokeWidth="1"
+                  />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#comm-modal-circle-grid)" />
+            </svg>
+
             <button
               type="button"
               className="comm-qr-modal-close"
@@ -1543,53 +1559,84 @@ export default function CommunityPage() {
               ✕
             </button>
 
-            <div className="comm-qr-tabs" role="tablist" aria-label="WhatsApp Community Rooms">
-              {WHATSAPP_ROOMS.map((room) => (
-                <button
-                  key={room.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={room.id === activeRoom.id}
-                  className={cn("comm-qr-tab", room.id === activeRoom.id && "active")}
-                  onClick={() => setSelectedRoomId(room.id)}
-                >
-                  {room.label}
-                </button>
-              ))}
+            <div className="comm-qr-modal-head">
+              <p className="comm-qr-modal-title-display">
+                Scan to join{" "}
+                <span className="comm-inline-avatar comm-inline-avatar-blue comm-modal-av">
+                  <img src={member2Img} alt="" />
+                </span>{" "}
+                <span className="comm-word-periwinkle">&rsquo;viby</span>
+              </p>
+
+              <div className="comm-qr-tabs" role="tablist" aria-label="WhatsApp Community Rooms">
+                {WHATSAPP_ROOMS.map((room) => (
+                  <button
+                    key={room.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={room.id === activeRoom.id}
+                    className={cn("comm-qr-tab", room.id === activeRoom.id && "active")}
+                    onClick={() => setSelectedRoomId(room.id)}
+                  >
+                    <span className="comm-qr-tab-dot" aria-hidden="true" />
+                    <span>{room.label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="comm-qr-card">
-              <div className="comm-qr-code-frame">
-                <QRCodeSVG
-                  value={activeRoom.inviteUrl}
-                  size={172}
-                  level="M"
-                  bgColor="#ffffff"
-                  fgColor="#02249a"
-                  title={`Scan to join ${activeRoom.title} on WhatsApp`}
-                />
-              </div>
+            <div className="comm-qr-bento-stage">
+              <div className="comm-qr-bento-grid">
+                <div className="comm-qr-scan-tile">
+                  <div className="comm-qr-chip-pill">{activeRoom.chip}</div>
 
-              <div className="comm-qr-info">
-                <div className="comm-qr-meta-row">
-                  <span className="comm-wa-dot" aria-hidden="true" />
-                  <span>{activeRoom.members}</span>
+                  <div className="comm-qr-code-frame">
+                    <span className="comm-qr-corner tl" aria-hidden="true" />
+                    <span className="comm-qr-corner tr" aria-hidden="true" />
+                    <span className="comm-qr-corner bl" aria-hidden="true" />
+                    <span className="comm-qr-corner br" aria-hidden="true" />
+                    <span className="comm-qr-scan-beam" aria-hidden="true" />
+                    <QRCodeSVG
+                      value={activeRoom.inviteUrl}
+                      size={162}
+                      level="M"
+                      bgColor="#ffffff"
+                      fgColor="#0331d0"
+                      title={`Scan to join ${activeRoom.title} on WhatsApp`}
+                    />
+                  </div>
+
+                  <span className="comm-qr-scan-tag">SCAN WITH WHATSAPP CAMERA</span>
                 </div>
-                <h3 id="comm-qr-modal-title">{activeRoom.title}</h3>
-                <p>{activeRoom.desc}</p>
 
-                <div className="comm-qr-btns">
-                  <a
-                    href={activeRoom.inviteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="button button-blue comm-primary-btn"
-                  >
-                    Open in WhatsApp <span>↗</span>
-                  </a>
-                  <button type="button" className="comm-btn-copy" onClick={handleCopyInvite}>
-                    {copiedUrl ? "Link Copied ✓" : "Copy Invite Link"}
-                  </button>
+                <div className="comm-qr-detail-tile">
+                  <div className="comm-qr-top-strip">
+                    <div className="comm-qr-avatar-pill" aria-hidden="true">
+                      <div className="comm-dash-avatars comm-qr-avs">
+                        <img src={member1Img} alt="" />
+                        <img src={member2Img} alt="" />
+                        <img src={member3Img} alt="" />
+                      </div>
+                      <span className="comm-qr-avatar-plus">+1.2K</span>
+                    </div>
+                  </div>
+
+                  <h3 id="comm-qr-modal-title">{activeRoom.title}</h3>
+                  <p className="comm-qr-desc">{activeRoom.desc}</p>
+
+                  <div className="comm-qr-btns">
+                    <a
+                      href={activeRoom.inviteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="comm-bento-cta-pill comm-qr-primary-btn"
+                    >
+                      OPEN IN WHATSAPP <span>↗</span>
+                    </a>
+                    <button type="button" className="comm-btn-copy" onClick={handleCopyInvite}>
+                      {copiedUrl ? "Link Copied ✓" : "Copy Invite Link"}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
