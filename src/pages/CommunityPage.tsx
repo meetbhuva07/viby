@@ -6,7 +6,6 @@ import {
   Building2,
   Check,
   Clock,
-  Cog,
   Coins,
   Compass,
   Hash,
@@ -1340,10 +1339,7 @@ export default function CommunityPage() {
         <div className="comm-how-inner">
           <Reveal className="comm-how-header">
             <h2 className="comm-how-title">
-              Here&rsquo;s how <span className="comm-word-periwinkle">it works</span>
-              <span className="comm-how-badge" aria-hidden="true">
-                <Cog className="comm-how-badge-ico" strokeWidth={2.2} />
-              </span>
+              Here&rsquo;s how <span className="comm-word-blue">it works</span>
             </h2>
             <p className="comm-how-sub">You&rsquo;re busy, so we&rsquo;ll make this easy.</p>
           </Reveal>
@@ -1448,45 +1444,60 @@ export default function CommunityPage() {
                 <span className="comm-step-kicker">Most Active</span>
 
                 <div className="comm-step2-top">
-                  <div className="comm-dash-avatars">
+                  <div className="comm-dash-avatars comm-step2-avs">
                     <img src={member2Img} alt="" />
                     <img src={member1Img} alt="" />
                     <img src={member3Img} alt="" />
                   </div>
-                  <strong>500</strong>
+                  <div className="comm-step2-count-col">
+                    <span className="comm-skel comm-skel-md" aria-hidden="true" />
+                    <strong>500</strong>
+                  </div>
                 </div>
 
-                <svg viewBox="0 0 220 96" fill="none" className="comm-step2-svg" aria-hidden="true">
-                  <path
-                    d="M36 6 C52 44, 78 44, 96 22 C110 6, 128 24, 146 34"
-                    stroke="#111111"
-                    strokeWidth="1.2"
-                    strokeDasharray="3 3"
-                  />
-                  <circle cx="148" cy="35" r="2.8" fill="#111111" />
-                  {/* Donut Chart */}
-                  <circle cx="172" cy="54" r="26" stroke="#c7d6ff" strokeWidth="14" />
-                  <circle
-                    cx="172"
-                    cy="54"
-                    r="26"
-                    stroke="#022fd1"
-                    strokeWidth="14"
-                    strokeDasharray="58 164"
-                    strokeDashoffset="-12"
-                  />
-                  <circle
-                    cx="172"
-                    cy="54"
-                    r="26"
-                    stroke="#7da2ff"
-                    strokeWidth="14"
-                    strokeDasharray="44 164"
-                    strokeDashoffset="-74"
-                  />
-                </svg>
+                <div className="comm-step2-lower">
+                  <div className="comm-step2-meta-skels">
+                    <span className="comm-skel comm-skel-md" aria-hidden="true" />
+                    <span className="comm-skel comm-skel-lg" aria-hidden="true" />
+                    <span className="comm-step2-bottom-label">Messages Sent</span>
+                    <span className="comm-skel comm-skel-pill" aria-hidden="true" />
+                  </div>
 
-                <span className="comm-step2-bottom-label">Messages Sent</span>
+                  <svg
+                    viewBox="0 0 80 80"
+                    fill="none"
+                    className="comm-step2-donut-svg"
+                    aria-hidden="true"
+                  >
+                    <circle cx="40" cy="40" r="26" stroke="#c7d6ff" strokeWidth="14" />
+                    <circle
+                      cx="40"
+                      cy="40"
+                      r="26"
+                      stroke="#7da2ff"
+                      strokeWidth="14"
+                      strokeDasharray="58 164"
+                      strokeDashoffset="-10"
+                    />
+                    <circle
+                      cx="40"
+                      cy="40"
+                      r="26"
+                      stroke="#022fd1"
+                      strokeWidth="14"
+                      strokeDasharray="44 164"
+                      strokeDashoffset="-72"
+                    />
+                    <path
+                      d="M -32 -16 C -30 4, -8 6, -2 -6 C 4 -17, -11 -22, -14 -10 C -17 4, 2 18, 22 22"
+                      stroke="#111111"
+                      strokeWidth="1.3"
+                      strokeDasharray="2.5 2.5"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="22" cy="22" r="2.8" fill="#111111" />
+                  </svg>
+                </div>
               </div>
 
               <div className="comm-how-copy">

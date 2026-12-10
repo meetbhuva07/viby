@@ -5772,6 +5772,10 @@ p {
   color: #0331d0;
 }
 
+.comm-word-blue {
+  color: #022fd1;
+}
+
 .comm-word-softblue {
   color: #c7d6ff;
 }
@@ -8003,23 +8007,6 @@ p {
   gap: 12px;
 }
 
-.comm-how-badge {
-  display: inline-grid;
-  place-items: center;
-  width: clamp(38px, 4.2vw, 52px);
-  height: clamp(38px, 4.2vw, 52px);
-  border-radius: 999px;
-  background: #dbe6ff;
-  border: 2px solid #7da2ff;
-  color: #022fd1;
-  flex-shrink: 0;
-}
-
-.comm-how-badge-ico {
-  width: clamp(20px, 2.2vw, 26px);
-  height: clamp(20px, 2.2vw, 26px);
-}
-
 .comm-how-sub {
   font-size: 16px;
   font-weight: 800;
@@ -8129,34 +8116,64 @@ p {
 }
 
 .comm-step-kicker {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
   color: var(--ink);
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .comm-step2-top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
-.comm-step2-top strong {
-  font-size: 14px;
+.comm-step2-avs img {
+  width: 32px;
+  height: 32px;
+  margin-left: -4px;
+}
+
+.comm-step2-count-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.comm-step2-count-col strong {
+  font-size: 15px;
   font-weight: 800;
+  line-height: 1;
   color: var(--ink);
 }
 
-.comm-step2-svg {
-  width: 100%;
-  height: 92px;
-  display: block;
+.comm-step2-lower {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.comm-step2-meta-skels {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .comm-step2-bottom-label {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.comm-step2-donut-svg {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: block;
+  overflow: visible;
 }
 
 /* Step 3 Card UI */
@@ -8638,24 +8655,28 @@ p {
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 16px;
-  padding: clamp(44px, 6vw, 82px) clamp(28px, 6vw, 88px) clamp(36px, 5vw, 60px);
+  padding: clamp(48px, 6.5vw, 88px) clamp(28px, 6vw, 88px) clamp(38px, 5vw, 60px);
   background: #000000;
 }
 
 .comm-burbs-top {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto clamp(42px, 5.5vw, 68px);
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: start;
-  gap: clamp(28px, 5vw, 72px);
-  margin-bottom: clamp(40px, 5.5vw, 68px);
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 56px);
 }
 
 .comm-burbs-title {
   font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(46px, 6.4vw, 84px);
+  font-size: clamp(54px, 7.6vw, 102px);
   font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.044em currentColor;
   color: #ffffff;
   margin: 0;
 }
@@ -8664,7 +8685,6 @@ p {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: 8px;
 }
 
 .comm-burbs-copy p {
@@ -8672,12 +8692,14 @@ p {
   line-height: 1.48;
   font-weight: 700;
   color: #e6e9f2;
-  max-width: 380px;
+  max-width: 360px;
   margin: 0 0 28px;
 }
 
 .comm-mosaic-strip {
+  max-width: 960px;
   width: 100%;
+  margin: 0 auto;
   overflow: hidden;
   border-radius: 4px;
 }
@@ -8776,55 +8798,202 @@ p {
 @media (max-width: 650px) {
   .comm-bento-hero {
     min-height: auto;
-    padding-top: 26px;
+    padding-top: 84px;
   }
 
   .comm-bento-inner {
-    padding: 0 16px 34px;
+    padding: 0 22px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .comm-bento-stage {
+    display: contents;
+  }
+
+  .comm-bento-mockup {
+    order: 1;
+    padding-bottom: 58px;
+    margin-bottom: 24px;
+  }
+
+  .comm-dash-main {
+    width: 80%;
+    margin-left: auto;
+    margin-right: 4%;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 10px;
+    padding: 12px 13px 28px;
+    border-radius: 12px;
+  }
+
+  .comm-dash-left {
+    gap: 12px;
+  }
+
+  .comm-dash-avatars img {
+    width: 22px;
+    height: 22px;
+    margin-left: -5px;
+    border-width: 1.5px;
+  }
+
+  .comm-dash-count {
+    margin-left: 6px;
+    font-size: 10px;
+  }
+
+  .comm-dash-stats {
+    gap: 10px;
+  }
+
+  .comm-stat-label {
+    font-size: 8.5px;
+  }
+
+  .comm-stat-val {
+    font-size: 15.5px;
+    gap: 4px;
+  }
+
+  .comm-dash-spaces {
+    padding: 9px;
+    gap: 5px;
+    border-radius: 9px;
+  }
+
+  .comm-spaces-title {
+    font-size: 8.5px;
+  }
+
+  .comm-space-pill {
+    padding: 5px 7px;
+    gap: 6px;
+    font-size: 8.5px;
+    border-radius: 7px;
+  }
+
+  .comm-space-pill.is-ghost {
+    min-height: 24px;
+  }
+
+  .comm-space-dot {
+    width: 14px;
+    height: 14px;
+    font-size: 8px;
+  }
+
+  .comm-dash-welcome {
+    position: absolute;
+    left: 0;
+    bottom: 8px;
+    width: 58%;
+    padding: 10px 11px;
+    border-radius: 11px;
+  }
+
+  .comm-welcome-kicker {
+    font-size: 8px;
+    margin-bottom: 6px;
+  }
+
+  .comm-welcome-img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .comm-welcome-row strong {
+    font-size: 9.5px;
+  }
+
+  .comm-welcome-row p {
+    font-size: 8px;
+    line-height: 1.38;
+  }
+
+  .comm-dash-toggles {
+    position: absolute;
+    right: 0;
+    bottom: -10px;
+    width: 41%;
+    padding: 10px;
+    gap: 5px;
+    border-radius: 11px;
+  }
+
+  .comm-toggles-title {
+    font-size: 8.5px;
+  }
+
+  .comm-toggle-item {
+    padding: 5px 7px;
+    gap: 5px;
+    border-radius: 7px;
+  }
+
+  .comm-toggle-badge {
+    width: 14px;
+    height: 14px;
+    font-size: 7.5px;
+  }
+
+  .comm-toggle-name {
+    font-size: 8.5px;
   }
 
   .comm-bento-headline {
-    font-size: clamp(32px, 9vw, 44px);
-    line-height: 0.98;
-    margin-bottom: 26px;
+    order: 2;
+    width: 100%;
+    text-align: left;
+    font-size: clamp(32px, 9.4vw, 44px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 0.03em currentColor;
+    margin: 0 0 14px;
   }
 
   .comm-hl-row {
     gap: 8px;
+    justify-content: flex-start;
+    padding-left: 0;
   }
 
   .comm-inline-avatar {
-    width: clamp(32px, 8.2vw, 40px);
-    height: clamp(32px, 8.2vw, 40px);
+    width: clamp(30px, 8vw, 38px);
+    height: clamp(30px, 8vw, 38px);
+  }
+
+  .comm-bento-copy {
+    order: 3;
+    width: 100%;
+    text-align: left;
   }
 
   .comm-bento-copy p {
     font-size: 14.5px;
-    margin-bottom: 18px;
+    line-height: 1.5;
+    margin-inline: 0;
+    margin-bottom: 20px;
+    max-width: 100%;
   }
 
-  .comm-bento-mockup {
-    padding-bottom: 0;
-    display: flex;
+  .comm-bento-ctas {
     flex-direction: column;
-    gap: 12px;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
   }
 
-  .comm-dash-main {
+  .comm-bento-cta-pill,
+  .comm-bento-qr-link {
     width: 100%;
-    margin-left: 0;
-    grid-template-columns: 1fr;
-    padding: 16px;
+    justify-content: center;
+    padding: 14px 18px;
   }
 
   .comm-stat-right {
     padding-left: 0;
-  }
-
-  .comm-dash-welcome,
-  .comm-dash-toggles {
-    position: static;
-    width: 100%;
   }
 
   .comm-dots-svg {
@@ -8832,29 +9001,29 @@ p {
   }
 
   .comm-showcase-section {
-    padding-bottom: 42px;
+    padding-bottom: 52px;
   }
 
   .comm-showcase-inner {
-    padding: 0 14px;
+    padding: 0 20px;
   }
 
   .comm-peek-section {
-    padding: 0 14px 48px;
+    padding: 0 20px 56px;
   }
 
   .comm-peek-container {
     padding: 0 4px;
-    gap: 16px;
+    gap: 18px;
   }
 
   .comm-love-section {
-    padding: 46px 14px 52px;
+    padding: 54px 20px 60px;
   }
 
   .comm-love-inner {
     padding: 0 4px;
-    gap: 16px;
+    gap: 18px;
   }
 
   .comm-love-line-1 {
@@ -8879,7 +9048,7 @@ p {
   }
 
   .comm-peek-copy {
-    padding: 22px 16px 12px;
+    padding: 26px 20px 14px;
   }
 
   .comm-peek-visual {
@@ -8942,8 +9111,8 @@ p {
   }
 
   .comm-peek-half {
-    padding: 20px 16px;
-    gap: 16px;
+    padding: 24px 20px;
+    gap: 18px;
   }
 
   .comm-roof-profile {
@@ -9057,8 +9226,8 @@ p {
   }
 
   .comm-dual-card {
-    padding: 20px 16px;
-    gap: 18px;
+    padding: 24px 20px;
+    gap: 20px;
   }
 
   .comm-dual-ui-left {
@@ -9081,11 +9250,11 @@ p {
   }
 
   .comm-int-stage {
-    padding: 6px 12px 24px;
+    padding: 8px 16px 32px;
   }
 
   .comm-int-box {
-    padding: 36px 16px 38px;
+    padding: 42px 20px 44px;
   }
 
   .comm-int-header p {
@@ -9117,17 +9286,17 @@ p {
   }
 
   .comm-how-section {
-    padding: 36px 14px 48px;
+    padding: 44px 20px 56px;
   }
 
   .comm-how-card {
-    padding: 20px 16px 22px;
-    gap: 18px;
+    padding: 24px 20px 26px;
+    gap: 20px;
   }
 
   .comm-how-box {
-    padding: 14px;
-    min-height: 168px;
+    padding: 16px;
+    min-height: 172px;
   }
 
   .comm-step1-grid {
@@ -9140,11 +9309,11 @@ p {
   }
 
   .comm-burbs-section {
-    padding: 18px 14px 28px;
+    padding: 24px 18px 36px;
   }
 
   .comm-burbs-card {
-    padding: 32px 18px 26px;
+    padding: 36px 20px 30px;
   }
 
   .comm-burbs-title {
@@ -9159,8 +9328,8 @@ p {
 @media (max-width: 440px) {
   .comm-bento-cta-pill,
   .comm-bento-qr-link {
-    padding: 11px 14px;
-    font-size: 10.5px;
+    padding: 14px 16px;
+    font-size: 11px;
   }
 
   .comm-qr-btns {
