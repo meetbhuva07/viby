@@ -4,12 +4,16 @@ import {
   ArrowUpRight,
   Briefcase,
   Building2,
+  Check,
+  Clock,
+  Cog,
   Coins,
   Compass,
   Hash,
   HeartHandshake,
   MessageCircle,
   Rocket,
+  Send,
   Sparkles,
   ThumbsUp,
   TrendingUp,
@@ -1136,39 +1140,27 @@ export default function CommunityPage() {
               </div>
 
               <div className="comm-int-grid">
-                {/* 1. Notion */}
+                {/* 1. Google */}
                 <div className="comm-int-card">
-                  <div className="comm-int-tile tile-navy">
-                    <span className="comm-int-wordmark ls-wide">NOTION</span>
-                  </div>
-                  <div className="comm-int-meta">
-                    <strong>Notion</strong>
-                    <span>Funding Lists &amp; Playbooks</span>
-                  </div>
-                </div>
-
-                {/* 2. WhatsApp */}
-                <div className="comm-int-card">
-                  <div className="comm-int-tile tile-emerald">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <div className="comm-int-tile tile-google">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                       <path
-                        d="M12 21c4.97 0 9-3.82 9-8.5S16.97 4 12 4 3 7.82 3 12.5c0 1.98.72 3.8 1.93 5.24L4 21l3.6-.88c1.32.57 2.82.88 4.4.88Z"
-                        stroke="#ffffff"
-                        strokeWidth="2.1"
-                        strokeLinejoin="round"
+                        fill="#4285F4"
+                        d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64Z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M12 24c3.24 0 5.96-1.07 7.95-2.9l-3.87-3a7.17 7.17 0 0 1-10.67-3.76H1.41v3.09A12 12 0 0 0 12 24Z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M5.41 14.34A7.18 7.18 0 0 1 5.03 12c0-.81.14-1.6.38-2.34V6.57H1.41a12 12 0 0 0 0 10.86l4-3.09Z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M12 4.77c1.76 0 3.35.61 4.6 1.8l3.45-3.45C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.41 6.57l4 3.09A7.17 7.17 0 0 1 12 4.77Z"
                       />
                     </svg>
-                    <span className="comm-int-wordmark">WhatsApp</span>
-                  </div>
-                  <div className="comm-int-meta">
-                    <strong>WhatsApp</strong>
-                    <span>Daily Builder Rooms</span>
-                  </div>
-                </div>
-
-                {/* 3. Google */}
-                <div className="comm-int-card">
-                  <div className="comm-int-tile tile-light">
                     <span className="comm-google-word" aria-label="Google">
                       <span className="g-blue">G</span>
                       <span className="g-red">o</span>
@@ -1179,15 +1171,24 @@ export default function CommunityPage() {
                     </span>
                   </div>
                   <div className="comm-int-meta">
-                    <strong>Google Workspace</strong>
+                    <strong>Google</strong>
                     <span>Live Meets &amp; Docs</span>
                   </div>
                 </div>
 
-                {/* 4. LinkedIn */}
+                {/* 2. LinkedIn */}
                 <div className="comm-int-card">
-                  <div className="comm-int-tile tile-periwinkle">
-                    <span className="comm-int-wordmark lg">LinkedIn</span>
+                  <div className="comm-int-tile tile-linkedin">
+                    <span className="comm-int-wordmark lg">Linked</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect width="24" height="24" rx="4" fill="#ffffff" />
+                      <circle cx="7.2" cy="7.2" r="1.5" fill="#0A66C2" />
+                      <rect x="5.9" y="10" width="2.6" height="8.5" rx="0.5" fill="#0A66C2" />
+                      <path
+                        fill="#0A66C2"
+                        d="M10.8 10h2.5v1.2a3.3 3.3 0 0 1 2.9-1.4c2.4 0 3.3 1.5 3.3 3.8v4.9H16.9v-4.2c0-1.2-.3-2.1-1.5-2.1s-1.9.8-1.9 2.1v4.2h-2.7V10Z"
+                      />
+                    </svg>
                   </div>
                   <div className="comm-int-meta">
                     <strong>LinkedIn</strong>
@@ -1195,32 +1196,35 @@ export default function CommunityPage() {
                   </div>
                 </div>
 
-                {/* 5. Figma */}
+                {/* 3. WhatsApp */}
                 <div className="comm-int-card">
-                  <div className="comm-int-tile tile-viby">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <rect x="6" y="3" width="6" height="6" rx="3" fill="#ffffff" />
-                      <rect x="12" y="3" width="6" height="6" rx="3" fill="#c7d6ff" />
-                      <rect x="6" y="9" width="6" height="6" rx="3" fill="#c7d6ff" />
-                      <circle cx="15" cy="12" r="3" fill="#ffffff" />
-                      <path d="M6 18a3 3 0 0 1 3-3h3v3a3 3 0 0 1-6 0Z" fill="#ffffff" />
+                  <div className="comm-int-tile tile-whatsapp">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        fill="#ffffff"
+                        d="M12.04 2a9.93 9.93 0 0 0-8.48 15.1L2 22l5.04-1.52A9.93 9.93 0 1 0 12.04 2Zm0 18.14a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.94.96-3.02-.2-.31a8.2 8.2 0 1 1 6.82 3.71Z"
+                      />
+                      <path
+                        fill="#ffffff"
+                        d="M16.56 14.37c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06a6.78 6.78 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.17 1.77 2.7 4.28 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.3Z"
+                      />
                     </svg>
-                    <span className="comm-int-wordmark">Figma</span>
+                    <span className="comm-int-wordmark">WhatsApp</span>
                   </div>
                   <div className="comm-int-meta">
-                    <strong>Figma</strong>
-                    <span>UI Critiques &amp; Kits</span>
+                    <strong>WhatsApp</strong>
+                    <span>Daily Builder Rooms</span>
                   </div>
                 </div>
 
-                {/* 6. Slack */}
+                {/* 4. Slack */}
                 <div className="comm-int-card">
-                  <div className="comm-int-tile tile-plum">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <rect x="4" y="10" width="5" height="2.4" rx="1.2" fill="#36c5f0" />
-                      <rect x="10" y="4" width="2.4" height="5" rx="1.2" fill="#2eb67d" />
-                      <rect x="15" y="11.6" width="5" height="2.4" rx="1.2" fill="#e01e5a" />
-                      <rect x="11.6" y="15" width="2.4" height="5" rx="1.2" fill="#ecb22e" />
+                  <div className="comm-int-tile tile-slack">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#E01E5A" d="M6.1 14.7a2 2 0 1 1-2-2h2v2Zm1 0a2 2 0 1 1 4 0v5a2 2 0 1 1-4 0v-5Z" />
+                      <path fill="#36C5F0" d="M9.1 6.1a2 2 0 1 1 2-2v2h-2Zm0 1a2 2 0 1 1 0 4h-5a2 2 0 1 1 0-4h5Z" />
+                      <path fill="#2EB67D" d="M17.7 9.1a2 2 0 1 1 2 2h-2v-2Zm-1 0a2 2 0 1 1-4 0v-5a2 2 0 1 1 4 0v5Z" />
+                      <path fill="#ECB22E" d="M14.7 17.7a2 2 0 1 1-2 2v-2h2Zm0-1a2 2 0 1 1 0-4h5a2 2 0 1 1 0 4h-5Z" />
                     </svg>
                     <span className="comm-int-wordmark">slack</span>
                   </div>
@@ -1230,10 +1234,36 @@ export default function CommunityPage() {
                   </div>
                 </div>
 
-                {/* 7. GitHub */}
+                {/* 5. Figma */}
                 <div className="comm-int-card">
-                  <div className="comm-int-tile tile-teal">
-                    <span className="comm-int-wordmark mono">github:live</span>
+                  <div className="comm-int-tile tile-figma">
+                    <svg viewBox="-6 -2 50 61" width="22" height="22" aria-hidden="true">
+                      <path fill="#0ACF83" d="M9.5 57a9.5 9.5 0 0 0 9.5-9.5V38H9.5a9.5 9.5 0 0 0 0 19Z" />
+                      <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5Z" />
+                      <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5Z" />
+                      <path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 1 1 0 19H19V0Z" />
+                      <path fill="#1ABCFE" d="M38 28.5a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0Z" />
+                    </svg>
+                    <span className="comm-int-wordmark">Figma</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Figma</strong>
+                    <span>UI Critiques &amp; Kits</span>
+                  </div>
+                </div>
+
+                {/* 6. GitHub */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile tile-github">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="#ffffff"
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.58 7.18 9.97.52.1.71-.23.71-.5 0-.25-.01-1.08-.01-1.96-2.92.63-3.54-1.24-3.54-1.24-.48-1.21-1.17-1.53-1.17-1.53-.95-.65.07-.64.07-.64 1.05.08 1.61 1.08 1.61 1.08.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.4-2.33-.26-4.78-1.16-4.78-5.18 0-1.14.41-2.08 1.08-2.81-.11-.27-.47-1.33.1-2.77 0 0 .88-.28 2.89 1.07a10.05 10.05 0 0 1 5.26 0c2.01-1.35 2.89-1.07 2.89-1.07.57 1.44.21 2.5.1 2.77.67.73 1.08 1.67 1.08 2.81 0 4.03-2.46 4.91-4.8 5.17.38.33.72.97.72 1.96 0 1.42-.01 2.56-.01 2.91 0 .28.19.61.72.5A10.51 10.51 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z"
+                      />
+                    </svg>
+                    <span className="comm-int-wordmark">GitHub</span>
                   </div>
                   <div className="comm-int-meta">
                     <strong>GitHub</strong>
@@ -1312,19 +1342,10 @@ export default function CommunityPage() {
             <h2 className="comm-how-title">
               Here&rsquo;s how <span className="comm-word-periwinkle">it works</span>
               <span className="comm-how-badge" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M5 19h14M12 19V5l7 5h-7"
-                    stroke="#111111"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path d="M17 10v4" stroke="#022fd1" strokeWidth="2" strokeLinecap="round" />
-                </svg>
+                <Cog className="comm-how-badge-ico" strokeWidth={2.2} />
               </span>
             </h2>
-            <p className="comm-how-sub">You&rsquo;re busy, so we&rsquo;ll make joining easy.</p>
+            <p className="comm-how-sub">You&rsquo;re busy, so we&rsquo;ll make this easy.</p>
           </Reveal>
 
           <div className="comm-how-grid">
@@ -1332,31 +1353,71 @@ export default function CommunityPage() {
             <Reveal className="comm-how-card">
               <div className="comm-how-box">
                 <div className="comm-step1-grid">
+                  {/* Pill 1: WhatsApp */}
                   <div className="comm-step1-pill is-outlined">
-                    <span className="comm-chk-dot dot-indigo">W</span>
+                    <span className="comm-chk-dot dot-wa">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          fill="#ffffff"
+                          d="M12.04 2a9.93 9.93 0 0 0-8.48 15.1L2 22l5.04-1.52A9.93 9.93 0 1 0 12.04 2Zm0 18.14a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.94.96-3.02-.2-.31a8.2 8.2 0 1 1 6.82 3.71Z"
+                        />
+                      </svg>
+                    </span>
                     <span>WhatsApp</span>
-                    <span className="comm-chk-mark">✓</span>
+                    <Check size={12} strokeWidth={2.8} className="comm-chk-mark-ico" />
                   </div>
+
+                  {/* Pill 2: Google */}
                   <div className="comm-step1-pill is-ghost" aria-hidden="true">
-                    <span className="comm-chk-dot dot-dark">G</span>
+                    <span className="comm-chk-dot dot-google">
+                      <svg width="12" height="12" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64Z" />
+                        <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.9l-3.87-3a7.17 7.17 0 0 1-10.67-3.76H1.41v3.09A12 12 0 0 0 12 24Z" />
+                        <path fill="#FBBC05" d="M5.41 14.34A7.18 7.18 0 0 1 5.03 12c0-.81.14-1.6.38-2.34V6.57H1.41a12 12 0 0 0 0 10.86l4-3.09Z" />
+                        <path fill="#EA4335" d="M12 4.77c1.76 0 3.35.61 4.6 1.8l3.45-3.45C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.41 6.57l4 3.09A7.17 7.17 0 0 1 12 4.77Z" />
+                      </svg>
+                    </span>
                     <span className="comm-skel comm-skel-sm" />
                   </div>
+
+                  {/* Pill 3: LinkedIn */}
                   <div className="comm-step1-pill is-ghost" aria-hidden="true">
-                    <span className="comm-chk-dot dot-blue">C</span>
+                    <span className="comm-chk-dot dot-linkedin">in</span>
                     <span className="comm-skel comm-skel-sm" />
                   </div>
+
+                  {/* Pill 4: Slack */}
                   <div className="comm-step1-pill is-outlined">
-                    <span className="comm-chk-dot dot-indigo">#</span>
-                    <span>Jobs Room</span>
-                    <span className="comm-chk-mark">✓</span>
+                    <span className="comm-chk-dot dot-slack">
+                      <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#E01E5A" d="M6.1 14.7a2 2 0 1 1-2-2h2v2Zm1 0a2 2 0 1 1 4 0v5a2 2 0 1 1-4 0v-5Z" />
+                        <path fill="#36C5F0" d="M9.1 6.1a2 2 0 1 1 2-2v2h-2Zm0 1a2 2 0 1 1 0 4h-5a2 2 0 1 1 0-4h5Z" />
+                        <path fill="#2EB67D" d="M17.7 9.1a2 2 0 1 1 2 2h-2v-2Zm-1 0a2 2 0 1 1-4 0v-5a2 2 0 1 1 4 0v5Z" />
+                        <path fill="#ECB22E" d="M14.7 17.7a2 2 0 1 1-2 2v-2h2Zm0-1a2 2 0 1 1 0-4h5a2 2 0 1 1 0 4h-5Z" />
+                      </svg>
+                    </span>
+                    <span>Slack</span>
+                    <Check size={12} strokeWidth={2.8} className="comm-chk-mark-ico" />
                   </div>
+
+                  {/* Pill 5: Ghost Outlined */}
                   <div className="comm-step1-pill is-outlined" aria-hidden="true">
                     <span className="comm-chk-dot dot-blank" />
                     <span className="comm-skel comm-skel-sm" />
-                    <span className="comm-chk-mark">✓</span>
+                    <Check size={12} strokeWidth={2.8} className="comm-chk-mark-ico" />
                   </div>
+
+                  {/* Pill 6: Figma */}
                   <div className="comm-step1-pill is-ghost" aria-hidden="true">
-                    <span className="comm-chk-dot dot-periwinkle">₹</span>
+                    <span className="comm-chk-dot dot-figma">
+                      <svg viewBox="-6 -2 50 61" width="11" height="11" aria-hidden="true">
+                        <path fill="#0ACF83" d="M9.5 57a9.5 9.5 0 0 0 9.5-9.5V38H9.5a9.5 9.5 0 0 0 0 19Z" />
+                        <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5Z" />
+                        <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5Z" />
+                        <path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 1 1 0 19H19V0Z" />
+                        <path fill="#1ABCFE" d="M38 28.5a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0Z" />
+                      </svg>
+                    </span>
                     <span className="comm-skel comm-skel-sm" />
                   </div>
                 </div>
@@ -1376,8 +1437,7 @@ export default function CommunityPage() {
               <div className="comm-how-copy">
                 <h3>Step 1</h3>
                 <p>
-                  Connect your WhatsApp account and pick your interest rooms—Jobs, Funding, Peer
-                  Help, or Networking.
+                  Connect your WhatsApp, Slack, LinkedIn, Google, and community platforms in seconds.
                 </p>
               </div>
             </Reveal>
@@ -1432,8 +1492,8 @@ export default function CommunityPage() {
               <div className="comm-how-copy">
                 <h3>Step 2</h3>
                 <p>
-                  Discover real openings, share funding opportunities, and track peer insights and
-                  discussions across every channel.
+                  Understand the full range of builder journeys, real openings, and community
+                  activities.
                 </p>
               </div>
             </Reveal>
@@ -1442,7 +1502,7 @@ export default function CommunityPage() {
             <Reveal delay={2} className="comm-how-card">
               <div className="comm-how-box">
                 <div className="comm-step3-head">
-                  <span>Send Welcome Alert</span>
+                  <span>Send Welcome Email</span>
                   <button
                     type="button"
                     aria-label="Toggle welcome alerts"
@@ -1452,9 +1512,33 @@ export default function CommunityPage() {
                 </div>
 
                 <div className="comm-step3-icons" aria-hidden="true">
-                  <span className="comm-chk-dot dot-indigo">#</span>
-                  <span className="comm-chk-dot dot-dark">W</span>
-                  <span className="comm-chk-dot dot-blue">₹</span>
+                  <span className="comm-chk-dot dot-github">
+                    <svg width="12" height="12" viewBox="0 0 24 24">
+                      <path
+                        fill="#ffffff"
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.58 7.18 9.97.52.1.71-.23.71-.5 0-.25-.01-1.08-.01-1.96-2.92.63-3.54-1.24-3.54-1.24-.48-1.21-1.17-1.53-1.17-1.53-.95-.65.07-.64.07-.64 1.05.08 1.61 1.08 1.61 1.08.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.4-2.33-.26-4.78-1.16-4.78-5.18 0-1.14.41-2.08 1.08-2.81-.11-.27-.47-1.33.1-2.77 0 0 .88-.28 2.89 1.07a10.05 10.05 0 0 1 5.26 0c2.01-1.35 2.89-1.07 2.89-1.07.57 1.44.21 2.5.1 2.77.67.73 1.08 1.67 1.08 2.81 0 4.03-2.46 4.91-4.8 5.17.38.33.72.97.72 1.96 0 1.42-.01 2.56-.01 2.91 0 .28.19.61.72.5A10.51 10.51 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z"
+                      />
+                    </svg>
+                  </span>
+                  <span className="comm-chk-dot dot-figma">
+                    <svg viewBox="-6 -2 50 61" width="11" height="11" aria-hidden="true">
+                      <path fill="#0ACF83" d="M9.5 57a9.5 9.5 0 0 0 9.5-9.5V38H9.5a9.5 9.5 0 0 0 0 19Z" />
+                      <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5Z" />
+                      <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5Z" />
+                      <path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 1 1 0 19H19V0Z" />
+                      <path fill="#1ABCFE" d="M38 28.5a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0Z" />
+                    </svg>
+                  </span>
+                  <span className="comm-chk-dot dot-slack">
+                    <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#E01E5A" d="M6.1 14.7a2 2 0 1 1-2-2h2v2Zm1 0a2 2 0 1 1 4 0v5a2 2 0 1 1-4 0v-5Z" />
+                      <path fill="#36C5F0" d="M9.1 6.1a2 2 0 1 1 2-2v2h-2Zm0 1a2 2 0 1 1 0 4h-5a2 2 0 1 1 0-4h5Z" />
+                      <path fill="#2EB67D" d="M17.7 9.1a2 2 0 1 1 2 2h-2v-2Zm-1 0a2 2 0 1 1-4 0v-5a2 2 0 1 1 4 0v5Z" />
+                      <path fill="#ECB22E" d="M14.7 17.7a2 2 0 1 1-2 2v-2h2Zm0-1a2 2 0 1 1 0-4h5a2 2 0 1 1 0 4h-5Z" />
+                    </svg>
+                  </span>
                 </div>
 
                 <div className="comm-step3-chart-row" aria-hidden="true">
@@ -1480,10 +1564,7 @@ export default function CommunityPage() {
                   <span className="comm-step3-count">481 Scheduled</span>
                   <div className="comm-step3-actions">
                     <span className="comm-step3-clock" aria-hidden="true">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
-                        <circle cx="12" cy="12" r="9" stroke="#ffffff" strokeWidth="2.1" />
-                        <path d="M12 7v5l3 2" stroke="#ffffff" strokeWidth="2.1" strokeLinecap="round" />
-                      </svg>
+                      <Clock size={12} strokeWidth={2.2} color="#ffffff" />
                     </span>
                     <button
                       type="button"
@@ -1491,14 +1572,7 @@ export default function CommunityPage() {
                       aria-label="Open WhatsApp QR"
                       onClick={() => scrollToQr("all")}
                     >
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7Z"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                      <Send size={12} strokeWidth={2.2} />
                     </button>
                   </div>
                 </div>
@@ -1507,8 +1581,7 @@ export default function CommunityPage() {
               <div className="comm-how-copy">
                 <h3>Step 3</h3>
                 <p>
-                  Join daily room alerts, build warm founder relationships, and accelerate your
-                  projects with the Viby community.
+                  Create workflows, schedule daily alerts, and track your community-building growth.
                 </p>
               </div>
             </Reveal>
