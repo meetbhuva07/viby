@@ -8402,22 +8402,23 @@ p {
 
 .comm-qr-modal-title-display {
   font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(26px, 3.8vw, 40px);
+  font-size: clamp(32px, 4.4vw, 48px);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.04;
   color: #ffffff;
-  margin: 0 0 16px;
+  padding: 14px 36px 10px;
+  margin: 0 0 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 10px;
 }
 
 .comm-modal-av {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   transform: translateY(0);
 }
 
@@ -9313,12 +9314,19 @@ p {
   }
 
   .comm-qr-modal-head {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
   .comm-qr-modal-title-display {
-    font-size: clamp(22px, 6.2vw, 28px);
+    font-size: clamp(26px, 7.2vw, 34px);
+    padding: 20px 32px 12px;
     margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .comm-modal-av {
+    width: 32px;
+    height: 32px;
   }
 
   .comm-qr-modal-close {
@@ -9328,9 +9336,31 @@ p {
     height: 32px;
   }
 
+  .comm-qr-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .comm-qr-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
   .comm-qr-tab {
-    padding: 7px 11px;
-    font-size: 11px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 7px;
+    gap: 0;
+    font-size: clamp(9px, 2.45vw, 10.8px);
+  }
+
+  .comm-qr-tab-dot {
+    display: none;
   }
 
   .comm-qr-bento-stage {
