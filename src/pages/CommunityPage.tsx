@@ -93,11 +93,19 @@ export default function CommunityPage() {
 
   useEffect(() => {
     if (!showQrModal) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setShowQrModal(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [showQrModal]);
 
   const activeRoom =
@@ -1837,7 +1845,7 @@ export default function CommunityPage() {
                       size={162}
                       level="M"
                       bgColor="#ffffff"
-                      fgColor="#022fd1"
+                      fgColor="#000000"
                       title={`Scan to join ${activeRoom.title} on WhatsApp`}
                     />
                   </div>
