@@ -7,6 +7,7 @@ import {
   Coins,
   Compass,
   Hash,
+  HeartHandshake,
   MessageCircle,
   Rocket,
   Sparkles,
@@ -973,49 +974,74 @@ export default function CommunityPage() {
         <div className="comm-love-scallop" aria-hidden="true" />
 
         <div className="comm-love-inner">
-          {/* Top Row: Mega Heading (2 cols) + Card 1 (Right Col) */}
-          <div className="comm-love-top-grid">
+          <div className="comm-love-masonry">
+            {/* Mega Heading spanning Cols 1-2 */}
             <Reveal className="comm-love-heading-wrap">
               <h2 className="comm-love-heading">
                 <span className="comm-love-line-1">Our</span>
-                <span className="comm-love-line-2">members</span>
-                <span className="comm-love-line-3">
-                  l
-                  <span className="comm-love-badge" aria-hidden="true">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M12 20.5s-6.5-4.35-8.5-8.2C1.9 9.2 3.7 5.5 7.2 5.5c2 0 3.5 1.1 4.8 2.6 1.3-1.5 2.8-2.6 4.8-2.6 3.5 0 5.3 3.7 3.7 6.8-2 3.85-8.5 8.2-8.5 8.2Z"
-                        fill="#022fd1"
-                        stroke="#ffffff"
-                        strokeWidth="1.5"
-                      />
-                    </svg>
+                <span className="comm-love-line-2-row">
+                  <span className="comm-love-line-2-text">members</span>
+                  <span className="comm-love-line-3">
+                    l
+                    <span className="comm-love-badge" aria-hidden="true">
+                      <HeartHandshake className="comm-love-badge-ico" strokeWidth={2.15} />
+                    </span>
+                    ve us.
                   </span>
-                  ve us.
                 </span>
               </h2>
             </Reveal>
 
-            <Reveal delay={1} className="comm-love-card">
-              <div className="comm-love-author">
-                <span className="comm-love-av">
-                  <img src={member2Img} alt="" />
-                </span>
-                <div>
-                  <strong>Diya Patel</strong>
-                  <span>Creative &amp; UI/UX Lead · Viby</span>
+            {/* Column 3 spanning Rows 1-2: Card 1 + Card 5 */}
+            <div className="comm-love-col-right">
+              <Reveal delay={1} className="comm-love-card">
+                <div className="comm-love-author">
+                  <span className="comm-love-av">
+                    <img src={member2Img} alt="" />
+                  </span>
+                  <div>
+                    <strong>Diya Patel</strong>
+                    <span>Founder &amp; UI Lead at Viby Circle</span>
+                  </div>
                 </div>
-              </div>
-              <p>
-                Viby Community is built around real builder connection — it helps interns land paid
-                gigs faster while growing meaningful mentorship and peer energy every day.
-              </p>
-            </Reveal>
-          </div>
+                <p>
+                  Viby Community has been designed with true builder connection in mind — it helps
+                  founders scale hiring, ship products faster, and keep real peer support active
+                  every single week.
+                </p>
+              </Reveal>
 
-          {/* Lower Row: 3 Staggered Columns */}
-          <div className="comm-love-bottom-grid">
-            {/* Column 1: 2 Stacked Cards */}
+              <Reveal delay={2} className="comm-love-card">
+                <div className="comm-love-author">
+                  <span className="comm-love-av">
+                    <img src={member2Img} alt="" />
+                  </span>
+                  <div>
+                    <strong>Meera Joshi</strong>
+                    <span>
+                      Mentor{" "}
+                      <em className="comm-love-org">
+                        VIBY
+                        <br />
+                        ACADEMY
+                      </em>
+                    </span>
+                  </div>
+                </div>
+                <p>
+                  Viby allowed us to connect 50+ cohort builders at once instead of 12.{" "}
+                  <button
+                    type="button"
+                    className="comm-love-inline-link"
+                    onClick={() => scrollToQr("funding")}
+                  >
+                    Read Case Study
+                  </button>
+                </p>
+              </Reveal>
+            </div>
+
+            {/* Column 1 Row 2: 2 Stacked Cards */}
             <div className="comm-love-col-left">
               <Reveal className="comm-love-card">
                 <div className="comm-love-author">
@@ -1024,17 +1050,17 @@ export default function CommunityPage() {
                   </span>
                   <div>
                     <strong>Kavya Shah</strong>
-                    <span>Brand Strategist · Kizzo</span>
+                    <span>Build With Driven Founders</span>
                   </div>
                 </div>
                 <p>
-                  A high-signal WhatsApp circle run by driven builders.{" "}
+                  A thoughtful network by great, builder-minded humans.{" "}
                   <button
                     type="button"
                     className="comm-love-inline-link"
                     onClick={() => scrollToQr("jobs")}
                   >
-                    Explore Jobs
+                    Read Case Study
                   </button>
                 </p>
               </Reveal>
@@ -1046,17 +1072,19 @@ export default function CommunityPage() {
                   </span>
                   <div>
                     <strong>Yash Solanki</strong>
-                    <span>Founder · D2C Ventures</span>
+                    <span>
+                      Entrepreneur <b className="comm-love-mark">d2c</b>
+                    </span>
                   </div>
                 </div>
                 <p>
-                  Viby helps me meet vetted developers, designers, and early hires straight inside
-                  one active circle — the team energy is INCREDIBLE!
+                  Viby helps me build deeper relationships with verified builders, and their team
+                  is INCREDIBLE!
                 </p>
               </Reveal>
             </div>
 
-            {/* Column 2: Middle Staggered Card */}
+            {/* Column 2 Row 2: Middle Staggered Card */}
             <div className="comm-love-col-mid">
               <Reveal delay={1} className="comm-love-card">
                 <div className="comm-love-author">
@@ -1065,37 +1093,14 @@ export default function CommunityPage() {
                   </span>
                   <div>
                     <strong>Rohan Desai</strong>
-                    <span>AI &amp; Full-Stack Lead · Aijamin</span>
+                    <span>
+                      Senior Builder <b className="comm-love-mark">aij</b>
+                    </span>
                   </div>
                 </div>
                 <p>
-                  The peer helping room unblocks tough React bugs and AI workflows in minutes
-                  instead of days.
-                </p>
-              </Reveal>
-            </div>
-
-            {/* Column 3: Right Staggered Card */}
-            <div className="comm-love-col-right">
-              <Reveal delay={2} className="comm-love-card">
-                <div className="comm-love-author">
-                  <span className="comm-love-av">
-                    <img src={member2Img} alt="" />
-                  </span>
-                  <div>
-                    <strong>Meera Joshi</strong>
-                    <span>Product Mentor · Viby Academy</span>
-                  </div>
-                </div>
-                <p>
-                  Our cohort members got connected to 50+ warm founder intros in weeks.{" "}
-                  <button
-                    type="button"
-                    className="comm-love-inline-link"
-                    onClick={() => scrollToQr("funding")}
-                  >
-                    Join Circle
-                  </button>
+                  Viby gives us the tools to make smarter hiring decisions and unblock engineering
+                  workflows in real time.
                 </p>
               </Reveal>
             </div>
@@ -1125,8 +1130,7 @@ export default function CommunityPage() {
                   We&rsquo;ve got &rsquo;em
                 </h2>
                 <p>
-                  Don&rsquo;t worry, we connect smoothly with the tools and platforms builders are
-                  already using.
+                  Don&rsquo;t worry, we connect smoothly with the tools you&rsquo;re already using.
                 </p>
               </div>
 
