@@ -8989,7 +8989,7 @@ p {
   .comm-bento-qr-link {
     width: 100%;
     justify-content: center;
-    padding: 14px 18px;
+    padding: 15px 18px;
   }
 
   .comm-stat-right {
@@ -8997,7 +8997,7 @@ p {
   }
 
   .comm-dots-svg {
-    height: clamp(56px, 14vw, 76px);
+    height: clamp(86px, 23vw, 114px);
   }
 
   .comm-showcase-section {
@@ -9173,7 +9173,7 @@ p {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 20px;
-    margin-bottom: 76px;
+    margin-bottom: 36px;
   }
 
   .comm-quote-avatars {
@@ -9199,28 +9199,12 @@ p {
   }
 
   .comm-dark-box {
-    padding: 80px 18px 78px;
-  }
-
-  .comm-dark-box-heading {
-    font-size: clamp(25px, 7vw, 34px);
-    line-height: 1.06;
-  }
-
-  .comm-dark-inline-icon {
-    width: 30px;
-    height: 30px;
-    transform: translateY(-2px);
-  }
-
-  .comm-dark-react-ico {
-    width: 16px;
-    height: 16px;
+    display: none;
   }
 
   .comm-dual-grid {
     grid-template-columns: 1fr;
-    margin-top: -50px;
+    margin-top: 0;
     padding: 0 4px;
     gap: 16px;
   }
