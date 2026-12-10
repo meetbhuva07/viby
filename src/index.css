@@ -9001,7 +9001,7 @@ p {
   }
 
   .comm-showcase-section {
-    padding-bottom: 52px;
+    padding-bottom: 44px;
   }
 
   .comm-showcase-inner {
@@ -9173,7 +9173,7 @@ p {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 20px;
-    margin-bottom: 36px;
+    margin-bottom: 0;
   }
 
   .comm-quote-avatars {
@@ -9198,39 +9198,8 @@ p {
     height: 126px;
   }
 
-  .comm-dark-box {
+  .comm-dark-showcase-wrap {
     display: none;
-  }
-
-  .comm-dual-grid {
-    grid-template-columns: 1fr;
-    margin-top: 0;
-    padding: 0 4px;
-    gap: 16px;
-  }
-
-  .comm-dual-card {
-    padding: 24px 20px;
-    gap: 20px;
-  }
-
-  .comm-dual-ui-left {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding-top: 14px;
-  }
-
-  .comm-tiles-2x2 {
-    grid-template-columns: 1fr;
-  }
-
-  .comm-join-bar {
-    padding: 6px;
-    gap: 8px;
-  }
-
-  .comm-join-bar-btn {
-    padding: 8px 14px;
   }
 
   .comm-int-stage {
