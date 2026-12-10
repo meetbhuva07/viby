@@ -1441,62 +1441,66 @@ export default function CommunityPage() {
             {/* Step 2 */}
             <Reveal delay={1} className="comm-how-card">
               <div className="comm-how-box comm-step2-box">
-                <span className="comm-step-kicker">Most Active</span>
+                <div className="comm-step2-stage">
+                  <span className="comm-step-kicker">Most Active</span>
 
-                <div className="comm-step2-top">
-                  <div className="comm-dash-avatars comm-step2-avs">
-                    <img src={member2Img} alt="" />
-                    <img src={member1Img} alt="" />
-                    <img src={member3Img} alt="" />
-                  </div>
-                  <div className="comm-step2-count-col">
-                    <span className="comm-skel comm-skel-md" aria-hidden="true" />
-                    <strong>500</strong>
-                  </div>
-                </div>
-
-                <div className="comm-step2-lower">
-                  <div className="comm-step2-meta-skels">
-                    <span className="comm-skel comm-skel-md" aria-hidden="true" />
-                    <span className="comm-skel comm-skel-lg" aria-hidden="true" />
-                    <span className="comm-step2-bottom-label">Messages Sent</span>
-                    <span className="comm-skel comm-skel-pill" aria-hidden="true" />
+                  <div className="comm-step2-top">
+                    <div className="comm-dash-avatars comm-step2-avs">
+                      <img src={member2Img} alt="" />
+                      <img src={member1Img} alt="" />
+                      <img src={member3Img} alt="" />
+                    </div>
+                    <div className="comm-step2-count-col">
+                      <span className="comm-skel comm-skel-md" aria-hidden="true" />
+                      <strong>500</strong>
+                    </div>
                   </div>
 
-                  <svg
-                    viewBox="0 0 80 80"
-                    fill="none"
-                    className="comm-step2-donut-svg"
-                    aria-hidden="true"
-                  >
-                    <circle cx="40" cy="40" r="26" stroke="#c7d6ff" strokeWidth="14" />
-                    <circle
-                      cx="40"
-                      cy="40"
-                      r="26"
-                      stroke="#7da2ff"
-                      strokeWidth="14"
-                      strokeDasharray="58 164"
-                      strokeDashoffset="-10"
-                    />
-                    <circle
-                      cx="40"
-                      cy="40"
-                      r="26"
-                      stroke="#022fd1"
-                      strokeWidth="14"
-                      strokeDasharray="44 164"
-                      strokeDashoffset="-72"
-                    />
-                    <path
-                      d="M -32 -16 C -30 4, -8 6, -2 -6 C 4 -17, -11 -22, -14 -10 C -17 4, 2 18, 22 22"
-                      stroke="#111111"
-                      strokeWidth="1.3"
-                      strokeDasharray="2.5 2.5"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="22" cy="22" r="2.8" fill="#111111" />
-                  </svg>
+                  <div className="comm-step2-lower">
+                    <div className="comm-step2-meta-skels">
+                      <span className="comm-skel comm-skel-md" aria-hidden="true" />
+                      <span className="comm-skel comm-skel-lg" aria-hidden="true" />
+                      <span className="comm-step2-bottom-label">Messages Sent</span>
+                      <span className="comm-skel comm-skel-pill" aria-hidden="true" />
+                    </div>
+
+                    <div className="comm-step2-donut-wrap">
+                      <svg
+                        viewBox="0 0 100 100"
+                        fill="none"
+                        className="comm-step2-donut-svg"
+                        aria-hidden="true"
+                      >
+                        <circle cx="50" cy="50" r="32" stroke="#fad9e3" strokeWidth="18" />
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r="32"
+                          stroke="#cdecd4"
+                          strokeWidth="18"
+                          strokeDasharray="92 202"
+                          strokeDashoffset="0"
+                        />
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r="32"
+                          stroke="#fbd2bd"
+                          strokeWidth="18"
+                          strokeDasharray="50.3 202"
+                          strokeDashoffset="50.3"
+                        />
+                        <path
+                          d="M -64 -18 C -64 14, -18 20, -14 -4 C -10 -17, -36 -18, -32 4 C -26 26, -2 24, 25 30"
+                          stroke="#111111"
+                          strokeWidth="1.45"
+                          strokeDasharray="2.8 2.8"
+                          strokeLinecap="round"
+                        />
+                        <circle cx="25" cy="30" r="3.4" fill="#111111" />
+                      </svg>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -1633,7 +1637,7 @@ export default function CommunityPage() {
             <svg
               viewBox="0 0 1120 144"
               preserveAspectRatio="xMidYMid slice"
-              className="comm-mosaic-svg"
+              className="comm-mosaic-svg comm-mosaic-svg-desktop"
             >
               <defs>
                 <pattern
@@ -1703,6 +1707,58 @@ export default function CommunityPage() {
                   y="0"
                   width="190"
                   height="160"
+                  preserveAspectRatio="xMidYMin slice"
+                  style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
+                />
+              </g>
+            </svg>
+
+            <svg
+              viewBox="0 0 576 144"
+              preserveAspectRatio="xMidYMid meet"
+              className="comm-mosaic-svg comm-mosaic-svg-mobile"
+            >
+              <defs>
+                <pattern
+                  id="comm-mosaic-pattern-mobile"
+                  width="36"
+                  height="36"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="18" cy="18" r="17.4" fill="#ffffff" />
+                </pattern>
+                <mask id="comm-mosaic-mask-mobile">
+                  <rect width="576" height="144" fill="#000000" />
+                  <rect width="576" height="144" fill="url(#comm-mosaic-pattern-mobile)" />
+                </mask>
+              </defs>
+
+              <g mask="url(#comm-mosaic-mask-mobile)">
+                <rect width="576" height="144" fill="#c7d6ff" />
+                <image
+                  href={member2Img}
+                  x="0"
+                  y="0"
+                  width="192"
+                  height="156"
+                  preserveAspectRatio="xMidYMin slice"
+                  style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
+                />
+                <image
+                  href={member1Img}
+                  x="192"
+                  y="0"
+                  width="192"
+                  height="156"
+                  preserveAspectRatio="xMidYMin slice"
+                  style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
+                />
+                <image
+                  href={member3Img}
+                  x="384"
+                  y="0"
+                  width="192"
+                  height="156"
                   preserveAspectRatio="xMidYMin slice"
                   style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
                 />
