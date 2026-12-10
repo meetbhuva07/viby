@@ -131,6 +131,34 @@ function LiveBrowser({ project }: { project: Project }) {
   );
 }
 
+type AppTrack = {
+  badge: string;
+  title: string;
+  desc: string;
+  tags: string[];
+};
+
+const APP_TRACKS: AppTrack[] = [
+  {
+    badge: "iOS & Android",
+    title: "Consumer & D2C Mobile Apps",
+    desc: "Fast, tactile React Native and Flutter shopping, loyalty, and brand companion experiences engineered for daily retention.",
+    tags: ["React Native", "Push & Deep Links", "Checkout UX"],
+  },
+  {
+    badge: "FinTech & Ops",
+    title: "Real-Time Business & Ledger Apps",
+    desc: "Secure mobile dashboards for brokers, field teams, and founders to approve workflows, track ledgers, and act offline-first.",
+    tags: ["Biometric Auth", "Live Sync", "Role Access"],
+  },
+  {
+    badge: "AI-First",
+    title: "Smart Assistant & Booking Apps",
+    desc: "Voice, camera, and AI-assisted mobile utilities connecting customer onboarding directly with WhatsApp and cloud APIs.",
+    tags: ["AI Workflows", "WhatsApp API", "Cloud Backend"],
+  },
+];
+
 export default function Work({
   showAll = false,
   showToggle = true,
@@ -139,7 +167,11 @@ export default function Work({
   showToggle?: boolean;
 }) {
   // Web Development is selected as default
-  const [activeSubsection, setActiveSubsection] = useState<"web-dev" | "photo-editing">("web-dev");
+  const [activeSubsection, setActiveSubsection] = useState<
+    "web-dev" | "app-dev" | "photo-editing"
+  >("web-dev");
+
+  const currentTab = !showToggle ? "web-dev" : activeSubsection;
 
   return (
     <section className="section work" id="work">
@@ -148,11 +180,17 @@ export default function Work({
         <div>
           {/* <span className="subsection-badge">[ OUR WORK ]</span> */}
           <h2>
-            {!showToggle || activeSubsection === "web-dev" ? (
+            {currentTab === "web-dev" ? (
               <>
                 Ideas are easy.
                 <br />
                 <span>Execution is the work.</span>
+              </>
+            ) : currentTab === "app-dev" ? (
+              <>
+                Mobile &amp; Cross-Platform.
+                <br />
+                <span>Apps built to scale.</span>
               </>
             ) : (
               <>
@@ -163,13 +201,15 @@ export default function Work({
             )}
           </h2>
           <p className="pt-4">
-            {!showToggle || activeSubsection === "web-dev"
+            {currentTab === "web-dev"
               ? "We’ve engineered digital platforms, web applications, fintech ecosystems, and e-commerce infrastructure."
-              : "A curated showcase of high-end AI product imagery, luxury product renders, and hyper-realistic commercial visuals."}
+              : currentTab === "app-dev"
+                ? "Native-feel iOS and Android applications, real-time operations dashboards, and mobile-first product experiences."
+                : "A curated showcase of high-end AI product imagery, luxury product renders, and hyper-realistic commercial visuals."}
           </p>
         </div>
 
-        {/* Subsection Switcher Tabs */}
+        {/* Subsection Switcher Tabs (Full Width 3-Part Toggle) */}
         {showToggle && (
           <div className="work-subsections-nav" role="tablist" aria-label="Work Subsections">
             <button
@@ -182,6 +222,17 @@ export default function Work({
               <span className="tab-indicator" />
               <span>Web Development</span>
               <span className="tab-count-badge">{PROJECTS.length}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSubsection === "app-dev"}
+              onClick={() => setActiveSubsection("app-dev")}
+              className={cn("work-tab-btn", activeSubsection === "app-dev" && "active")}
+            >
+              <span className="tab-indicator" />
+              <span>App Development</span>
+              <span className="tab-count-badge">{APP_TRACKS.length}</span>
             </button>
             <button
               type="button"
@@ -199,7 +250,7 @@ export default function Work({
       </div>
 
       {/* Subsection Content */}
-      {!showToggle || activeSubsection === "web-dev" ? (
+      {currentTab === "web-dev" ? (
         <div className="projects-grid-2x2">
           {PROJECTS.map((project, i) => (
             <Reveal
@@ -218,21 +269,46 @@ export default function Work({
                   <p>{project.name}</p>
                   <span>{project.desc}</span>
                 </div>
-                <ul>
-                  {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-                <a
-                  href={project.fullUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit ${project.name} at ${project.url}`}
-                  title={`Open ${project.url}`}
-                >
-                  ↗
-                </a>
+                <div className="project-footer">
+                  <ul>
+                    {project.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <a
+                    href={project.fullUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${project.name} at ${project.url}`}
+                    title={`Open ${project.url}`}
+                  >
+                    ↗
+                  </a>
+                </div>
               </div>
+            </Reveal>
+          ))}
+        </div>
+      ) : currentTab === "app-dev" ? (
+        <div className="work-app-grid">
+          {APP_TRACKS.map((track, i) => (
+            <Reveal
+              as="article"
+              key={track.title}
+              delay={(i % 3) as 0 | 1 | 2}
+              className="work-app-card"
+            >
+              <span className="work-app-badge">{track.badge}</span>
+              <h3>{track.title}</h3>
+              <p>{track.desc}</p>
+              <ul className="work-app-tags">
+                {track.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+              <a className="button button-blue work-app-cta" href="#/contact">
+                Build Your App <span>→</span>
+              </a>
             </Reveal>
           ))}
         </div>
