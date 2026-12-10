@@ -3394,6 +3394,10 @@ p {
   color: var(--ink);
 }
 
+.section-heading.acad-programs-black h2 .acad-heading-line1 {
+  color: var(--blue);
+}
+
 .acad-heading-line2 > span {
   color: var(--blue);
 }
