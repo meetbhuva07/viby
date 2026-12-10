@@ -7803,7 +7803,7 @@ p {
   line-height: 1.56;
   letter-spacing: -0.005em;
   color: #eef1f8;
-  max-width: 480px;
+  max-width: 680px;
   margin: 0;
   font-weight: 700;
 }
@@ -9045,6 +9045,14 @@ p {
 
   .comm-int-box {
     padding: 36px 16px 38px;
+  }
+
+  .comm-int-header p {
+    font-size: 13.5px;
+  }
+
+  .comm-int-br {
+    display: none;
   }
 
   .comm-int-grid {

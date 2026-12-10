@@ -1130,7 +1130,8 @@ export default function CommunityPage() {
                   We&rsquo;ve got &rsquo;em
                 </h2>
                 <p>
-                  Don&rsquo;t worry, we connect smoothly with the tools you&rsquo;re already using.
+                  Don&rsquo;t worry, we connect smoothly with the
+                  <br className="comm-int-br" /> tools you&rsquo;re already using.
                 </p>
               </div>
 
