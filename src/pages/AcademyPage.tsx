@@ -1,3 +1,7 @@
+import { ArrowRight, Play, UserRound, Video } from "lucide-react";
+import member1Img from "../assets/team/member-1.jpg";
+import member2Img from "../assets/team/member-2.jpg";
+import member3Img from "../assets/team/member-3.jpg";
 import Reveal from "../components/Reveal";
 import Cta from "../components/Cta";
 import { TeamSection } from "../components/TeamSection";
@@ -45,25 +49,75 @@ export default function AcademyPage() {
   return (
     <div className="page academy-page">
       {/* Hero */}
-      <section className="page-hero">
-        <Reveal>
-          <h1>
-            Learn by doing. <em>Not just by watching.</em>
-          </h1>
-          <p className="page-hero-summary">
-            Viby Academy gives college students and freshers the opportunity to learn
-            practical skills, work on real projects and start building their professional
-            careers.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-blue" href="#programs">
-              Explore Programs <span>↓</span>
+      <section className="acad-hero">
+        <div className="acad-hero-grid-bg" aria-hidden="true" />
+        <span className="acad-grid-block block-1" aria-hidden="true" />
+        <span className="acad-grid-block block-2" aria-hidden="true" />
+        <span className="acad-grid-block block-3" aria-hidden="true" />
+
+        <div className="acad-hero-inner">
+          <Reveal className="acad-hero-center">
+            <div className="acad-hero-proof">
+              <div className="acad-hero-proof-avs" aria-hidden="true">
+                <img src={member2Img} alt="" />
+                <img src={member1Img} alt="" />
+                <img src={member3Img} alt="" />
+              </div>
+              <span>500+ student projects &amp; reviews</span>
+            </div>
+
+            <h1 className="acad-hero-title">
+              Learn by doing.
+              <br />
+              <span className="acad-hero-accent">Not just by watching.</span>
+            </h1>
+
+            <p className="acad-hero-sub">
+              Viby Academy gives college students and freshers a complete learning experience that
+              helps you gain real, job-ready skills and take the next step in your career.
+            </p>
+
+            <a className="acad-hero-pill-btn" href="#programs">
+              <span>EXPLORE PROGRAMS</span>
+              <span className="acad-pill-circle" aria-hidden="true">
+                <ArrowRight size={16} strokeWidth={2.1} />
+              </span>
             </a>
-            <a className="under-link" href="#/contact">
-              Apply Now <span>↗</span>
-            </a>
+          </Reveal>
+
+          <div className="acad-hero-floats">
+            <div className="acad-float-card acad-float-stat acad-float-stat-left">
+              <span className="acad-float-ico" aria-hidden="true">
+                <UserRound size={17} strokeWidth={1.9} />
+              </span>
+              <div className="acad-float-copy">
+                <strong>15+</strong>
+                <span>Industry mentors</span>
+              </div>
+            </div>
+
+            <div className="acad-float-photo acad-float-photo-left" aria-hidden="true">
+              <img src={member1Img} alt="" />
+            </div>
+
+            <div className="acad-float-card acad-float-stat acad-float-stat-right">
+              <span className="acad-float-ico" aria-hidden="true">
+                <Video size={17} strokeWidth={1.9} />
+              </span>
+              <div className="acad-float-copy">
+                <strong>50+</strong>
+                <span>Live project sprints</span>
+              </div>
+            </div>
+
+            <div className="acad-float-photo acad-float-video-right" aria-hidden="true">
+              <img src={member3Img} alt="" />
+              <span className="acad-float-play">
+                <Play size={11} fill="currentColor" strokeWidth={2} />
+              </span>
+            </div>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* Programs */}

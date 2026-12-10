@@ -3128,6 +3128,351 @@ p {
 }
 
 /* Academy Page */
+.acad-hero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, rgba(125, 162, 255, 0.12), transparent 62%), #ffffff;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(74px, 9.5vw, 126px) clamp(20px, 5vw, 64px) clamp(82px, 10vw, 134px);
+}
+
+.acad-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(2, 47, 209, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 47, 209, 0.05) 1px, transparent 1px);
+  background-size: 88px 88px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000000 58%, transparent 100%);
+}
+
+.acad-grid-block {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  background: rgba(125, 162, 255, 0.09);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.acad-grid-block.block-1 {
+  top: 0;
+  left: 88px;
+}
+
+.acad-grid-block.block-2 {
+  top: 176px;
+  right: 176px;
+}
+
+.acad-grid-block.block-3 {
+  bottom: 0;
+  right: 176px;
+}
+
+.acad-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.acad-hero-center {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.acad-hero-proof {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  background: rgba(219, 230, 255, 0.55);
+  border: 1px solid rgba(125, 162, 255, 0.45);
+  margin-bottom: 24px;
+}
+
+.acad-hero-proof-avs {
+  display: flex;
+  align-items: center;
+}
+
+.acad-hero-proof-avs img {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid #7da2ff;
+  background: #dbe6ff;
+  margin-left: -7px;
+  box-shadow: 0 2px 6px rgba(2, 47, 209, 0.12);
+}
+
+.acad-hero-proof-avs img:first-child {
+  margin-left: 0;
+}
+
+.acad-hero-proof span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  letter-spacing: -0.01em;
+}
+
+.acad-hero-title {
+  font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(34px, 5.2vw, 66px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  color: #0a0a0c;
+  margin: 0 0 20px;
+}
+
+.acad-hero-accent {
+  color: #022fd1;
+}
+
+.acad-hero-sub {
+  max-width: 570px;
+  margin: 0 auto 30px;
+  font-size: clamp(14px, 1.32vw, 16px);
+  line-height: 1.62;
+  color: #4b5563;
+}
+
+.acad-hero-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 6px 6px 26px;
+  border-radius: 999px;
+  background: #022fd1;
+  color: #ffffff;
+  text-decoration: none;
+  font: 700 11.5px "DM Mono", monospace;
+  letter-spacing: 0.06em;
+  box-shadow: 0 12px 28px rgba(2, 47, 209, 0.26);
+  transition:
+    background-color 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
+}
+
+.acad-hero-pill-btn:hover {
+  background: #012199;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(2, 47, 209, 0.36);
+}
+
+.acad-pill-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #022fd1;
+  display: grid;
+  place-items: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+}
+
+.acad-hero-pill-btn:hover .acad-pill-circle {
+  background: #dbe6ff;
+  transform: translateX(2px);
+}
+
+.acad-hero-floats {
+  display: contents;
+}
+
+.acad-float-card {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(125, 162, 255, 0.38);
+  border-radius: 14px;
+  padding: 13px 20px 13px 13px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  box-shadow: 0 14px 34px rgba(2, 47, 209, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.acad-float-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #eff4ff;
+  border: 1px solid rgba(125, 162, 255, 0.45);
+  color: #022fd1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.acad-float-copy {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 2px;
+}
+
+.acad-float-copy strong {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #022fd1;
+}
+
+.acad-float-copy span {
+  font-size: 12px;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.acad-float-stat-left {
+  left: clamp(6px, 2vw, 32px);
+  top: 56%;
+}
+
+.acad-float-stat-right {
+  right: clamp(6px, 2vw, 32px);
+  top: 30%;
+}
+
+.acad-float-photo {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #dbe6ff;
+  border: 2.5px solid #7da2ff;
+  box-shadow: 0 14px 32px rgba(2, 47, 209, 0.14);
+}
+
+.acad-float-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.acad-float-photo-left {
+  left: clamp(56px, 8vw, 118px);
+  bottom: -22px;
+}
+
+.acad-float-video-right {
+  right: clamp(56px, 8vw, 118px);
+  top: 63%;
+}
+
+.acad-float-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid rgba(125, 162, 255, 0.7);
+  color: #022fd1;
+  display: grid;
+  place-items: center;
+  padding-left: 2px;
+  box-shadow: 0 4px 12px rgba(2, 47, 209, 0.2);
+}
+
+@media (max-width: 1180px) {
+  .acad-hero {
+    padding: 68px 22px 68px;
+  }
+
+  .acad-hero-floats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 440px;
+    margin: 34px auto 0;
+  }
+
+  .acad-float-card {
+    position: static;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .acad-float-photo {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .acad-hero {
+    padding: 76px 18px 54px;
+  }
+
+  .acad-grid-block {
+    display: none;
+  }
+
+  .acad-hero-proof {
+    margin-bottom: 18px;
+  }
+
+  .acad-hero-proof span {
+    font-size: 12px;
+  }
+
+  .acad-hero-title {
+    font-size: clamp(32px, 9.2vw, 44px);
+    margin-bottom: 14px;
+  }
+
+  .acad-hero-sub {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .acad-hero-pill-btn {
+    padding: 6px 6px 6px 20px;
+    gap: 12px;
+    font-size: 11px;
+  }
+
+  .acad-pill-circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .acad-hero-floats {
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .acad-float-ico {
+    width: 32px;
+    height: 32px;
+  }
+
+  .acad-float-copy strong {
+    font-size: 13px;
+  }
+
+  .acad-float-copy span {
+    font-size: 11px;
+  }
+}
+
 .programs-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
