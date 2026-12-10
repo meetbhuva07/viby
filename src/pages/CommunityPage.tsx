@@ -1,6 +1,21 @@
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { ArrowUpRight, Building2, Wrench } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Building2,
+  Coins,
+  Compass,
+  Hash,
+  MessageCircle,
+  Rocket,
+  Sparkles,
+  ThumbsUp,
+  TrendingUp,
+  Users,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import member1Img from "../assets/team/member-1.jpg";
 import member2Img from "../assets/team/member-2.jpg";
 import member3Img from "../assets/team/member-3.jpg";
@@ -669,23 +684,23 @@ export default function CommunityPage() {
             <div className="comm-peek-visual" aria-hidden="true">
               {/* Vertical dashed lines + black sweeping bezier curve */}
               <svg
-                viewBox="0 0 560 280"
+                viewBox="0 0 560 300"
                 fill="none"
                 preserveAspectRatio="none"
                 className="comm-peek-curve-svg"
               >
-                <line x1="120" y1="0" x2="120" y2="280" stroke="rgba(17,17,17,0.16)" strokeWidth="1" strokeDasharray="2 3" />
-                <line x1="280" y1="0" x2="280" y2="280" stroke="rgba(17,17,17,0.16)" strokeWidth="1" strokeDasharray="2 3" />
-                <line x1="440" y1="0" x2="440" y2="280" stroke="rgba(17,17,17,0.16)" strokeWidth="1" strokeDasharray="2 3" />
+                <line x1="120" y1="0" x2="120" y2="300" stroke="rgba(17,17,17,0.16)" strokeWidth="1" strokeDasharray="2 3" />
+                <line x1="300" y1="0" x2="300" y2="300" stroke="rgba(17,17,17,0.16)" strokeWidth="1" strokeDasharray="2 3" />
+                <line x1="460" y1="0" x2="460" y2="300" stroke="rgba(17,17,17,0.16)" strokeWidth="1" strokeDasharray="2 3" />
                 <path
-                  d="M42 280 C92 178, 175 170, 212 195 C255 224, 286 155, 342 152 C408 148, 466 196, 514 82"
+                  d="M36 300 C84 185, 165 182, 214 218 C256 248, 288 158, 344 156 C394 154, 412 248, 456 218 C494 192, 504 68, 560 36"
                   stroke="#111111"
-                  strokeWidth="4.2"
+                  strokeWidth="4.4"
                   strokeLinecap="round"
                 />
               </svg>
 
-              {/* Floating # Badges & Soft Nodes */}
+              {/* Floating # Badges */}
               <span className="comm-float-hash hash-top">#</span>
               <span className="comm-float-hash hash-btm">#</span>
 
@@ -694,15 +709,7 @@ export default function CommunityPage() {
                 <span className="comm-node-label">New members</span>
                 <div className="comm-node-big">
                   <strong>550</strong>
-                  <svg width="22" height="14" viewBox="0 0 22 14" fill="none">
-                    <path
-                      d="M1 12L7 6.5L11.5 9.5L20.5 1.5M20.5 1.5H16M20.5 1.5V6"
-                      stroke="#022fd1"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <TrendingUp size={17} strokeWidth={2.3} color="#0331d0" />
                 </div>
                 <div className="comm-node-avatars">
                   <span className="comm-n-av ring-blue"><img src={member2Img} alt="" /></span>
@@ -715,7 +722,9 @@ export default function CommunityPage() {
               {/* Card B: Bottom-Left (+8,173 New Messages) */}
               <div className="comm-peek-node node-messages">
                 <div className="comm-node-top-row">
-                  <span className="comm-node-ico ico-blue">W</span>
+                  <span className="comm-node-ico ico-blue">
+                    <MessageCircle size={13} strokeWidth={2.3} />
+                  </span>
                   <div className="comm-node-skels">
                     <span className="comm-skel comm-skel-md" />
                     <span className="comm-skel comm-skel-sm" />
@@ -725,17 +734,17 @@ export default function CommunityPage() {
                 <strong className="comm-node-mid">+8,173</strong>
               </div>
 
-              {/* Small Floating Rocket/Spark Badge */}
+              {/* Small Floating Medallion Left on Curve */}
               <span className="comm-float-circle circle-left">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12h14M12 5l7 7-7 7" stroke="#111111" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <Compass size={17} strokeWidth={2.1} color="#0331d0" />
               </span>
 
-              {/* Card C: Center-Right (305 Job placements / 1.2K Active) */}
+              {/* Card C: Center-Right (305 Job referrals / 1.2K Active) */}
               <div className="comm-peek-node node-enroll">
                 <div className="comm-node-split">
-                  <span className="comm-node-ico ico-wa">J:</span>
+                  <span className="comm-node-ico ico-wa">
+                    <Briefcase size={13} strokeWidth={2.3} />
+                  </span>
                   <div>
                     <span className="comm-node-label">Job referrals</span>
                     <strong className="comm-node-sm-val">305</strong>
@@ -745,22 +754,25 @@ export default function CommunityPage() {
                 </div>
               </div>
 
-              {/* Small Floating Bolt Badge */}
+              {/* Larger Floating Medallion Right on Curve */}
               <span className="comm-float-circle circle-right">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z" stroke="#022fd1" strokeWidth="2" strokeLinejoin="round" fill="#ffffff" />
-                </svg>
+                <Sparkles size={21} strokeWidth={2.1} color="#0331d0" />
               </span>
 
-              {/* Card D: Top-Right (+291 New Builders) */}
+              {/* Card D: Top-Right (+291 Funding leads) */}
               <div className="comm-peek-node node-discord">
                 <div className="comm-node-split">
-                  <span className="comm-node-ico ico-indigo">₹</span>
+                  <span className="comm-node-ico ico-indigo">
+                    <Coins size={13} strokeWidth={2.3} />
+                  </span>
                   <div>
                     <span className="comm-node-label">Funding leads</span>
                     <strong className="comm-node-sm-val">+291</strong>
-                    <span className="comm-skel comm-skel-sm" />
                   </div>
+                </div>
+                <div className="comm-node-skels-btm">
+                  <span className="comm-skel comm-skel-lg" />
+                  <span className="comm-skel comm-skel-md" />
                 </div>
               </div>
             </div>
@@ -773,11 +785,21 @@ export default function CommunityPage() {
               <div className="comm-roof-ui">
                 <div className="comm-roof-card">
                   <div className="comm-roof-icons" aria-hidden="true">
-                    <span className="comm-roof-badge badge-dark">#</span>
-                    <span className="comm-roof-badge badge-indigo is-selected">W</span>
-                    <span className="comm-roof-badge badge-blue">J:</span>
-                    <span className="comm-roof-badge badge-periwinkle">C</span>
-                    <span className="comm-roof-badge badge-dark">₹</span>
+                    <span className="comm-roof-badge badge-dark">
+                      <Hash size={13} strokeWidth={2.3} />
+                    </span>
+                    <span className="comm-roof-badge badge-indigo is-selected">
+                      <MessageCircle size={14} strokeWidth={2.3} />
+                    </span>
+                    <span className="comm-roof-badge badge-blue">
+                      <Briefcase size={13} strokeWidth={2.3} />
+                    </span>
+                    <span className="comm-roof-badge badge-periwinkle">
+                      <Users size={13} strokeWidth={2.3} />
+                    </span>
+                    <span className="comm-roof-badge badge-dark">
+                      <Coins size={13} strokeWidth={2.3} />
+                    </span>
                     <span className="comm-roof-badge badge-ghost" />
                     <span className="comm-roof-badge badge-ghost" />
                   </div>
@@ -796,7 +818,12 @@ export default function CommunityPage() {
                     </div>
                     <div>
                       <span>Helpful</span>
-                      <strong>872 👍 🚀 ⚡</strong>
+                      <strong className="comm-helpful-val">
+                        872
+                        <ThumbsUp size={11} strokeWidth={2.4} color="#0331d0" />
+                        <Rocket size={11} strokeWidth={2.4} color="#7da2ff" />
+                        <Zap size={11} strokeWidth={2.4} color="#0331d0" />
+                      </strong>
                     </div>
                   </div>
                 </div>
@@ -809,10 +836,7 @@ export default function CommunityPage() {
                   <div className="comm-engage-center">
                     <span>Engagement</span>
                     <strong>
-                      High{" "}
-                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none">
-                        <path d="M1 10L6 5.5L10 8L16.5 1.5M16.5 1.5H13M16.5 1.5V5" stroke="#0331d0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+                      High <TrendingUp size={14} strokeWidth={2.3} color="#0331d0" />
                     </strong>
                   </div>
                   <div className="comm-roof-skel-col align-right" aria-hidden="true">
@@ -921,9 +945,7 @@ export default function CommunityPage() {
                     <span className="comm-declunk-label">New Builders Weekly</span>
                     <div className="comm-growth-val">
                       <strong>+1.2K</strong>
-                      <svg width="16" height="10" viewBox="0 0 18 12" fill="none">
-                        <path d="M1 10L6 5.5L10 8L16.5 1.5M16.5 1.5H13M16.5 1.5V5" stroke="#022fd1" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+                      <TrendingUp size={15} strokeWidth={2.3} color="#0331d0" />
                     </div>
                     <svg viewBox="0 0 180 46" fill="none" className="comm-spark-svg" aria-hidden="true">
                       <line x1="25" y1="0" x2="25" y2="46" stroke="#eceff4" strokeWidth="1" />
@@ -931,16 +953,9 @@ export default function CommunityPage() {
                       <line x1="105" y1="0" x2="105" y2="46" stroke="#eceff4" strokeWidth="1" />
                       <line x1="145" y1="0" x2="145" y2="46" stroke="#eceff4" strokeWidth="1" />
                       <path
-                        d="M2 40 L28 32 L54 37 L82 22 L106 28 L132 18 L156 26 L178 14"
-                        stroke="#7da2ff"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
                         d="M2 36 L26 24 L52 33 L78 16 L104 26 L130 12 L154 20 L178 4"
                         stroke="#022fd1"
-                        strokeWidth="2"
+                        strokeWidth="2.1"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />
