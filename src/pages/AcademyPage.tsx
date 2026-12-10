@@ -1,4 +1,4 @@
-import { ArrowRight, Play, UserRound, Video } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import member1Img from "../assets/team/member-1.jpg";
 import member2Img from "../assets/team/member-2.jpg";
 import member3Img from "../assets/team/member-3.jpg";
@@ -84,47 +84,18 @@ export default function AcademyPage() {
               </span>
             </a>
           </Reveal>
-
-          <div className="acad-hero-floats">
-            <div className="acad-float-card acad-float-stat acad-float-stat-left">
-              <span className="acad-float-ico" aria-hidden="true">
-                <UserRound size={17} strokeWidth={1.9} />
-              </span>
-              <div className="acad-float-copy">
-                <strong>15+</strong>
-                <span>Industry mentors</span>
-              </div>
-            </div>
-
-            <div className="acad-float-photo acad-float-photo-left" aria-hidden="true">
-              <img src={member1Img} alt="" />
-            </div>
-
-            <div className="acad-float-card acad-float-stat acad-float-stat-right">
-              <span className="acad-float-ico" aria-hidden="true">
-                <Video size={17} strokeWidth={1.9} />
-              </span>
-              <div className="acad-float-copy">
-                <strong>50+</strong>
-                <span>Live project sprints</span>
-              </div>
-            </div>
-
-            <div className="acad-float-photo acad-float-video-right" aria-hidden="true">
-              <img src={member3Img} alt="" />
-              <span className="acad-float-play">
-                <Play size={11} fill="currentColor" strokeWidth={2} />
-              </span>
-            </div>
-          </div>
         </div>
       </section>
 
       {/* Programs */}
       <section className="section programs-section" id="programs">
-        <div className="section-heading">
+        <div className="section-heading acad-programs-heading">
           <h2>
-            Structured for <span>real outcomes.</span>
+            <span className="acad-heading-line1">Structured</span>
+            <br />
+            <span className="acad-heading-line2">
+              for <span>real outcomes.</span>
+            </span>
           </h2>
           <p>Choose the program matching your current stage of learning and career growth.</p>
         </div>
