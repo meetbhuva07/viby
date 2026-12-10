@@ -5,6 +5,9 @@ import aiJaminImg from "../assets/aijamin.png";
 import kizzoImg from "../assets/kizzo.png";
 import diamondFinanceImg from "../assets/diamondfinance.png";
 import bharatLaunchImg from "../assets/bharatlaunch.png";
+import appD2cImg from "../assets/apps/app-d2c.jpg";
+import appFintechImg from "../assets/apps/app-fintech.jpg";
+import appAiImg from "../assets/apps/app-ai.svg";
 
 const ProductEditingGallery = lazy(() => import("./ProductEditingGallery"));
 const GALLERY_COUNT = 32;
@@ -133,29 +136,41 @@ function LiveBrowser({ project }: { project: Project }) {
 
 type AppTrack = {
   badge: string;
+  platform: string;
   title: string;
   desc: string;
   tags: string[];
+  image: string;
+  alt: string;
 };
 
 const APP_TRACKS: AppTrack[] = [
   {
-    badge: "iOS & Android",
-    title: "Consumer & D2C Mobile Apps",
-    desc: "Fast, tactile React Native and Flutter shopping, loyalty, and brand companion experiences engineered for daily retention.",
+    badge: "E-Commerce · Mobile App",
+    platform: "iOS & Android",
+    title: "Kizzo Shop Mobile",
+    desc: "Fast, tactile React Native D2C shopping, drop alerts, and one-tap checkout app engineered for daily retention.",
     tags: ["React Native", "Push & Deep Links", "Checkout UX"],
+    image: appD2cImg,
+    alt: "Kizzo Shop Mobile D2C e-commerce app showcase",
   },
   {
-    badge: "FinTech & Ops",
-    title: "Real-Time Business & Ledger Apps",
-    desc: "Secure mobile dashboards for brokers, field teams, and founders to approve workflows, track ledgers, and act offline-first.",
+    badge: "FinTech · Broker App",
+    platform: "iOS & Android",
+    title: "Diamond Ledger App",
+    desc: "Secure mobile portfolio & transaction ledger companion for brokers to approve deals, track balances, and sync offline-first.",
     tags: ["Biometric Auth", "Live Sync", "Role Access"],
+    image: appFintechImg,
+    alt: "Diamond Ledger mobile FinTech app showcase",
   },
   {
-    badge: "AI-First",
-    title: "Smart Assistant & Booking Apps",
-    desc: "Voice, camera, and AI-assisted mobile utilities connecting customer onboarding directly with WhatsApp and cloud APIs.",
+    badge: "AI · Automation App",
+    platform: "Cross-Platform",
+    title: "Viby AI Desk",
+    desc: "Smart AI booking and customer assistant mobile app connecting instant WhatsApp workflows directly with live schedules.",
     tags: ["AI Workflows", "WhatsApp API", "Cloud Backend"],
+    image: appAiImg,
+    alt: "Viby AI Desk smart assistant mobile app showcase",
   },
 ];
 
@@ -296,19 +311,44 @@ export default function Work({
               as="article"
               key={track.title}
               delay={(i % 3) as 0 | 1 | 2}
-              className="work-app-card"
+              className="project work-app-card"
             >
-              <span className="work-app-badge">{track.badge}</span>
-              <h3>{track.title}</h3>
-              <p>{track.desc}</p>
-              <ul className="work-app-tags">
-                {track.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-              <a className="button button-blue work-app-cta" href="#/contact">
-                Build Your App <span>→</span>
+              <a href="#/contact" className="work-app-media" aria-label={`Start ${track.title} project`}>
+                <img
+                  src={track.image}
+                  alt={track.alt}
+                  className="work-app-img"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="work-app-platform">{track.platform}</span>
               </a>
+
+              <div className="project-info">
+                <div>
+                  <div className="project-meta-line">
+                    <span className="project-cat">{track.badge}</span>
+                    <span className="project-status">App Concept</span>
+                  </div>
+                  <p>{track.title}</p>
+                  <span>{track.desc}</span>
+                </div>
+
+                <div className="project-footer">
+                  <ul>
+                    {track.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#/contact"
+                    aria-label={`Build ${track.title}`}
+                    title="Start an App Project"
+                  >
+                    ↗
+                  </a>
+                </div>
+              </div>
             </Reveal>
           ))}
         </div>
