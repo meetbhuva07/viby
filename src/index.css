@@ -3354,6 +3354,16 @@ p {
   line-height: 1.04;
 }
 
+.acad-programs-black h2,
+.acad-programs-black .acad-heading-line2 {
+  color: var(--ink);
+}
+
+.acad-domains-heading h2 {
+  font-size: clamp(28px, 4.4vw, 62px);
+  line-height: 1.05;
+}
+
 .acad-heading-line1,
 .acad-heading-line2 {
   display: inline-block;
@@ -3367,6 +3377,12 @@ p {
 @media (max-width: 650px) {
   .acad-programs-heading h2 {
     font-size: clamp(27px, 7.6vw, 42px);
+    line-height: 1.06;
+    margin: 0;
+  }
+
+  .acad-domains-heading h2 {
+    font-size: clamp(24px, 6.7vw, 38px);
     line-height: 1.06;
     margin: 0;
   }

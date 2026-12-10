@@ -89,13 +89,11 @@ export default function AcademyPage() {
 
       {/* Programs */}
       <section className="section programs-section" id="programs">
-        <div className="section-heading acad-programs-heading">
+        <div className="section-heading acad-programs-heading acad-programs-black">
           <h2>
             <span className="acad-heading-line1">Structured</span>
             <br />
-            <span className="acad-heading-line2">
-              for <span>real outcomes.</span>
-            </span>
+            <span className="acad-heading-line2">for real outcomes.</span>
           </h2>
           <p>Choose the program matching your current stage of learning and career growth.</p>
         </div>
@@ -156,9 +154,13 @@ export default function AcademyPage() {
 
       {/* Domains */}
       <section className="section domains-section">
-        <div className="section-heading">
+        <div className="section-heading acad-domains-heading">
           <h2>
-            Choose what you want to <span>build your career in.</span>
+            <span className="acad-heading-line1">Choose what you want to</span>
+            <br />
+            <span className="acad-heading-line2">
+              <span>build your career in.</span>
+            </span>
           </h2>
           <p>Gain hands-on expertise across modern digital industries.</p>
         </div>
