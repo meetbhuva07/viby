@@ -5684,6 +5684,9 @@ p {
 
 /* ============ COMMUNITY LANDING PAGE ============ */
 .community-page {
+  --blue: #022fd1;
+  --blue-deep: #012199;
+  --blue-secondary: #7da2ff;
   background: var(--paper);
   color: var(--ink);
 }
@@ -5760,7 +5763,7 @@ p {
 }
 
 .comm-word-periwinkle {
-  color: #7ea3ff;
+  color: #7da2ff;
 }
 
 .comm-word-softblue {
@@ -5781,7 +5784,7 @@ p {
 
 .comm-inline-avatar-blue {
   background: var(--blue);
-  border: 2px solid #7ea3ff;
+  border: 2px solid #7da2ff;
 }
 
 .comm-inline-avatar-mint {
@@ -6201,7 +6204,7 @@ p {
 
 .comm-bento-qr-link:hover {
   background: rgba(255, 255, 255, 0.14);
-  border-color: #7ea3ff;
+  border-color: #7da2ff;
   color: #ffffff;
   transform: translateY(-2px);
 }
@@ -6211,9 +6214,9 @@ p {
   position: relative;
   z-index: 2;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: #08090e;
+  background: #000000;
   overflow: hidden;
-  padding: 15px 0;
+  padding: 15px 0 22px;
 }
 
 .comm-ticker-track {
@@ -6248,16 +6251,17 @@ p {
 }
 
 .comm-dots-strip {
+  position: relative;
+  z-index: 3;
   width: 100%;
+  margin-top: clamp(-16px, -1.2vw, -10px);
   overflow: hidden;
   line-height: 0;
 }
 
 .comm-dots-svg {
   width: 100%;
-  height: auto;
-  min-height: 56px;
-  max-height: 112px;
+  height: clamp(86px, 10vw, 138px);
   display: block;
 }
 
@@ -6268,30 +6272,44 @@ p {
   padding: 0 clamp(22px, 4vw, 68px);
 }
 
-/* Quote & Stepping Avatars */
+/* Quote & Orbital Stepping Avatars */
 .comm-quote-band {
-  max-width: 1080px;
-  margin: clamp(18px, 3vw, 32px) auto clamp(56px, 7vw, 88px);
+  max-width: 1120px;
+  margin: clamp(22px, 3vw, 38px) auto clamp(74px, 8vw, 112px);
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 220px 1fr;
   align-items: start;
-  gap: clamp(20px, 4vw, 44px);
+  gap: clamp(24px, 5vw, 60px);
 }
 
 .comm-quote-avatars {
   position: relative;
-  height: 170px;
+  height: 228px;
 }
 
 .comm-q-av {
   position: absolute;
   border-radius: 999px;
-  overflow: hidden;
-  display: block;
-  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.08);
+  display: grid;
+  place-items: center;
 }
 
-.comm-q-av img {
+.comm-q-ring {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  pointer-events: none;
+}
+
+.comm-q-av-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.comm-q-av-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -6299,57 +6317,66 @@ p {
 }
 
 .comm-q-av-1 {
-  width: 34px;
-  height: 34px;
+  width: 48px;
+  height: 48px;
   top: 0;
-  left: 62px;
-  background: var(--blue-soft);
-  border: 2px solid #c7d6ff;
+  left: 56px;
+}
+
+.comm-q-av-1 .comm-q-av-img {
+  background: #eef2ff;
 }
 
 .comm-q-av-2 {
-  width: 48px;
-  height: 48px;
-  top: 46px;
-  left: 100px;
-  background: #dbeafe;
-  border: 2px solid #7ea3ff;
+  width: 66px;
+  height: 66px;
+  top: 62px;
+  left: 96px;
+}
+
+.comm-q-av-2 .comm-q-av-img {
+  background: #dce6ff;
 }
 
 .comm-q-av-3 {
-  width: 68px;
-  height: 68px;
-  top: 96px;
-  left: 18px;
-  background: var(--blue-soft);
-  border: 3px solid var(--blue);
+  width: 92px;
+  height: 92px;
+  top: 132px;
+  left: 14px;
+}
+
+.comm-q-av-3 .comm-q-av-img {
+  background: #c7d6ff;
 }
 
 .comm-quote-copy blockquote {
   font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(21px, 2.5vw, 31px);
-  font-weight: 600;
-  line-height: 1.24;
-  letter-spacing: -0.03em;
+  font-size: clamp(26px, 3.2vw, 44px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.036em;
   color: var(--ink);
-  margin: 0 0 22px;
+  margin: 0 0 28px;
+  max-width: 660px;
 }
 
 .comm-quote-author strong {
   display: block;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 .comm-quote-author span {
   display: block;
   font-size: 12px;
+  font-weight: 500;
   color: var(--muted);
 }
 
-/* Black Rounded Box + Overlapping Clover + Dual Cards */
+/* Black Rounded Box + Top-Right Scalloped 3-Lobe Cutout + Dual Cards */
 .comm-dark-showcase-wrap {
   position: relative;
 }
@@ -6364,70 +6391,53 @@ p {
 
 .comm-clover-cluster {
   position: absolute;
-  top: -104px;
-  right: clamp(20px, 6vw, 76px);
-  width: 212px;
-  height: 212px;
+  top: calc(-1 * clamp(134px, 14vw, 182px));
+  right: clamp(20px, 6vw, 84px);
+  width: clamp(230px, 24vw, 310px);
+  height: clamp(134px, 14vw, 182px);
   z-index: 4;
   pointer-events: none;
 }
 
-.comm-clover-defs {
+.comm-clover-lobes {
   position: absolute;
-  width: 0;
-  height: 0;
-}
-
-.comm-clover-masked {
-  position: relative;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: #c7d6ff;
-  clip-path: url(#viby-clover-clip);
-  overflow: hidden;
+  display: block;
 }
 
 .comm-clover-person {
   position: absolute;
   bottom: 0;
-  height: auto;
   object-fit: cover;
   object-position: center top;
-  filter: brightness(1.14) contrast(1.16);
+  filter: brightness(1.12) contrast(1.14);
   mix-blend-mode: multiply;
   -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 42%, #000000 54%, transparent 94%);
   mask-image: radial-gradient(ellipse 68% 82% at 50% 42%, #000000 54%, transparent 94%);
 }
 
 .comm-clover-person.person-left {
-  left: -4%;
-  width: 50%;
-  height: 82%;
+  left: 6%;
+  width: 34%;
+  height: 68%;
   z-index: 1;
 }
 
 .comm-clover-person.person-right {
-  right: -4%;
-  width: 50%;
-  height: 82%;
+  right: 6%;
+  width: 34%;
+  height: 66%;
   z-index: 1;
 }
 
 .comm-clover-person.person-center {
   left: 50%;
   transform: translateX(-50%);
-  width: 56%;
-  height: 92%;
+  width: 39%;
+  height: 86%;
   z-index: 2;
-}
-
-.comm-clover-star {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
-  pointer-events: none;
 }
 
 .comm-dark-box-heading {
@@ -6454,7 +6464,7 @@ p {
 }
 
 .comm-dark-inline-icon.icon-soft {
-  background: #7ea3ff;
+  background: #7da2ff;
 }
 
 /* Two Overlapping Feature Bento Cards */
@@ -6960,7 +6970,7 @@ p {
 
 .comm-n-av.ring-periwinkle {
   background: #dbeafe;
-  border-color: #7ea3ff;
+  border-color: #7da2ff;
 }
 
 .comm-n-av img {
@@ -7578,7 +7588,7 @@ p {
 
 .comm-int-stage {
   background: linear-gradient(180deg, #d8e3ff 0%, #d8e3ff 42%, #ffffff 42%, #ffffff 100%);
-  padding: 6px clamp(22px, 4vw, 68px) clamp(40px, 5vw, 68px);
+  padding: 6px clamp(22px, 4vw, 68px) clamp(32px, 4vw, 56px);
 }
 
 .comm-int-box-wrap {
@@ -7662,7 +7672,7 @@ p {
 }
 
 .comm-int-tile.tile-periwinkle {
-  background: #4f63ff;
+  background: #7da2ff;
   color: #ffffff;
 }
 
@@ -7746,7 +7756,7 @@ p {
 }
 
 .comm-dots-int {
-  margin-top: -1px;
+  margin-top: clamp(-16px, -1.2vw, -10px);
 }
 
 /* ============ HERE'S HOW IT WORKS (3 STEPS) + QR MODAL ============ */
@@ -7862,7 +7872,7 @@ p {
 }
 
 .comm-chk-dot.dot-periwinkle {
-  background: #6c8cff;
+  background: #7da2ff;
 }
 
 .comm-step1-footer {
@@ -8164,7 +8174,7 @@ p {
 }
 
 .comm-qr-tab:hover {
-  border-color: #7ea3ff;
+  border-color: #7da2ff;
   color: #ffffff;
 }
 
@@ -8620,20 +8630,26 @@ p {
   .comm-quote-band {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 18px;
+    gap: 20px;
+    margin-bottom: 126px;
   }
 
   .comm-quote-avatars {
-    width: 180px;
-    height: 150px;
+    width: 190px;
+    height: 196px;
     margin: 0 auto;
   }
 
+  .comm-q-av-3 {
+    top: 112px;
+  }
+
   .comm-clover-cluster {
-    top: -66px;
-    right: 14px;
-    width: 136px;
-    height: 136px;
+    top: -118px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 210px;
+    height: 118px;
   }
 
   .comm-dark-box {
@@ -8662,7 +8678,7 @@ p {
   }
 
   .comm-int-stage {
-    padding: 6px 12px 28px;
+    padding: 6px 12px 24px;
   }
 
   .comm-int-box {

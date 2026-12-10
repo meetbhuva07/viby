@@ -165,7 +165,7 @@ export default function CommunityPage() {
                           >
                             <path
                               d="M1 10.5L6.5 5.5L10.5 8L18.5 1.5M18.5 1.5H14.5M18.5 1.5V5.5"
-                              stroke="#0331d0"
+                              stroke="#022fd1"
                               strokeWidth="1.8"
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -307,30 +307,59 @@ export default function CommunityPage() {
 
       {/* 1.5 Dotted Transition + Quote + Overlapping Black Dual Bento Showcase */}
       <section className="comm-showcase-section">
-        {/* Top Cascading Circle Dots Transition */}
+        {/* Top Cascading Halftone Circle Dots Transition */}
         <div className="comm-dots-strip" aria-hidden="true">
-          <svg viewBox="0 0 1200 110" preserveAspectRatio="none" className="comm-dots-svg">
-            {Array.from({ length: 44 }).map((_, col) =>
-              Array.from({ length: 4 }).map((__, row) => {
-                // Organic cascading edge matching reference
+          <svg
+            viewBox="0 0 1400 142"
+            preserveAspectRatio="xMidYMin slice"
+            className="comm-dots-svg"
+          >
+            {Array.from({ length: 50 }).map((_, col) =>
+              Array.from({ length: 5 }).map((__, row) => {
                 const show =
                   row < 2 ||
-                  (row === 2 && (col % 3 !== 1 || (col >= 7 && col <= 11))) ||
-                  (row === 3 && ((col >= 8 && col <= 10) || col === 21 || col === 35));
+                  (row === 2 &&
+                    col !== 3 &&
+                    col !== 8 &&
+                    col !== 15 &&
+                    col !== 23 &&
+                    col !== 31 &&
+                    col !== 39 &&
+                    col !== 46) ||
+                  (row === 3 &&
+                    (col === 10 ||
+                      col === 11 ||
+                      col === 20 ||
+                      col === 28 ||
+                      col === 41 ||
+                      col === 42)) ||
+                  (row === 4 && (col === 11 || col === 21 || col === 42));
                 if (!show) return null;
-                const isSoftBlue = (col + row) % 7 === 0;
-                const isPeriwinkle = (col * 3 + row) % 11 === 0;
-                const fill = isSoftBlue
-                  ? "#7ea3ff"
-                  : isPeriwinkle
-                    ? "#c7d6ff"
-                    : "#000000";
+                const isPrimary =
+                  row > 0 &&
+                  ((row === 1 && (col === 16 || col === 31)) ||
+                    (row === 2 && (col === 18 || col === 43)) ||
+                    (row === 3 && col === 28));
+                const isSecondary =
+                  row > 0 &&
+                  ((row === 1 && (col === 6 || col === 22 || col === 44)) ||
+                    (row === 2 && (col === 2 || col === 9 || col === 26 || col === 34)) ||
+                    (row === 3 && (col === 10 || col === 20)) ||
+                    (row === 4 && col === 42));
+                const fill =
+                  row === 0
+                    ? "#000000"
+                    : isPrimary
+                      ? "#022fd1"
+                      : isSecondary
+                        ? "#7da2ff"
+                        : "#000000";
                 return (
                   <circle
-                    key={`${col}-${row}`}
-                    cx={14 + col * 27}
-                    cy={12 + row * 24}
-                    r={9.5}
+                    key={`top-dot-${col}-${row}`}
+                    cx={14 + col * 28}
+                    cy={14 + row * 28}
+                    r={13.8}
                     fill={fill}
                   />
                 );
@@ -340,24 +369,57 @@ export default function CommunityPage() {
         </div>
 
         <div className="comm-showcase-inner">
-          {/* Quote + Left Stepping Avatars Row */}
+          {/* Quote + Left Orbital Staggered Avatars Row */}
           <Reveal className="comm-quote-band">
             <div className="comm-quote-avatars" aria-hidden="true">
-              <span className="comm-q-av comm-q-av-1">
-                <img src={member3Img} alt="" />
-              </span>
-              <span className="comm-q-av comm-q-av-2">
-                <img src={member2Img} alt="" />
-              </span>
-              <span className="comm-q-av comm-q-av-3">
-                <img src={member1Img} alt="" />
-              </span>
+              <div className="comm-q-av comm-q-av-1">
+                <svg viewBox="0 0 64 64" className="comm-q-ring" fill="none">
+                  <circle cx="32" cy="32" r="29" stroke="#7da2ff" strokeWidth="1.6" />
+                </svg>
+                <div className="comm-q-av-img">
+                  <img src={member3Img} alt="" />
+                </div>
+              </div>
+
+              <div className="comm-q-av comm-q-av-2">
+                <svg viewBox="0 0 82 82" className="comm-q-ring" fill="none">
+                  <circle
+                    cx="41"
+                    cy="41"
+                    r="38"
+                    stroke="#022fd1"
+                    strokeWidth="1.6"
+                    strokeDasharray="165 75"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <div className="comm-q-av-img">
+                  <img src={member2Img} alt="" />
+                </div>
+              </div>
+
+              <div className="comm-q-av comm-q-av-3">
+                <svg viewBox="0 0 110 110" className="comm-q-ring" fill="none">
+                  <circle
+                    cx="55"
+                    cy="55"
+                    r="51"
+                    stroke="#111111"
+                    strokeWidth="1.8"
+                    strokeDasharray="240 90"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <div className="comm-q-av-img">
+                  <img src={member1Img} alt="" />
+                </div>
+              </div>
             </div>
 
             <div className="comm-quote-copy">
               <blockquote>
-                &ldquo;Viby Community gives founders and learners real job leads, startup funding
-                connects, and instant peer help every single week.&rdquo;
+                Viby gives us the tools to make intelligent builder connections and unlock real
+                opportunities
               </blockquote>
               <div className="comm-quote-author">
                 <strong>Het Chag</strong>
@@ -369,31 +431,16 @@ export default function CommunityPage() {
           {/* Black Rounded Spotlight Container + Overlapping Dual Bento Cards */}
           <div className="comm-dark-showcase-wrap">
             <div className="comm-dark-box">
-              {/* Top-Right Clover Group Cutout */}
+              {/* Top-Right Scalloped 3-Lobe Portrait Cluster */}
               <div className="comm-clover-cluster" aria-hidden="true">
-                <svg width="0" height="0" className="comm-clover-defs">
-                  <defs>
-                    <clipPath id="viby-clover-clip" clipPathUnits="objectBoundingBox">
-                      <circle cx="0.28" cy="0.28" r="0.25" />
-                      <circle cx="0.72" cy="0.28" r="0.25" />
-                      <circle cx="0.28" cy="0.72" r="0.25" />
-                      <circle cx="0.72" cy="0.72" r="0.25" />
-                    </clipPath>
-                  </defs>
+                <svg viewBox="0 0 320 170" className="comm-clover-lobes" fill="none">
+                  <circle cx="88" cy="118" r="68" fill="#c7d6ff" />
+                  <circle cx="164" cy="96" r="76" fill="#7da2ff" />
+                  <circle cx="242" cy="122" r="64" fill="#c7d6ff" />
                 </svg>
-
-                <div className="comm-clover-masked">
-                  <img src={member2Img} alt="" className="comm-clover-person person-left" />
-                  <img src={member3Img} alt="" className="comm-clover-person person-center" />
-                  <img src={member1Img} alt="" className="comm-clover-person person-right" />
-                </div>
-
-                <svg viewBox="0 0 200 200" className="comm-clover-star">
-                  <path
-                    d="M100 79 Q104.5 95.5 121 100 Q104.5 104.5 100 121 Q95.5 104.5 79 100 Q95.5 95.5 100 79 Z"
-                    fill="#ffffff"
-                  />
-                </svg>
+                <img src={member1Img} alt="" className="comm-clover-person person-left" />
+                <img src={member2Img} alt="" className="comm-clover-person person-center" />
+                <img src={member3Img} alt="" className="comm-clover-person person-right" />
               </div>
 
               <h2 className="comm-dark-box-heading">
@@ -409,7 +456,7 @@ export default function CommunityPage() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
-                    <path d="M9 17v-5h6v5" stroke="#0331d0" strokeWidth="2.1" />
+                    <path d="M9 17v-5h6v5" stroke="#022fd1" strokeWidth="2.1" />
                   </svg>
                 </span>{" "}
                 while we grow
@@ -419,7 +466,7 @@ export default function CommunityPage() {
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M12 20V10M12 10l4 4M12 10l-4 4M5 6h14"
-                      stroke="#0331d0"
+                      stroke="#022fd1"
                       strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -642,7 +689,7 @@ export default function CommunityPage() {
                   <svg width="22" height="14" viewBox="0 0 22 14" fill="none">
                     <path
                       d="M1 12L7 6.5L11.5 9.5L20.5 1.5M20.5 1.5H16M20.5 1.5V6"
-                      stroke="#0331d0"
+                      stroke="#022fd1"
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -693,7 +740,7 @@ export default function CommunityPage() {
               {/* Small Floating Bolt Badge */}
               <span className="comm-float-circle circle-right">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z" stroke="#0331d0" strokeWidth="2" strokeLinejoin="round" fill="#ffffff" />
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z" stroke="#022fd1" strokeWidth="2" strokeLinejoin="round" fill="#ffffff" />
                 </svg>
               </span>
 
@@ -861,7 +908,7 @@ export default function CommunityPage() {
                     <div className="comm-growth-val">
                       <strong>+1.2K</strong>
                       <svg width="16" height="10" viewBox="0 0 18 12" fill="none">
-                        <path d="M1 10L6 5.5L10 8L16.5 1.5M16.5 1.5H13M16.5 1.5V5" stroke="#0331d0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M1 10L6 5.5L10 8L16.5 1.5M16.5 1.5H13M16.5 1.5V5" stroke="#022fd1" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
                     <svg viewBox="0 0 180 46" fill="none" className="comm-spark-svg" aria-hidden="true">
@@ -871,14 +918,14 @@ export default function CommunityPage() {
                       <line x1="145" y1="0" x2="145" y2="46" stroke="#eceff4" strokeWidth="1" />
                       <path
                         d="M2 40 L28 32 L54 37 L82 22 L106 28 L132 18 L156 26 L178 14"
-                        stroke="#c7d6ff"
+                        stroke="#7da2ff"
                         strokeWidth="1.8"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />
                       <path
                         d="M2 36 L26 24 L52 33 L78 16 L104 26 L130 12 L154 20 L178 4"
-                        stroke="#0331d0"
+                        stroke="#022fd1"
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -909,7 +956,7 @@ export default function CommunityPage() {
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M12 20.5s-6.5-4.35-8.5-8.2C1.9 9.2 3.7 5.5 7.2 5.5c2 0 3.5 1.1 4.8 2.6 1.3-1.5 2.8-2.6 4.8-2.6 3.5 0 5.3 3.7 3.7 6.8-2 3.85-8.5 8.2-8.5 8.2Z"
-                        fill="#0331d0"
+                        fill="#022fd1"
                         stroke="#ffffff"
                         strokeWidth="1.5"
                       />
@@ -1164,27 +1211,55 @@ export default function CommunityPage() {
 
             {/* Bottom Cascading Dots Transition */}
             <div className="comm-dots-strip comm-dots-int" aria-hidden="true">
-              <svg viewBox="0 0 1200 105" preserveAspectRatio="none" className="comm-dots-svg">
-                {Array.from({ length: 44 }).map((_, col) =>
-                  Array.from({ length: 4 }).map((__, row) => {
+              <svg
+                viewBox="0 0 1400 142"
+                preserveAspectRatio="xMidYMin slice"
+                className="comm-dots-svg"
+              >
+                {Array.from({ length: 50 }).map((_, col) =>
+                  Array.from({ length: 5 }).map((__, row) => {
                     const show =
                       row < 2 ||
-                      (row === 2 && (col % 4 !== 2 || (col >= 9 && col <= 13))) ||
-                      (row === 3 && (col === 9 || col === 10 || col === 24 || col === 38));
+                      (row === 2 &&
+                        col !== 4 &&
+                        col !== 11 &&
+                        col !== 17 &&
+                        col !== 25 &&
+                        col !== 33 &&
+                        col !== 42) ||
+                      (row === 3 &&
+                        (col === 9 ||
+                          col === 10 ||
+                          col === 22 ||
+                          col === 31 ||
+                          col === 44)) ||
+                      (row === 4 && (col === 10 || col === 23 || col === 44));
                     if (!show) return null;
-                    const isSoftBlue = (col + row) % 6 === 0;
-                    const isPeriwinkle = (col * 3 + row) % 10 === 0;
-                    const fill = isSoftBlue
-                      ? "#7ea3ff"
-                      : isPeriwinkle
-                        ? "#c7d6ff"
-                        : "#000000";
+                    const isPrimary =
+                      row > 0 &&
+                      ((row === 1 && (col === 16 || col === 32)) ||
+                        (row === 2 && (col === 19 || col === 43)) ||
+                        (row === 3 && col === 31));
+                    const isSecondary =
+                      row > 0 &&
+                      ((row === 1 && (col === 7 || col === 24 || col === 45)) ||
+                        (row === 2 && (col === 3 || col === 8 || col === 29 || col === 36)) ||
+                        (row === 3 && (col === 9 || col === 22)) ||
+                        (row === 4 && col === 44));
+                    const fill =
+                      row === 0
+                        ? "#000000"
+                        : isPrimary
+                          ? "#022fd1"
+                          : isSecondary
+                            ? "#7da2ff"
+                            : "#000000";
                     return (
                       <circle
                         key={`int-dot-${col}-${row}`}
-                        cx={14 + col * 27}
-                        cy={12 + row * 24}
-                        r={9.5}
+                        cx={14 + col * 28}
+                        cy={14 + row * 28}
+                        r={13.8}
                         fill={fill}
                       />
                     );
@@ -1211,7 +1286,7 @@ export default function CommunityPage() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  <path d="M17 10v4" stroke="#0331d0" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M17 10v4" stroke="#022fd1" strokeWidth="2" strokeLinecap="round" />
                 </svg>
               </span>
             </h2>
@@ -1301,7 +1376,7 @@ export default function CommunityPage() {
                     cx="172"
                     cy="54"
                     r="26"
-                    stroke="#0331d0"
+                    stroke="#022fd1"
                     strokeWidth="14"
                     strokeDasharray="58 164"
                     strokeDashoffset="-12"
@@ -1310,7 +1385,7 @@ export default function CommunityPage() {
                     cx="172"
                     cy="54"
                     r="26"
-                    stroke="#7ea3ff"
+                    stroke="#7da2ff"
                     strokeWidth="14"
                     strokeDasharray="44 164"
                     strokeDashoffset="-74"
@@ -1355,7 +1430,7 @@ export default function CommunityPage() {
                     <line x1="94" y1="0" x2="94" y2="38" stroke="#e5e7eb" strokeDasharray="2 2" />
                     <path
                       d="M4 28 L22 14 L38 24 L56 10 L74 22 L92 14 L106 8"
-                      stroke="#7ea3ff"
+                      stroke="#7da2ff"
                       strokeWidth="1.8"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -1601,7 +1676,7 @@ export default function CommunityPage() {
                       size={162}
                       level="M"
                       bgColor="#ffffff"
-                      fgColor="#0331d0"
+                      fgColor="#022fd1"
                       title={`Scan to join ${activeRoom.title} on WhatsApp`}
                     />
                   </div>
