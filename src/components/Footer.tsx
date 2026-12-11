@@ -71,7 +71,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>© 2026 Viby Solution. All rights reserved.</span>
+        <span>© 2027 Viby Info Media Private Limited. All rights reserved.</span>
         <a href="#home" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
           Back to top ↑
         </a>

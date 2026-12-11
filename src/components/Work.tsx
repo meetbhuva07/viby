@@ -358,17 +358,6 @@ export default function Work({
         </Suspense>
       )}
 
-      {showAll && (
-        <Reveal className="future-projects-card">
-          <span className="future-tag">FUTURE PROJECTS</span>
-          <h3>More coming soon.</h3>
-          <p>
-            We&rsquo;re constantly working on new client projects, internal ventures, and creative
-            shoots. Some will make it here. Some will become something much bigger.
-          </p>
-        </Reveal>
-      )}
-
       {!showAll && (
         <div className="section-footer-action">
           <a className="button button-blue" href="#/work">

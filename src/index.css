@@ -5760,7 +5760,27 @@ p {
   }
 
   .footer-links {
-    grid-template-columns: 1fr;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 28px 0 34px;
+  }
+
+  .footer-links div {
+    min-width: 0;
+    font-size: 11px;
+    gap: 8px;
+  }
+
+  .footer-links div:first-child,
+  .footer-links div:nth-child(2) {
+    flex-shrink: 0;
+  }
+
+  .footer-links a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .footer-bottom {
