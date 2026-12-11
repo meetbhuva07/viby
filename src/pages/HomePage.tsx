@@ -1,5 +1,4 @@
 import Hero from "../components/Hero";
-import BrandScroll from "../components/BrandScroll";
 import NavsariSection from "../components/NavsariSection";
 import TechStrip from "../components/TechStrip";
 import EcosystemSection from "../components/EcosystemSection";
@@ -15,7 +14,6 @@ export default function HomePage() {
     <>
       <Hero />
       <NavsariSection />
-      <BrandScroll />
       <TechStrip />
       <EcosystemSection />
       <Services />

@@ -176,7 +176,7 @@ export default function BrandScroll({
       className={`brand-strip ${className}`}
       aria-label="Brands We Have Worked With"
     >
-      <p>{displayLabel}</p>
+      {displayLabel && <p>{displayLabel}</p>}
       <div className="brand-marquee">
         <div className="brand-marquee-track">
           <BrandGroup />
