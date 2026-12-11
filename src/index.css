@@ -1124,17 +1124,17 @@ p {
   gap: 8px;
   padding: 12px 24px;
   border-radius: 999px;
-  background: #181a20;
+  background: #0331d0;
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
-  box-shadow: 0 12px 26px -10px rgba(24, 26, 32, 0.45);
+  box-shadow: 0 12px 26px -10px rgba(3, 49, 208, 0.45);
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .hero-m-btn-dark:hover {
   transform: translateY(-1px);
-  background: #022fd1;
+  background: #0225a3;
 }
 
 .hero-mind-brands {
@@ -1677,19 +1677,19 @@ p {
   justify-content: center;
   padding: 13px 30px;
   border-radius: 999px;
-  background: #181a20;
+  background: #0331d0;
   color: #ffffff;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 14px 28px -12px rgba(24, 26, 32, 0.45);
+  box-shadow: 0 14px 28px -12px rgba(3, 49, 208, 0.45);
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .home-comm-btn-primary:hover {
   transform: translateY(-2px);
-  background: #022fd1;
+  background: #0225a3;
 }
 
 .home-comm-btn-loop {
