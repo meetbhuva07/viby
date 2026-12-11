@@ -1,5 +1,5 @@
 import Hero from "../components/Hero";
-import NavsariSection from "../components/NavsariSection";
+import HomeCommunitySection from "../components/HomeCommunitySection";
 import TechStrip from "../components/TechStrip";
 import EcosystemSection from "../components/EcosystemSection";
 import Services from "../components/Services";
@@ -13,7 +13,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <NavsariSection />
+      <HomeCommunitySection />
       <TechStrip />
       <EcosystemSection />
       <Services />
