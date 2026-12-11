@@ -1228,30 +1228,212 @@ p {
 }
 
 @media (max-width: 1080px) {
-  .hero-m-float {
-    display: none;
+  .hero-mind-stage {
+    padding: 96px 20px 84px;
+  }
+
+  .hero-m-prog-card {
+    width: 190px;
+    padding: 10px 12px;
+  }
+
+  .hero-m-tl {
+    top: 4px;
+    left: 16px;
+  }
+
+  .hero-m-tr {
+    top: 8px;
+    right: 16px;
+  }
+
+  .hero-m-bl {
+    bottom: 16px;
+    left: 16px;
+    animation: heroCursorDriftMobileLeft 10s ease-in-out infinite;
+  }
+
+  .hero-m-br {
+    bottom: 14px;
+    right: 16px;
+    animation: heroCursorDriftMobileRight 11s ease-in-out infinite;
+  }
+
+  @keyframes heroCursorDriftMobileLeft {
+
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    33% {
+      transform: translate(10vw, -16px);
+    }
+
+    66% {
+      transform: translate(4vw, -6px);
+    }
+  }
+
+  @keyframes heroCursorDriftMobileRight {
+
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    33% {
+      transform: translate(-10vw, -16px);
+    }
+
+    66% {
+      transform: translate(-4vw, -6px);
+    }
+  }
+
+  .hero-m-plus-bl,
+  .hero-m-plus-br {
+    top: auto;
+    bottom: 84px;
   }
 
   .hero-m-session-card {
     position: relative;
     top: auto;
     left: auto;
-    margin: 18px auto 4px;
+    margin: 20px auto 6px;
     transform: rotate(-4deg);
   }
 }
 
 @media (max-width: 650px) {
   .hero-mind {
-    padding: 34px 0 0;
+    min-height: auto;
+    display: block;
+    padding: 10px 0 0;
   }
 
   .hero-mind-stage {
-    padding: 12px 16px 28px;
+    display: block;
+    padding: 96px 14px 74px;
+  }
+
+  .hero-m-prog-card {
+    width: 164px;
+    padding: 8px 10px;
+    border-radius: 13px;
+  }
+
+  .hero-m-prog-top {
+    gap: 7px;
+    margin-bottom: 7px;
+  }
+
+  .hero-m-prog-top img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .hero-m-prog-top strong {
+    font-size: 11px;
+  }
+
+  .hero-m-prog-top span {
+    font-size: 8.5px;
+    white-space: nowrap;
+  }
+
+  .hero-m-prog-meta {
+    font-size: 9px;
+  }
+
+  .hero-m-tl {
+    top: 8px;
+    left: 10px;
+  }
+
+  .hero-m-tr {
+    top: 12px;
+    right: 10px;
+  }
+
+  .hero-m-bl {
+    bottom: 14px;
+    left: 12px;
+  }
+
+  .hero-m-br {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .hero-m-speaker-pill {
+    padding: 5px 12px 5px 6px;
+    gap: 7px;
+  }
+
+  .hero-m-speaker-pill img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .hero-m-speaker-pill strong {
+    font-size: 11px;
+  }
+
+  .hero-m-speaker-pill span {
+    font-size: 9px;
+  }
+
+  .hero-m-cursor {
+    top: -13px;
+    width: 13px;
+    height: 13px;
+  }
+
+  .hero-m-cursor svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .hero-m-plus-tl {
+    top: 22px;
+    left: 24px;
+  }
+
+  .hero-m-plus-tr {
+    top: 22px;
+    right: 24px;
+    left: auto;
+    transform: translate(50%, -50%);
+  }
+
+  .hero-m-plus-bl {
+    display: block;
+    top: auto;
+    bottom: 86px;
+    left: 24px;
+  }
+
+  .hero-m-plus-br {
+    display: block;
+    top: auto;
+    bottom: 86px;
+    right: 24px;
+    left: auto;
+    transform: translate(50%, -50%);
   }
 
   .hero-mind-title {
-    font-size: clamp(30px, 9vw, 42px);
+    font-size: clamp(27px, 7.6vw, 36px);
+    line-height: 1.1;
+  }
+
+  .hero-mind-sub {
+    margin-top: 12px;
+    max-width: 340px;
+    font-size: 13px;
+    line-height: 1.5;
   }
 
   .hero-mind-br {
@@ -1260,17 +1442,59 @@ p {
 
   .hero-m-session-card {
     width: 158px;
-    margin-top: 16px;
+    margin: 16px auto 6px;
+    transform: rotate(-5deg);
   }
 
   .hero-mind-actions {
+    margin-top: 16px;
     gap: 10px;
   }
 
   .hero-m-btn-light,
   .hero-m-btn-dark {
-    padding: 11px 20px;
-    font-size: 13.5px;
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
+  .hero-mind-brands {
+    margin-top: auto;
+  }
+
+  .hero-mind-brands .brand-strip {
+    padding: 12px 0;
+  }
+
+  .hero-mind-brands .brand-strip::before,
+  .hero-mind-brands .brand-strip::after {
+    display: none;
+  }
+
+  .hero-mind-brands .brand-strip-group {
+    gap: 28px;
+    padding-right: 28px;
+  }
+
+  .hero-mind-brands .brand-strip-logo-box {
+    height: 30px;
+  }
+
+  .hero-mind-brands .brand-kizzo-img {
+    height: 18px;
+  }
+
+  .hero-mind-brands .brand-sagar-img {
+    height: 24px;
+  }
+
+  .hero-mind-brands .brand-brokerstreets-svg,
+  .hero-mind-brands .brand-aijamin-img {
+    height: 20px;
+  }
+
+  .hero-mind-brands .brand-diamond-svg,
+  .hero-mind-brands .brand-bharatlaunch-svg {
+    height: 22px;
   }
 }
 
@@ -1462,11 +1686,23 @@ p {
 }
 
 @media (max-width: 900px) {
+  .home-comm-avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .home-comm-av-top {
+    top: -16px;
+    left: 24%;
+  }
+
   .home-comm-av-left {
+    top: 112px;
     left: 2%;
   }
 
   .home-comm-av-right {
+    top: 62px;
     right: 2%;
   }
 
@@ -1485,37 +1721,66 @@ p {
 
 @media (max-width: 650px) {
   .home-comm-section {
-    padding: 46px 16px;
+    padding: 40px 16px 46px;
   }
 
   .home-comm-stage {
-    padding: 62px 8px 16px;
+    padding: 74px 6px 12px;
   }
 
   .home-comm-avatar {
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
     padding: 0;
   }
 
   .home-comm-av-top {
-    top: -10px;
+    top: -4px;
     left: 50%;
     transform: translateX(-50%);
   }
 
   .home-comm-av-left {
-    top: 4px;
-    left: 12px;
+    top: 14px;
+    left: 14%;
   }
 
   .home-comm-av-right {
-    top: 4px;
-    right: 12px;
+    top: 14px;
+    right: 14%;
   }
 
-  .home-comm-doodle {
-    display: none;
+  .home-comm-doodle-burst {
+    top: 66px;
+    left: 8px;
+    width: 28px;
+    height: 24px;
+  }
+
+  .home-comm-doodle-swirl {
+    top: 150px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .home-comm-doodle-squiggle {
+    bottom: 4px;
+    left: 14px;
+    width: 40px;
+    height: 26px;
+  }
+
+  .home-comm-title {
+    font-size: clamp(26px, 7.6vw, 34px);
+    line-height: 1.15;
+  }
+
+  .home-comm-sub {
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    padding: 0 4px;
   }
 
   .home-comm-br {
@@ -1523,7 +1788,24 @@ p {
   }
 
   .home-comm-actions {
-    gap: 20px;
+    margin-top: 24px;
+    gap: 24px;
+  }
+
+  .home-comm-btn-primary {
+    padding: 12px 24px;
+    font-size: 11px;
+  }
+
+  .home-comm-btn-loop {
+    padding: 12px 22px;
+    font-size: 11px;
+  }
+
+  .home-comm-loop-svg {
+    inset: -3px -18px;
+    width: calc(100% + 36px);
+    height: calc(100% + 6px);
   }
 }
 
