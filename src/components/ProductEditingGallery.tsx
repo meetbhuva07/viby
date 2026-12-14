@@ -539,7 +539,7 @@ export default function ProductEditingGallery({
                 hyper-realistic commercial visuals.
               </p>
 
-              <a href="#/gallery" className="editorial-view-all-btn">
+              <a href="#/gallery" className="editorial-view-all-btn editorial-view-all-desktop">
                 View All <span aria-hidden="true">→</span>
               </a>
             </Reveal>
@@ -581,6 +581,12 @@ export default function ProductEditingGallery({
                 </div>
               </>
             )}
+          </div>
+
+          <div className="editorial-view-all-mobile">
+            <a href="#/gallery" className="editorial-view-all-btn">
+              View All <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       ) : (

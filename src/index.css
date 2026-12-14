@@ -4082,6 +4082,10 @@ p {
   transform: translateX(3px);
 }
 
+.editorial-view-all-mobile {
+  display: none;
+}
+
 .editorial-right-gallery {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4177,16 +4181,22 @@ p {
   .editorial-showcase-header h2 {
     font-size: clamp(25px, 6.8vw, 34px);
     line-height: 1.14;
-    margin: 0 0 12px;
+    margin: 0 0 6px;
     text-wrap: balance;
   }
 
   .editorial-desc {
-    max-width: 42ch;
-    font-size: 14px;
-    line-height: 1.62;
-    margin: 0 auto 20px;
-    text-wrap: balance;
+    display: none;
+  }
+
+  .editorial-view-all-desktop {
+    display: none;
+  }
+
+  .editorial-view-all-mobile {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
   }
 
   .editorial-view-all-btn {
