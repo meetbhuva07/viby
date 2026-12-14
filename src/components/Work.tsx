@@ -10,7 +10,6 @@ import appFintechImg from "../assets/apps/app-fintech.jpg";
 import appAiImg from "../assets/apps/app-ai.svg";
 
 const ProductEditingGallery = lazy(() => import("./ProductEditingGallery"));
-const GALLERY_COUNT = 32;
 
 type Project = {
   name: string;
@@ -236,7 +235,6 @@ export default function Work({
             >
               <span className="tab-indicator" />
               <span>Web Development</span>
-              <span className="tab-count-badge">{PROJECTS.length}</span>
             </button>
             <button
               type="button"
@@ -247,7 +245,6 @@ export default function Work({
             >
               <span className="tab-indicator" />
               <span>App Development</span>
-              <span className="tab-count-badge">{APP_TRACKS.length}</span>
             </button>
             <button
               type="button"
@@ -258,7 +255,6 @@ export default function Work({
             >
               <span className="tab-indicator" />
               <span>AI Images</span>
-              <span className="tab-count-badge">{GALLERY_COUNT}</span>
             </button>
           </div>
         )}
