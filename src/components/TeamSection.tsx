@@ -307,7 +307,6 @@ export function TeamSection() {
                     <p className="team-blue-title">{member.name}</p>
                     <p className="team-blue-role">{member.role}</p>
                   </div>
-                  <p className="team-blue-hint">Click to view portrait</p>
                 </div>
               </div>
 

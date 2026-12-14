@@ -214,13 +214,6 @@ export default function Work({
               </>
             )}
           </h2>
-          <p className="pt-4">
-            {currentTab === "web-dev"
-              ? "We’ve engineered digital platforms, web applications, fintech ecosystems, and e-commerce infrastructure."
-              : currentTab === "app-dev"
-                ? "Native-feel iOS and Android applications, real-time operations dashboards, and mobile-first product experiences."
-                : "A curated showcase of high-end AI product imagery, luxury product renders, and hyper-realistic commercial visuals."}
-          </p>
         </div>
 
         {/* Subsection Switcher Tabs (Full Width 3-Part Toggle) */}

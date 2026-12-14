@@ -528,10 +528,6 @@ export default function ProductEditingGallery({
                 <br />
                 <span>Commercial Product Showcase.</span>
               </h2>
-              <p className="editorial-desc">
-                A curated showcase of high-end AI product imagery, luxury product renders, and
-                hyper-realistic commercial visuals.
-              </p>
 
               <a href="#/gallery" className="editorial-view-all-btn editorial-view-all-desktop">
                 View All <span aria-hidden="true">→</span>
