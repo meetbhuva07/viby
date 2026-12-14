@@ -512,12 +512,6 @@ export default function ProductEditingGallery({
           loading="eager"
           decoding="async"
         />
-        <div className="photo-pin-hover-overlay" aria-hidden="true">
-          <div className="photo-pin-meta">
-            <span className="photo-pin-brand">{item.brand}</span>
-            <span className="photo-pin-title">{item.title}</span>
-          </div>
-        </div>
       </div>
     );
   };
@@ -596,10 +590,6 @@ export default function ProductEditingGallery({
             <div className="product-filter-container">
               <div className="product-filter-bar" role="tablist" aria-label="Filter photo gallery">
                 {CATEGORIES.map((cat) => {
-                  const count =
-                    cat.key === "all"
-                      ? GALLERY_ITEMS.length
-                      : GALLERY_ITEMS.filter((item) => item.categoryKey === cat.key).length;
                   const isActive = activeFilter === cat.key;
                   return (
                     <button
@@ -615,14 +605,11 @@ export default function ProductEditingGallery({
                       className={cn("product-filter-btn", isActive && "active")}
                     >
                       <span>{cat.label}</span>
-                      <span className="filter-count">{count}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
-
-            <span className="gallery-count-pill">{filteredItems.length} Visuals</span>
           </Reveal>
 
           {/* Full Pinterest Multi-Column Masonry Board */}
@@ -655,12 +642,6 @@ export default function ProductEditingGallery({
                         loading={globalIndex < 10 ? "eager" : "lazy"}
                         decoding="async"
                       />
-                      <div className="photo-pin-hover-overlay" aria-hidden="true">
-                        <div className="photo-pin-meta">
-                          <span className="photo-pin-brand">{item.brand}</span>
-                          <span className="photo-pin-title">{item.title}</span>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 ))}
@@ -689,17 +670,8 @@ export default function ProductEditingGallery({
               decoding="async"
             />
 
-            <div className="photo-lightbox-caption">
-              <span className="photo-lightbox-brand">{selectedItem.brand}</span>
-              <strong>{selectedItem.title}</strong>
-            </div>
-
             {mode === "board" && activeList.length > 1 && selectedItemIndex !== null && (
               <>
-                <span className="photo-lightbox-counter" aria-live="polite">
-                  {selectedItemIndex + 1} / {activeList.length}
-                </span>
-
                 <button
                   type="button"
                   className="photo-lightbox-nav photo-lightbox-prev"
