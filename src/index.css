@@ -3057,23 +3057,12 @@ p {
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding: 76px 18px 56px;
+    padding: 126px 18px 56px;
   }
 
+  .work-hero-blob.blob-tr-1,
   .work-hero-blob.blob-tr-2 {
-    width: 68px;
-    height: 68px;
-    top: 86px;
-    right: -14px;
-    opacity: 0.72;
-  }
-
-  .work-hero-blob.blob-tr-1 {
-    width: 96px;
-    height: 72px;
-    top: 18px;
-    right: -12px;
-    opacity: 0.8;
+    display: none;
   }
 
   .work-hero-blob.blob-bl-1 {
