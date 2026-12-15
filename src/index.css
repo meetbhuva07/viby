@@ -11918,7 +11918,6 @@ p {
     left: 26%;
   }
 }
-
 /* ============ BUILD TOGETHER SECTION (ABOVE CTA) ============ */
 .build-together-section {
   position: relative;
@@ -12016,7 +12015,7 @@ p {
 }
 
 .bt-doodle-hearts {
-  top: -12px;
+  top: -66px;
   right: 84px;
   width: 64px;
   height: 58px;
@@ -12035,7 +12034,9 @@ p {
   border-radius: 20px 20px 0 0;
   overflow: hidden;
   box-shadow: 0 24px 54px -16px rgba(17, 24, 39, 0.24);
-  background: #ffffff;
+  background: #181a20;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .bt-card-left,
@@ -12075,11 +12076,6 @@ p {
   border-radius: 22px 22px 0 0;
   box-shadow: 0 26px 62px -14px rgba(3, 49, 208, 0.26);
   display: block;
-}
-
-.bt-card {
-  text-decoration: none;
-  cursor: pointer;
 }
 
 .bt-reel-badge {
@@ -12171,7 +12167,7 @@ p {
   }
 
   .bt-doodle-hearts {
-    top: -12px;
+    top: -58px;
     right: 6px;
     width: 48px;
     height: 44px;
@@ -12198,6 +12194,13 @@ p {
 
   .bt-card-right {
     transform: translateX(110%) rotate(10deg);
+  }
+
+  .bt-reel-badge {
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
   }
 
   .bt-quote-glass {

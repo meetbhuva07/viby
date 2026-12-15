@@ -8,18 +8,24 @@ const REEL_CARDS = {
     href: "https://www.instagram.com/vibysolution/reel/DdGcvfwI1J7/",
     thumb:
       "https://data-image.sociablekit.com/sources/instagram-reels/vibysolution/DdGcvfwI1J7-thumbnail.webp?v=1789192636291",
+    video:
+      "https://scontent-ord5-2.cdninstagram.com/o1/v/t2/f2/m86/AQPqH1dpLoavL2gTnpUFiO7Ed41K6DZpMBizYRVEydcUcj0NNjGOYoyFSTHXi641tsd1f5MtmvwFVQdQU1Y2KxsZ-GY4iYYPUBaQ4Eo.mp4",
     fallback: member1Img,
   },
   center: {
     href: "https://www.instagram.com/vibysolution/reel/DdJfGfloT0I/",
     thumb:
       "https://data-image.sociablekit.com/sources/instagram-reels/vibysolution/DdJfGfloT0I-thumbnail.webp?v=1789192636289",
+    video:
+      "https://scontent-ord5-2.cdninstagram.com/o1/v/t2/f2/m86/AQM3wSlIyJaYYxmHGLpvptCrLaVfb1awbxN5HrhrA8rtI-LB9M7MhtKRVeqZSbns2wMvK1kSpnxbUsswQXTsKb2S7uFoFp8rgWmCK8g.mp4",
     fallback: member2Img,
   },
   right: {
     href: "https://www.instagram.com/vibysolution/reel/DdBwu1JoBlN/",
     thumb:
       "https://data-image.sociablekit.com/sources/instagram-reels/vibysolution/DdBwu1JoBlN-thumbnail.webp?v=1789192636291",
+    video:
+      "https://scontent-ord5-1.cdninstagram.com/o1/v/t2/f2/m86/AQNJ06Sokv8W4fUWymKrXKhbibWtdItCZpBaxLrNrskhqvdmWgvTmB6h15jBXQy-3G3io7tUCiy4ewu8DnMU5U1dOfoGbkuJ3UzauZk.mp4",
     fallback: member3Img,
   },
 };
@@ -121,7 +127,7 @@ export default function BuildTogetherSection() {
             />
           </svg>
 
-          {/* Fanned 3-Card Instagram Reels Stack */}
+          {/* 1-Row Autoplaying 3-Card Instagram Reels Stack */}
           <div className="bt-cards-fan">
             <a
               href={REEL_CARDS.left.href}
@@ -130,12 +136,15 @@ export default function BuildTogetherSection() {
               className="bt-card bt-card-left"
               aria-label="Watch Viby Instagram Reel"
             >
-              <img
-                src={REEL_CARDS.left.thumb}
-                alt="Viby Instagram Reel preview"
-                onError={(e) => {
-                  e.currentTarget.src = REEL_CARDS.left.fallback;
-                }}
+              <video
+                src={REEL_CARDS.left.video}
+                poster={REEL_CARDS.left.thumb}
+                className="bt-card-bg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
               />
               <ReelPlayBadge />
             </a>
@@ -147,13 +156,15 @@ export default function BuildTogetherSection() {
               className="bt-card bt-card-center"
               aria-label="Watch featured Viby Instagram Reel"
             >
-              <img
-                src={REEL_CARDS.center.thumb}
-                alt="Featured Viby Instagram Reel"
+              <video
+                src={REEL_CARDS.center.video}
+                poster={REEL_CARDS.center.thumb}
                 className="bt-card-bg"
-                onError={(e) => {
-                  e.currentTarget.src = REEL_CARDS.center.fallback;
-                }}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
               />
               <ReelPlayBadge />
               <div className="bt-quote-glass">
@@ -172,12 +183,15 @@ export default function BuildTogetherSection() {
               className="bt-card bt-card-right"
               aria-label="Watch Viby Instagram Reel"
             >
-              <img
-                src={REEL_CARDS.right.thumb}
-                alt="Viby Instagram Reel preview"
-                onError={(e) => {
-                  e.currentTarget.src = REEL_CARDS.right.fallback;
-                }}
+              <video
+                src={REEL_CARDS.right.video}
+                poster={REEL_CARDS.right.thumb}
+                className="bt-card-bg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
               />
               <ReelPlayBadge />
             </a>
