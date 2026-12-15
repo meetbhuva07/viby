@@ -1,34 +1,82 @@
-import member1Img from "../assets/team/member-1.jpg";
-import member2Img from "../assets/team/member-2.jpg";
-import member3Img from "../assets/team/member-3.jpg";
+import { useEffect, useRef } from "react";
 import Reveal from "./Reveal";
 
-const REEL_CARDS = {
-  left: {
-    href: "https://www.instagram.com/vibysolution/reel/DdGcvfwI1J7/",
-    thumb:
-      "https://data-image.sociablekit.com/sources/instagram-reels/vibysolution/DdGcvfwI1J7-thumbnail.webp?v=1789192636291",
-    video:
-      "https://scontent-ord5-2.cdninstagram.com/o1/v/t2/f2/m86/AQPqH1dpLoavL2gTnpUFiO7Ed41K6DZpMBizYRVEydcUcj0NNjGOYoyFSTHXi641tsd1f5MtmvwFVQdQU1Y2KxsZ-GY4iYYPUBaQ4Eo.mp4",
-    fallback: member1Img,
+const REEL_CARDS = [
+  {
+    id: "left",
+    className: "bt-card bt-card-left",
+    href: "https://www.instagram.com/reel/DcP92APoBAO/?jplx=anlyeHJmN256b2dm",
+    video: "/1.mp4",
+    label: "Watch Viby Instagram Reel 1",
   },
-  center: {
-    href: "https://www.instagram.com/vibysolution/reel/DdJfGfloT0I/",
-    thumb:
-      "https://data-image.sociablekit.com/sources/instagram-reels/vibysolution/DdJfGfloT0I-thumbnail.webp?v=1789192636289",
-    video:
-      "https://scontent-ord5-2.cdninstagram.com/o1/v/t2/f2/m86/AQM3wSlIyJaYYxmHGLpvptCrLaVfb1awbxN5HrhrA8rtI-LB9M7MhtKRVeqZSbns2wMvK1kSpnxbUsswQXTsKb2S7uFoFp8rgWmCK8g.mp4",
-    fallback: member2Img,
+  {
+    id: "center",
+    className: "bt-card bt-card-center",
+    href: "https://www.instagram.com/reel/DdBwu1JoBlN/?lqvp=ZHBtendsaHF6cjd3",
+    video: "/2.mp4",
+    label: "Watch Viby Instagram Reel 2",
   },
-  right: {
-    href: "https://www.instagram.com/vibysolution/reel/DdBwu1JoBlN/",
-    thumb:
-      "https://data-image.sociablekit.com/sources/instagram-reels/vibysolution/DdBwu1JoBlN-thumbnail.webp?v=1789192636291",
-    video:
-      "https://scontent-ord5-1.cdninstagram.com/o1/v/t2/f2/m86/AQNJ06Sokv8W4fUWymKrXKhbibWtdItCZpBaxLrNrskhqvdmWgvTmB6h15jBXQy-3G3io7tUCiy4ewu8DnMU5U1dOfoGbkuJ3UzauZk.mp4",
-    fallback: member3Img,
+  {
+    id: "right",
+    className: "bt-card bt-card-right",
+    href: "https://www.instagram.com/reel/Ddk8kxVoxZb/?jplx=MzM1NDQ5dW1mODA4",
+    video: "/3.mp4",
+    label: "Watch Viby Instagram Reel 3",
   },
-};
+];
+
+function AutoPlayReelVideo({ src }: { src: string }) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    el.defaultMuted = true;
+    el.muted = true;
+    el.playsInline = true;
+
+    const tryPlay = () => {
+      if (el.paused) {
+        el.play().catch(() => {});
+      }
+    };
+
+    tryPlay();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          tryPlay();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      className="bt-card-bg"
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      onCanPlay={(e) => {
+        const el = e.currentTarget;
+        el.muted = true;
+        if (el.paused) {
+          el.play().catch(() => {});
+        }
+      }}
+    />
+  );
+}
 
 function ReelPlayBadge() {
   return (
@@ -129,65 +177,19 @@ export default function BuildTogetherSection() {
 
           {/* 1-Row Autoplaying 3-Card Instagram Reels Stack */}
           <div className="bt-cards-fan">
-            <a
-              href={REEL_CARDS.left.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bt-card bt-card-left"
-              aria-label="Watch Viby Instagram Reel"
-            >
-              <video
-                src={REEL_CARDS.left.video}
-                poster={REEL_CARDS.left.thumb}
-                className="bt-card-bg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-              />
-              <ReelPlayBadge />
-            </a>
-
-            <a
-              href={REEL_CARDS.center.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bt-card bt-card-center"
-              aria-label="Watch featured Viby Instagram Reel"
-            >
-              <video
-                src={REEL_CARDS.center.video}
-                poster={REEL_CARDS.center.thumb}
-                className="bt-card-bg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-              />
-              <ReelPlayBadge />
-            </a>
-
-            <a
-              href={REEL_CARDS.right.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bt-card bt-card-right"
-              aria-label="Watch Viby Instagram Reel"
-            >
-              <video
-                src={REEL_CARDS.right.video}
-                poster={REEL_CARDS.right.thumb}
-                className="bt-card-bg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-              />
-              <ReelPlayBadge />
-            </a>
+            {REEL_CARDS.map((card) => (
+              <a
+                key={card.id}
+                href={card.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={card.className}
+                aria-label={card.label}
+              >
+                <AutoPlayReelVideo src={card.video} />
+                <ReelPlayBadge />
+              </a>
+            ))}
           </div>
         </div>
       </div>

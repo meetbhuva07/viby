@@ -11924,7 +11924,7 @@ p {
   position: relative;
   overflow: hidden;
   background: #f6f7fb;
-  padding: clamp(58px, 7.5vw, 96px) clamp(18px, 4vw, 48px) 0;
+  padding: clamp(58px, 7.5vw, 96px) clamp(18px, 4vw, 48px) clamp(48px, 6vw, 76px);
   border-top: 1px solid rgba(17, 24, 39, 0.06);
 }
 
@@ -12036,19 +12036,13 @@ p {
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 14;
-  border-radius: 20px 20px 0 0;
+  border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 22px 48px -16px rgba(17, 24, 39, 0.22);
   background: #181a20;
   text-decoration: none;
   cursor: pointer;
   display: block;
-  transition: transform 0.24s ease, box-shadow 0.24s ease;
-}
-
-.bt-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 26px 56px -14px rgba(3, 49, 208, 0.24);
 }
 
 .bt-card-left,
@@ -12088,17 +12082,11 @@ p {
   align-items: center;
   justify-content: center;
   z-index: 4;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.bt-card:hover .bt-reel-badge {
-  background: #0331d0;
-  transform: scale(1.08);
 }
 
 @media (max-width: 650px) {
   .build-together-section {
-    padding: 48px 16px 0;
+    padding: 48px 16px 40px;
   }
 
   .build-together-title {
@@ -12132,7 +12120,7 @@ p {
 
   .bt-card {
     aspect-ratio: 9 / 15;
-    border-radius: 14px 14px 0 0;
+    border-radius: 14px;
   }
 
   .bt-card-left,
