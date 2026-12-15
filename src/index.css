@@ -11918,3 +11918,296 @@ p {
     left: 26%;
   }
 }
+
+/* ============ BUILD TOGETHER SECTION (ABOVE CTA) ============ */
+.build-together-section {
+  position: relative;
+  overflow: hidden;
+  background: #f6f7fb;
+  padding: clamp(58px, 7.5vw, 96px) clamp(18px, 4vw, 48px) 0;
+  border-top: 1px solid rgba(17, 24, 39, 0.06);
+}
+
+.build-together-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.build-together-head {
+  position: relative;
+  z-index: 3;
+}
+
+.build-together-title {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+  color: #181a20;
+}
+
+.build-together-sub {
+  margin: 16px auto 0;
+  max-width: 480px;
+  font-size: clamp(13px, 1.15vw, 15px);
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+.build-together-btn {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 6px 6px 20px;
+  border-radius: 999px;
+  background: #181a20;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 14px 30px -12px rgba(24, 26, 32, 0.45);
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.build-together-btn:hover {
+  transform: translateY(-2px);
+  background: #0331d0;
+}
+
+.build-together-btn-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #7da2ff;
+  color: #0331d0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+
+.build-together-btn:hover .build-together-btn-circle {
+  background: #ffffff;
+  color: #0331d0;
+  transform: translateX(2px);
+}
+
+.build-together-stage {
+  position: relative;
+  margin: 22px auto 0;
+  max-width: 720px;
+  padding-top: 12px;
+}
+
+.bt-doodle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.bt-doodle-plane {
+  top: -72px;
+  left: 38px;
+  width: 96px;
+  height: 80px;
+}
+
+.bt-doodle-hearts {
+  top: -12px;
+  right: 84px;
+  width: 64px;
+  height: 58px;
+}
+
+.bt-cards-fan {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(290px, 31vw, 355px);
+}
+
+.bt-card {
+  position: relative;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  box-shadow: 0 24px 54px -16px rgba(17, 24, 39, 0.24);
+  background: #ffffff;
+}
+
+.bt-card-left,
+.bt-card-right {
+  position: absolute;
+  bottom: -24px;
+  width: clamp(170px, 20vw, 235px);
+  height: clamp(230px, 25vw, 290px);
+  z-index: 1;
+}
+
+.bt-card-left {
+  left: 50%;
+  transform: translateX(-122%) rotate(-11deg);
+}
+
+.bt-card-right {
+  right: 50%;
+  transform: translateX(122%) rotate(11deg);
+}
+
+.bt-card-left img,
+.bt-card-right img,
+.bt-card-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.bt-card-center {
+  position: relative;
+  z-index: 3;
+  width: clamp(230px, 24vw, 286px);
+  height: 100%;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 26px 62px -14px rgba(3, 49, 208, 0.26);
+  display: block;
+}
+
+.bt-card {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bt-reel-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(24, 26, 32, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.bt-card:hover .bt-reel-badge {
+  background: #0331d0;
+  transform: scale(1.08);
+}
+
+.bt-quote-glass {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 16px;
+  padding: 20px 14px 14px;
+  border-radius: 16px;
+  background: rgba(24, 26, 32, 0.48);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  text-align: left;
+  color: #ffffff;
+}
+
+.bt-quote-av {
+  position: absolute;
+  top: -16px;
+  left: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.bt-quote-glass p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.94);
+  font-style: italic;
+}
+
+.bt-quote-glass span {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #c7d8ff;
+}
+
+@media (max-width: 650px) {
+  .build-together-section {
+    padding: 48px 16px 0;
+  }
+
+  .build-together-title {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .build-together-sub {
+    max-width: 320px;
+    font-size: 13px;
+  }
+
+  .bt-doodle-plane {
+    top: -62px;
+    left: 4px;
+    width: 66px;
+    height: 56px;
+  }
+
+  .bt-doodle-hearts {
+    top: -12px;
+    right: 6px;
+    width: 48px;
+    height: 44px;
+  }
+
+  .bt-cards-fan {
+    height: 270px;
+  }
+
+  .bt-card-center {
+    width: 215px;
+  }
+
+  .bt-card-left,
+  .bt-card-right {
+    width: 145px;
+    height: 205px;
+    bottom: -18px;
+  }
+
+  .bt-card-left {
+    transform: translateX(-110%) rotate(-10deg);
+  }
+
+  .bt-card-right {
+    transform: translateX(110%) rotate(10deg);
+  }
+
+  .bt-quote-glass {
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+    padding: 18px 12px 12px;
+  }
+
+  .bt-quote-glass p {
+    font-size: 10.5px;
+  }
+}
