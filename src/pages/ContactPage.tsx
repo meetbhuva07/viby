@@ -10,7 +10,7 @@ export default function ContactPage() {
   const handleCopyEmail = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
-    navigator.clipboard?.writeText("vibysolution@gmail.com").catch(() => {});
+    navigator.clipboard?.writeText("talk@vibysolution.com").catch(() => {});
     setCopiedEmail(true);
     window.setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -45,7 +45,7 @@ export default function ContactPage() {
             {/* Email Card */}
             <Reveal delay={0} className="contact-channel-reveal">
               <a
-                href="mailto:vibysolution@gmail.com"
+                href="mailto:talk@vibysolution.com"
                 className="contact-channel-card"
               >
                 <div className="contact-channel-top">
@@ -73,7 +73,7 @@ export default function ContactPage() {
                   <span className="contact-channel-label">01 · EMAIL</span>
                   <h3>Email</h3>
                   <span className="contact-channel-value">
-                    vibysolution@gmail.com
+                    talk@vibysolution.com
                   </span>
                   <p>For business enquiries, partnerships and general questions.</p>
                 </div>
@@ -198,7 +198,7 @@ export default function ContactPage() {
 
                 <div className="contact-hq-actions">
                   <a
-                    href="mailto:vibysolution@gmail.com"
+                    href="mailto:talk@vibysolution.com"
                     className="button button-blue"
                   >
                     Email Us <span>↗</span>
