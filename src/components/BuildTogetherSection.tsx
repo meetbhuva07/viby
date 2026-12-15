@@ -167,13 +167,6 @@ export default function BuildTogetherSection() {
                 preload="metadata"
               />
               <ReelPlayBadge />
-              <div className="bt-quote-glass">
-                <img src={member3Img} alt="" className="bt-quote-av" />
-                <p>
-                  &ldquo;Turning bold ideas into real products, one launch at a time.&rdquo;
-                </p>
-                <span>@vibysolution · Watch Reel ↗</span>
-              </div>
             </a>
 
             <a
