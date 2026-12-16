@@ -12,6 +12,7 @@ interface TeamMember {
   id: string;
   name: string;
   role: string;
+  description?: string;
   companyName: string;
   companyLogo?: string;
   photo?: string;
@@ -26,6 +27,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: "het-chag",
     name: "Het Chag",
     role: "Founder & Lead Mentor",
+    description:
+      "Building practical digital products, mentoring young talent, and scaling brands across Gujarat.",
     companyName: "Viby Solution",
     photo: member1Img,
     initials: "HC",
@@ -306,6 +309,9 @@ export function TeamSection() {
                     <p className="team-blue-kicker">Mentor Spotlight</p>
                     <p className="team-blue-title">{member.name}</p>
                     <p className="team-blue-role">{member.role}</p>
+                    {member.description && (
+                      <p className="team-blue-desc">{member.description}</p>
+                    )}
                   </div>
                 </div>
               </div>
