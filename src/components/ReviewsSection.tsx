@@ -72,6 +72,40 @@ export default function ReviewsSection() {
       <div className="reviews-deck-inner">
         <Reveal>
           <div className="reviews-deck-head">
+            <svg
+              className="rd-doodle rd-doodle-stars"
+              viewBox="0 0 64 56"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 8L23 16L31 19L23 22L20 30L17 22L9 19L17 16L20 8Z"
+                stroke="#7da2ff"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M46 28L48 34L54 36L48 38L46 44L44 38L38 36L44 34L46 28Z"
+                stroke="#0331d0"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            <svg
+              className="rd-doodle rd-doodle-plus"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 3V21M3 12H21"
+                stroke="rgba(17, 24, 39, 0.28)"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+
             <span className="reviews-deck-eyebrow">Rating &amp; Reviews</span>
             <h2 className="reviews-deck-title">Trusted by people</h2>
           </div>

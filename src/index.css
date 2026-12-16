@@ -13180,7 +13180,10 @@ p {
 /* ============ REVIEWS DECK SECTION (ABOVE REELS) ============ */
 .reviews-deck-section {
   position: relative;
-  background: #ffffff;
+  background:
+    radial-gradient(ellipse 52% 58% at 50% 52%, rgba(125, 162, 255, 0.24), rgba(3, 49, 208, 0.06) 46%, transparent 74%),
+    radial-gradient(ellipse 36% 42% at 24% 62%, rgba(255, 214, 184, 0.26), transparent 68%),
+    #ffffff;
   padding: clamp(54px, 6.5vw, 88px) clamp(18px, 4vw, 48px);
   overflow: hidden;
   border-top: 1px solid rgba(17, 24, 39, 0.06);
@@ -13208,8 +13211,54 @@ p {
 }
 
 .reviews-deck-head {
+  position: relative;
   text-align: center;
   margin-bottom: clamp(30px, 4vw, 48px);
+}
+
+.reviews-deck-head::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, 88vw);
+  height: 140px;
+  background: radial-gradient(
+    ellipse 68% 80% at 50% 50%,
+    rgba(125, 162, 255, 0.42),
+    rgba(3, 49, 208, 0.14) 50%,
+    transparent 76%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.reviews-deck-eyebrow,
+.reviews-deck-title {
+  position: relative;
+  z-index: 1;
+}
+
+.rd-doodle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.rd-doodle-stars {
+  top: -8px;
+  right: clamp(14px, 12vw, 155px);
+  width: 54px;
+  height: 48px;
+}
+
+.rd-doodle-plus {
+  bottom: -20px;
+  right: clamp(30px, 18vw, 220px);
+  width: 18px;
+  height: 18px;
 }
 
 .reviews-deck-eyebrow {
