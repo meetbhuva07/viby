@@ -1812,6 +1812,56 @@ p {
   height: 40px;
 }
 
+.home-comm-stats-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(54px, 6.5vw, 84px);
+}
+
+.home-comm-stats {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(22px, 4.5vw, 52px);
+  margin: 0 auto;
+  padding: clamp(16px, 2vw, 24px) clamp(26px, 4vw, 48px);
+  border-radius: 999px;
+  background: rgba(246, 247, 251, 0.92);
+  border: 1px solid rgba(3, 49, 208, 0.14);
+  box-shadow: 0 14px 34px -16px rgba(3, 49, 208, 0.24);
+}
+
+.home-comm-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-comm-stat + .home-comm-stat {
+  padding-left: clamp(22px, 4.5vw, 52px);
+  border-left: 1px solid rgba(24, 26, 32, 0.12);
+}
+
+.home-comm-stat-value {
+  font-size: clamp(24px, 2.8vw, 36px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #0331d0;
+}
+
+.home-comm-stat-label {
+  font-size: clamp(13px, 1.2vw, 15.5px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
 .home-comm-title {
   margin: 0 auto;
   max-width: 700px;
@@ -1997,7 +2047,57 @@ p {
     height: 28px;
   }
 
-  .home-comm-title {
+  .home-comm-stats-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(54px, 6.5vw, 84px);
+}
+
+.home-comm-stats {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(22px, 4.5vw, 52px);
+  margin: 0 auto;
+  padding: clamp(16px, 2vw, 24px) clamp(26px, 4vw, 48px);
+  border-radius: 999px;
+  background: rgba(246, 247, 251, 0.92);
+  border: 1px solid rgba(3, 49, 208, 0.14);
+  box-shadow: 0 14px 34px -16px rgba(3, 49, 208, 0.24);
+}
+
+.home-comm-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-comm-stat + .home-comm-stat {
+  padding-left: clamp(22px, 4.5vw, 52px);
+  border-left: 1px solid rgba(24, 26, 32, 0.12);
+}
+
+.home-comm-stat-value {
+  font-size: clamp(24px, 2.8vw, 36px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #0331d0;
+}
+
+.home-comm-stat-label {
+  font-size: clamp(13px, 1.2vw, 15.5px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.home-comm-title {
     font-size: clamp(27px, 7.4vw, 35px);
     line-height: 1.15;
   }

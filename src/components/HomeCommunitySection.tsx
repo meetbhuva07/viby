@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import member1Img from "../assets/team/member-1.jpg";
 import member2Img from "../assets/team/member-2.jpg";
@@ -49,6 +49,63 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
   },
 ];
 
+function CountUpStat({ target, suffix = "+" }: { target: number; suffix?: string }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    let rafId = 0;
+
+    const runAnimation = () => {
+      cancelAnimationFrame(rafId);
+      setCount(0);
+      const duration = 900;
+      const start = performance.now();
+
+      const step = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.round(eased * target));
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        }
+      };
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            runAnimation();
+          } else {
+            cancelAnimationFrame(rafId);
+            setCount(0);
+          }
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(el);
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, [target]);
+
+  return (
+    <span ref={ref} className="home-comm-stat-value">
+      {count}
+      {suffix}
+    </span>
+  );
+}
+
 export default function HomeCommunitySection() {
   const [showQrModal, setShowQrModal] = useState(false);
   const [selectedRoomId, setSelectedRoomId] = useState<string>("all");
@@ -80,6 +137,23 @@ export default function HomeCommunitySection() {
   return (
     <section className="home-comm-section" id="community-highlight">
       <div className="home-comm-glow" aria-hidden="true" />
+
+      <div className="home-comm-stats-bar" aria-label="Viby key metrics">
+        <div className="home-comm-stats">
+          <div className="home-comm-stat">
+            <CountUpStat target={500} />
+            <span className="home-comm-stat-label">Builders</span>
+          </div>
+          <div className="home-comm-stat">
+            <CountUpStat target={50} />
+            <span className="home-comm-stat-label">Projects Shipped</span>
+          </div>
+          <div className="home-comm-stat">
+            <CountUpStat target={15} />
+            <span className="home-comm-stat-label">Partner Brands</span>
+          </div>
+        </div>
+      </div>
 
       <div className="home-comm-inner">
         <Reveal>
