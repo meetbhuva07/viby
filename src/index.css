@@ -6948,6 +6948,9 @@ p {
 @media (max-width: 650px) {
   .site-header {
     height: 70px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
   .site-header .logo-svg {
