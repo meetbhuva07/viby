@@ -12863,3 +12863,307 @@ p {
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.88);
 }
+
+/* ============ VENTURES PAGE (VIBY EDITORIAL THEME) ============ */
+.ventures-page {
+  background: #ffffff;
+  color: #111216;
+}
+
+.ventures-hero {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(84px, 9vw, 118px) clamp(18px, 4vw, 48px) clamp(36px, 4.5vw, 56px);
+}
+
+.ventures-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #0331d0;
+  margin-bottom: 14px;
+}
+
+.ventures-hero-title {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 62px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: #111216;
+  max-width: 960px;
+}
+
+.ventures-hero-title span {
+  color: #0331d0;
+}
+
+.ventures-hero-meta {
+  margin-top: clamp(26px, 3.5vw, 42px);
+  padding-top: clamp(20px, 2.8vw, 30px);
+  border-top: 1px solid rgba(17, 18, 22, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ventures-hero-summary {
+  margin: 0;
+  font-size: clamp(15px, 1.3vw, 17.5px);
+  line-height: 1.6;
+  color: #4b5563;
+  max-width: 560px;
+}
+
+.ventures-hero-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ventures-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: #0331d0;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 26px -10px rgba(3, 49, 208, 0.45);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ventures-btn-primary:hover {
+  background: #0226a3;
+  transform: translateY(-2px);
+}
+
+.ventures-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 18, 22, 0.18);
+  color: #111216;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.ventures-btn-ghost:hover {
+  border-color: #0331d0;
+  color: #0331d0;
+}
+
+.ventures-pipeline-section {
+  background: #111216;
+  color: #ffffff;
+  padding: clamp(50px, 6vw, 82px) clamp(18px, 4vw, 48px);
+}
+
+.ventures-pipeline-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.ventures-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.ventures-kicker-dark {
+  color: #111216;
+}
+
+.ventures-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0331d0;
+}
+
+.ventures-pipeline-head {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: clamp(28px, 3.5vw, 42px);
+}
+
+.ventures-pipeline-head h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.ventures-pipeline-head h2 span {
+  color: #7da2ff;
+}
+
+.ventures-pipeline-head p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ventures-pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ventures-pipeline-card {
+  padding: 22px 18px;
+  border-radius: 14px;
+  background: #181a20;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ventures-pipeline-card:hover {
+  border-color: #0331d0;
+  transform: translateY(-3px);
+}
+
+.ventures-step-num {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7da2ff;
+  margin-bottom: 16px;
+}
+
+.ventures-pipeline-card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.ventures-pipeline-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ventures-approach-band {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(44px, 5.5vw, 72px) clamp(18px, 4vw, 48px);
+}
+
+.ventures-approach-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.ventures-approach-left h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.ventures-approach-left h2 span {
+  color: #0331d0;
+}
+
+.ventures-approach-lead {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 1.45vw, 19px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #111216;
+}
+
+.ventures-approach-body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #4b5563;
+}
+
+.ventures-manifesto-section {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 48px) clamp(48px, 6vw, 76px);
+}
+
+.ventures-manifesto-card {
+  padding: clamp(30px, 4.5vw, 54px) clamp(22px, 4vw, 48px);
+  border-radius: 20px;
+  background: #0331d0;
+  color: #ffffff;
+  text-align: center;
+}
+
+.ventures-manifesto-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+
+.ventures-manifesto-card h2 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3.6vw, 44px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.ventures-manifesto-card h2 span {
+  color: #c7d8ff;
+}
+
+.ventures-manifesto-card p {
+  margin: 0 auto;
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 960px) {
+  .ventures-pipeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .ventures-pipeline-head,
+  .ventures-approach-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .ventures-pipeline-grid {
+    grid-template-columns: 1fr;
+  }
+}

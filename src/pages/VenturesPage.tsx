@@ -32,64 +32,76 @@ const VENTURE_STEPS = [
 export default function VenturesPage() {
   return (
     <div className="page ventures-page">
-      {/* Hero */}
-      <section className="page-hero">
+      {/* 1. Editorial Hero */}
+      <section className="ventures-hero">
         <Reveal>
-          <h1>
-            We don&rsquo;t just work on businesses. <em>We build them too.</em>
+          <span className="ventures-eyebrow">VIBY VENTURES</span>
+          <h1 className="ventures-hero-title">
+            We don&rsquo;t just work on businesses. <span>We build them too.</span>
           </h1>
-          <p className="page-hero-summary">
-            Viby Ventures is our internal venture-building arm where we identify problems,
-            explore opportunities and build products and businesses of our own.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-blue" href="#what-we-do">
-              Explore Our Ventures <span>↓</span>
-            </a>
-            <a className="under-link" href="#/contact">
-              Pitch an Idea <span>↗</span>
-            </a>
+          <div className="ventures-hero-meta">
+            <p className="ventures-hero-summary">
+              Viby Ventures is our internal venture-building arm where we identify problems,
+              explore opportunities and build products and businesses of our own.
+            </p>
+            <div className="ventures-hero-actions">
+              <a className="ventures-btn-primary" href="#what-we-do">
+                Explore Our Ventures <span>↓</span>
+              </a>
+              <a className="ventures-btn-ghost" href="#/contact">
+                Pitch an Idea <span>↗</span>
+              </a>
+            </div>
           </div>
         </Reveal>
       </section>
 
-      {/* What We Do */}
-      <section className="section" id="what-we-do">
-        <div className="section-heading">
-          <h2>
-            From problem to <span>possibility.</span>
-          </h2>
-          <p>We look for problems worth solving. Then we execute systematically.</p>
-        </div>
+      {/* 2. Dark 5-Step Venture Pipeline */}
+      <section className="ventures-pipeline-section" id="what-we-do">
+        <div className="ventures-pipeline-inner">
+          <Reveal>
+            <div className="ventures-kicker">
+              <span className="ventures-kicker-dot" />
+              <span>VENTURE PIPELINE</span>
+            </div>
+            <div className="ventures-pipeline-head">
+              <h2>
+                From problem to <span>possibility.</span>
+              </h2>
+              <p>We look for problems worth solving. Then we execute systematically.</p>
+            </div>
 
-        <div className="ventures-track">
-          {VENTURE_STEPS.map((step, i) => (
-            <Reveal
-              as="article"
-              key={step.num}
-              delay={(i % 2) as 0 | 1}
-              className="venture-step-card"
-            >
-              <b>{step.num}</b>
-              <h3>{step.title}</h3>
-              <p>{step.desc}</p>
-            </Reveal>
-          ))}
+            <div className="ventures-pipeline-grid">
+              {VENTURE_STEPS.map((step) => (
+                <article key={step.num} className="ventures-pipeline-card">
+                  <span className="ventures-step-num">/{step.num}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
+                </article>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Our Approach */}
-      <section className="section ventures-approach-section">
-        <Reveal className="reasons-top">
-          <h2>
-            Think like a startup. <span>Build like a business.</span>
-          </h2>
-          <div>
-            <p>
+      {/* 3. 2-Column Approach Split */}
+      <section className="ventures-approach-band">
+        <Reveal className="ventures-approach-grid">
+          <div className="ventures-approach-left">
+            <div className="ventures-kicker ventures-kicker-dark">
+              <span className="ventures-kicker-dot" />
+              <span>OUR APPROACH</span>
+            </div>
+            <h2>
+              Think like a startup. <span>Build like a business.</span>
+            </h2>
+          </div>
+          <div className="ventures-approach-right">
+            <p className="ventures-approach-lead">
               We don&rsquo;t want to build products just because we can. We want to build things
               people actually need.
             </p>
-            <p style={{ marginTop: "16px" }}>
+            <p className="ventures-approach-body">
               That means starting small, testing quickly, learning from the market and improving
               along the way.
             </p>
@@ -97,16 +109,15 @@ export default function VenturesPage() {
         </Reveal>
       </section>
 
-      {/* Philosophy Card */}
-      <section className="section ideas-philosophy-section">
-        <Reveal className="philosophy-manifesto-card">
-          <div className="manifesto-pill">HONEST VENTURE PHILOSOPHY</div>
+      {/* 4. Blue Manifesto Card */}
+      <section className="ventures-manifesto-section">
+        <Reveal className="ventures-manifesto-card">
+          <span className="ventures-manifesto-pill">HONEST VENTURE PHILOSOPHY</span>
           <h2>
             Some ideas stay ideas. <span>That&rsquo;s okay.</span>
           </h2>
           <p>
-            The goal isn&rsquo;t to make every idea successful.
-            <br />
+            The goal isn&rsquo;t to make every idea successful.{" "}
             <strong>The goal is to discover the ideas worth pursuing.</strong>
           </p>
         </Reveal>
