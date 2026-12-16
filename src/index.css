@@ -13179,13 +13179,30 @@ p {
 
 /* ============ REVIEWS DECK SECTION (ABOVE REELS) ============ */
 .reviews-deck-section {
+  position: relative;
   background: #ffffff;
   padding: clamp(54px, 6.5vw, 88px) clamp(18px, 4vw, 48px);
   overflow: hidden;
   border-top: 1px solid rgba(17, 24, 39, 0.06);
 }
 
+.reviews-deck-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, rgba(3, 49, 208, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(3, 49, 208, 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 45%, transparent 100%);
+}
+
 .reviews-deck-inner {
+  position: relative;
+  z-index: 2;
   max-width: 1180px;
   margin: 0 auto;
 }
@@ -13246,13 +13263,13 @@ p {
 }
 
 .rd-card-light {
-  background: #f5f4ef;
-  color: #111216;
-  border: 1px solid rgba(17, 24, 39, 0.08);
+  background: #0331d0;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .rd-card-dark {
-  background: #181a20;
+  background: #111216;
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -13267,7 +13284,7 @@ p {
 .rd-stars {
   font-size: 13px;
   letter-spacing: 1.5px;
-  color: #0331d0;
+  color: #ffffff;
 }
 
 .rd-card-dark .rd-stars {
@@ -13290,8 +13307,8 @@ p {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #111216;
-  color: #ffffff;
+  background: #ffffff;
+  color: #0331d0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13300,6 +13317,7 @@ p {
 
 .rd-card-dark .rd-contact-circle {
   background: #0331d0;
+  color: #ffffff;
 }
 
 .rd-quote {
