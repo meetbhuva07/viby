@@ -168,7 +168,7 @@ const APP_TRACKS: AppTrack[] = [
     title: "Viby AI Desk",
     desc: "Smart AI booking and customer assistant mobile app connecting instant WhatsApp workflows directly with live schedules.",
     tags: ["AI Workflows", "WhatsApp API", "Cloud Backend"],
-    image: appAiImg,
+    image: aiJaminImg,
     alt: "Viby AI Desk smart assistant mobile app showcase",
   },
 ];
