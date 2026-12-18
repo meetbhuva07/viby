@@ -32,7 +32,7 @@ const PROJECTS: Project[] = [
     fullUrl: "https://aijamin.in",
     tags: ["AI & PropTech", "Digital Platform", "Smart Ecosystem"],
     featured: true,
-    image: aiJaminImg,
+    image: "/images/aijamin.png",
     alt: "AI Jamin - Gujarat's Trusted Marketplace for Agricultural & NA Land",
   },
   {
