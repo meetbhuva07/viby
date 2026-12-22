@@ -397,7 +397,18 @@ export default function ProductEditingGallery({
     [activeFilter]
   );
 
-  const editorialItems = useMemo(() => filteredItems.slice(0, 6), [filteredItems]);
+  const editorialItems = useMemo(() => {
+    const first = GALLERY_ITEMS.find((item) => item.id === "sagar-nafizza-flatlay");
+    const second = GALLERY_ITEMS.find((item) => item.id === "sagar-java-oud-purple");
+    const belts = GALLERY_ITEMS.filter((item) => item.categoryKey === "belts").slice(0, 2);
+    const wallets = GALLERY_ITEMS.filter((item) => item.categoryKey === "wallets").slice(0, 2);
+    return [
+      ...(first ? [first] : []),
+      ...(second ? [second] : []),
+      ...belts,
+      ...wallets,
+    ];
+  }, []);
   const activeList = mode === "editorial" ? editorialItems : filteredItems;
 
   // Shortest-column-first editorial masonry distribution for the full Gallery page
