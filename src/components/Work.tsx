@@ -68,6 +68,17 @@ const PROJECTS: Project[] = [
     image: bharatLaunchImg,
     alt: "Bharat Launch - The Definitive Pulse of India's Startup Ecosystem",
   },
+  {
+    name: "BizzConnect",
+    category: "Startup Networking / MERN Stack",
+    desc: "A fullstack networking and collaboration platform built with the MERN stack to connect startups, founders, and builders.",
+    url: "bizzconnect-seven.vercel.app",
+    fullUrl: "https://bizzconnect-seven.vercel.app/",
+    tags: ["MERN Stack", "Startup Platform", "Networking"],
+    featured: true,
+    image: "/images/bizzconnect.png",
+    alt: "BizzConnect - Startup Networking & Collaboration Platform",
+  },
 ];
 
 function LiveBrowser({ project }: { project: Project }) {
