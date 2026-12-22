@@ -5700,9 +5700,9 @@ p {
 }
 
 .team-company-logo {
-  height: 20px;
+  height: 62px;
   width: auto;
-  max-width: 96px;
+  max-width: 210px;
   object-fit: contain;
   display: block;
 }

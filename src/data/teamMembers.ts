@@ -21,20 +21,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
       "Frontend Developer Intern at Viby Solution, building modern, professional, and user-friendly web experiences.",
     companyName: "Viby Solution",
     photo:
-      "https://drive.google.com/thumbnail?id=1Zmg5-Xu96uJ6_w6BDIbsiWIe3suJsz3u&sz=w1000",
-    initials: "MB",
-    variant: 0,
-    linkedinUrl: "https://www.linkedin.com/in/meet-bhuva-4b1220329/",
-    portfolioUrl: "https://portfolio-pi-lime-ksv3rmaz15.vercel.app/",
-  },
-  {
-    id: "meet-bhuva",
-    name: "Meet Bhuva",
-    role: "Frontend Developer",
-    description:
-      "Frontend Developer Intern at Viby Solution, building modern, professional, and user-friendly web experiences.",
-    companyName: "Viby Solution",
-    photo:
       "https://drive.google.com/thumbnail?id=1xOCF-r8ecZCmnTDZry5bxoMZkVx9Sdns&sz=w1000",
     initials: "MB",
     variant: 0,

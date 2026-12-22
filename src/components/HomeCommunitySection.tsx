@@ -21,7 +21,7 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
     title: "Viby Builders Hub",
     chip: "MAIN COMMUNITY HUB",
     desc: "Main WhatsApp announcement hub for jobs, funding drops, AMAs & member introductions.",
-    inviteUrl: "https://chat.whatsapp.com/VibyBuildersCommunity",
+    inviteUrl: "https://chat.whatsapp.com/BG4AkOayYfhB62nwbnDRPk",
   },
   {
     id: "jobs",
@@ -29,7 +29,7 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
     title: "Viby Jobs & Gigs",
     chip: "HIRING & FREELANCE",
     desc: "Curated full-time roles, startup internships & verified freelance contracts from founders.",
-    inviteUrl: "https://chat.whatsapp.com/VibyJobsAndGigs",
+    inviteUrl: "https://chat.whatsapp.com/HZ8n8aRYqAu2bnpdgBiueB",
   },
   {
     id: "funding",
@@ -45,7 +45,7 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
     title: "Viby Help & Networking",
     chip: "PEER SUPPORT",
     desc: "24/7 product teardowns, code & design feedback, co-founder matching & warm intros.",
-    inviteUrl: "https://chat.whatsapp.com/VibyHelpNetworking",
+    inviteUrl: "https://chat.whatsapp.com/BG4AkOayYfhB62nwbnDRPk",
   },
 ];
 
@@ -322,19 +322,30 @@ export default function HomeCommunitySection() {
               </p>
 
               <div className="comm-qr-tabs" role="tablist" aria-label="WhatsApp Community Rooms">
-                {WHATSAPP_ROOMS.map((room) => (
-                  <button
-                    key={room.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={room.id === activeRoom.id}
-                    className={`comm-qr-tab${room.id === activeRoom.id ? " active" : ""}`}
-                    onClick={() => setSelectedRoomId(room.id)}
-                  >
-                    <span className="comm-qr-tab-dot" aria-hidden="true" />
-                    <span>{room.label}</span>
-                  </button>
-                ))}
+                {WHATSAPP_ROOMS.map((room) => {
+                  const isSoon = room.id === "funding";
+                  return (
+                    <button
+                      key={room.id}
+                      type="button"
+                      role="tab"
+                      disabled={isSoon}
+                      aria-selected={room.id === activeRoom.id}
+                      className={`comm-qr-tab relative${room.id === activeRoom.id ? " active" : ""}${
+                        isSoon ? " opacity-65 cursor-not-allowed" : ""
+                      }`}
+                      onClick={() => !isSoon && setSelectedRoomId(room.id)}
+                    >
+                      <span className="comm-qr-tab-dot" aria-hidden="true" />
+                      <span>{room.label}</span>
+                      {isSoon && (
+                        <span className="absolute -top-2.5 right-2 rounded-full border border-white/30 bg-[#0331d0] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-sm">
+                          Soon
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

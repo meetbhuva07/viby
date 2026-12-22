@@ -42,7 +42,7 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
     label: "All Community",
     title: "Viby Builders Hub",
     desc: "Main WhatsApp announcement hub for jobs, funding drops, AMAs & member introductions.",
-    inviteUrl: "https://chat.whatsapp.com/VibyBuildersCommunity",
+    inviteUrl: "https://chat.whatsapp.com/BG4AkOayYfhB62nwbnDRPk",
   },
   {
     id: "jobs",
@@ -50,7 +50,7 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
     label: "Jobs & Gigs",
     title: "Jobs & Freelance Room",
     desc: "Verified internships, startup openings & paid freelance projects straight from founders.",
-    inviteUrl: "https://chat.whatsapp.com/VibyJobsAndGigs",
+    inviteUrl: "https://chat.whatsapp.com/HZ8n8aRYqAu2bnpdgBiueB",
   },
   {
     id: "funding",
@@ -66,7 +66,7 @@ const WHATSAPP_ROOMS: WhatsAppRoom[] = [
     label: "Help & Networking",
     title: "Helping & Networking Room",
     desc: "Fast tech & UI troubleshooting, AI toolkits, Navsari/Surat meetups & peer support.",
-    inviteUrl: "https://chat.whatsapp.com/VibyHelpNetworking",
+    inviteUrl: "https://chat.whatsapp.com/BG4AkOayYfhB62nwbnDRPk",
   },
 ];
 
@@ -301,17 +301,31 @@ export default function CommunityPage() {
               </p>
 
               <div className="comm-bento-ctas">
-                <a
-                  href={activeRoom.inviteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="comm-bento-cta-pill"
-                >
-                  JOIN WHATSAPP COMMUNITY <span>↗</span>
-                </a>
+                {activeRoom.id === "funding" ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="comm-bento-cta-pill opacity-60 cursor-not-allowed"
+                  >
+                    COMING SOON
+                  </button>
+                ) : (
+                  <a
+                    href={activeRoom.inviteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="comm-bento-cta-pill"
+                  >
+                    JOIN WHATSAPP COMMUNITY <span>↗</span>
+                  </a>
+                )}
                 <button
                   type="button"
-                  className="comm-bento-qr-link"
+                  disabled={activeRoom.id === "funding"}
+                  className={cn(
+                    "comm-bento-qr-link",
+                    activeRoom.id === "funding" && "opacity-50 cursor-not-allowed"
+                  )}
                   onClick={() => scrollToQr()}
                 >
                   Scan QR Code ↗
@@ -1813,19 +1827,32 @@ export default function CommunityPage() {
               </p>
 
               <div className="comm-qr-tabs" role="tablist" aria-label="WhatsApp Community Rooms">
-                {WHATSAPP_ROOMS.map((room) => (
-                  <button
-                    key={room.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={room.id === activeRoom.id}
-                    className={cn("comm-qr-tab", room.id === activeRoom.id && "active")}
-                    onClick={() => setSelectedRoomId(room.id)}
-                  >
-                    <span className="comm-qr-tab-dot" aria-hidden="true" />
-                    <span>{room.label}</span>
-                  </button>
-                ))}
+                {WHATSAPP_ROOMS.map((room) => {
+                  const isSoon = room.id === "funding";
+                  return (
+                    <button
+                      key={room.id}
+                      type="button"
+                      role="tab"
+                      disabled={isSoon}
+                      aria-selected={room.id === activeRoom.id}
+                      className={cn(
+                        "comm-qr-tab relative",
+                        room.id === activeRoom.id && "active",
+                        isSoon && "opacity-65 cursor-not-allowed"
+                      )}
+                      onClick={() => !isSoon && setSelectedRoomId(room.id)}
+                    >
+                      <span className="comm-qr-tab-dot" aria-hidden="true" />
+                      <span>{room.label}</span>
+                      {isSoon && (
+                        <span className="absolute -top-2.5 right-2 rounded-full border border-white/30 bg-[#0331d0] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-sm">
+                          Soon
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -1869,15 +1896,33 @@ export default function CommunityPage() {
                   <p className="comm-qr-desc">{activeRoom.desc}</p>
 
                   <div className="comm-qr-btns">
-                    <a
-                      href={activeRoom.inviteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="comm-bento-cta-pill comm-qr-primary-btn"
+                    {activeRoom.id === "funding" ? (
+                      <button
+                        type="button"
+                        disabled
+                        className="comm-bento-cta-pill comm-qr-primary-btn opacity-60 cursor-not-allowed"
+                      >
+                        COMING SOON
+                      </button>
+                    ) : (
+                      <a
+                        href={activeRoom.inviteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="comm-bento-cta-pill comm-qr-primary-btn"
+                      >
+                        OPEN IN WHATSAPP <span>↗</span>
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      disabled={activeRoom.id === "funding"}
+                      className={cn(
+                        "comm-btn-copy",
+                        activeRoom.id === "funding" && "opacity-50 cursor-not-allowed"
+                      )}
+                      onClick={handleCopyInvite}
                     >
-                      OPEN IN WHATSAPP <span>↗</span>
-                    </a>
-                    <button type="button" className="comm-btn-copy" onClick={handleCopyInvite}>
                       {copiedUrl ? "Link Copied ✓" : "Copy Invite Link"}
                     </button>
                   </div>
