@@ -5,7 +5,9 @@ export default function FounderSection() {
     <section className="section founder-section" id="founder">
       <div className="section-heading">
         <h2>
-          Built by <span>Het Chag &amp; Team.</span>
+          Built by
+          <br />
+          <span style={{ whiteSpace: "nowrap" }}>Het Chag &amp; Team.</span>
         </h2>
       </div>
 
