@@ -5,7 +5,7 @@ export default function FounderSection() {
     <section className="section founder-section" id="founder">
       <div className="section-heading">
         <h2>
-          Built by <span>Het Chag.</span>
+          Built by <span>Het Chag &amp; Team.</span>
         </h2>
       </div>
 

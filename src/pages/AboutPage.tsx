@@ -249,7 +249,7 @@ export default function AboutPage() {
             </div>
 
             <div className="about-who-card">
-              <h3>Built by Het Chag.</h3>
+              <h3>Built by Het Chag &amp; Team.</h3>
               <p>
                 Viby started with a practical vision: bringing technology, marketing, talent
                 development, and venture building under one roof so businesses and young builders

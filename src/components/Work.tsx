@@ -36,6 +36,17 @@ const PROJECTS: Project[] = [
     alt: "AI Jamin - Gujarat's Trusted Marketplace for Agricultural & NA Land",
   },
   {
+    name: "BizzConnect",
+    category: "Startup Networking / MERN Stack",
+    desc: "A fullstack networking and collaboration platform built with the MERN stack to connect startups, founders, and builders.",
+    url: "bizzconnect-seven.vercel.app",
+    fullUrl: "https://bizzconnect-seven.vercel.app/",
+    tags: ["MERN Stack", "Startup Platform", "Networking"],
+    featured: true,
+    image: "/images/bizzconnect.png",
+    alt: "BizzConnect - Startup Networking & Collaboration Platform",
+  },
+  {
     name: "Kizzo",
     category: "E-commerce / Technology / Marketing",
     desc: "Working across e-commerce, digital presence, marketing and technology for a consumer brand.",
@@ -67,17 +78,6 @@ const PROJECTS: Project[] = [
     featured: true,
     image: bharatLaunchImg,
     alt: "Bharat Launch - The Definitive Pulse of India's Startup Ecosystem",
-  },
-  {
-    name: "BizzConnect",
-    category: "Startup Networking / MERN Stack",
-    desc: "A fullstack networking and collaboration platform built with the MERN stack to connect startups, founders, and builders.",
-    url: "bizzconnect-seven.vercel.app",
-    fullUrl: "https://bizzconnect-seven.vercel.app/",
-    tags: ["MERN Stack", "Startup Platform", "Networking"],
-    featured: true,
-    image: "/images/bizzconnect.png",
-    alt: "BizzConnect - Startup Networking & Collaboration Platform",
   },
 ];
 
