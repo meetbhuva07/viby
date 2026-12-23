@@ -13694,6 +13694,10 @@ p {
     order: 2;
   }
 
+  .intern-girl-img {
+    max-width: 240px;
+  }
+
   .intern-stat-cards {
     order: 3;
     grid-template-columns: repeat(3, minmax(0, 1fr));
