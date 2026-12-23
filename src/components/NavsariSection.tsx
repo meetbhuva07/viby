@@ -29,14 +29,14 @@ export default function NavsariSection() {
               digital products
               <br className="navsari-desktop-br" /> and scalable businesses
               right from our headquarters at{" "}
-              <a href="#/contact" className="navsari-inline-link">
+              <a href="/contact" className="navsari-inline-link">
                 <strong>Central Business Hub,&nbsp;Jamalpore</strong>
               </a>
               .
             </p>
 
             <div className="navsari-cta-wrap">
-              <a href="#/contact" className="button button-blue navsari-cta-btn">
+              <a href="/contact" className="button button-blue navsari-cta-btn">
                 Let&rsquo;s Build Something <span>↗</span>
               </a>
             </div>

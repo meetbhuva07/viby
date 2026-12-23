@@ -4,7 +4,7 @@ export default function Cta({
   title = "Have something you're building?",
   desc = "Let's talk about what you're working on, where you're stuck and what we can build together.",
   buttonText = "Let's Talk",
-  buttonLink = "#/contact",
+  buttonLink = "/contact",
 }: {
   title?: string;
   desc?: string;

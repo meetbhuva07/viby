@@ -121,7 +121,7 @@ export default function ReviewsSection() {
                   <span className="rd-stars" aria-label="5 out of 5 stars">
                     ★★★★★
                   </span>
-                  <a href="#/contact" className="rd-contact-pill">
+                  <a href="/contact" className="rd-contact-pill">
                     <span>LET&rsquo;S TALK</span>
                     <span className="rd-contact-circle" aria-hidden="true">
                       ↗

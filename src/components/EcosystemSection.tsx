@@ -6,7 +6,7 @@ const DIVISIONS = [
     name: "Viby Solution",
     tagline: "For businesses.",
     desc: "Technology, marketing, business development and consulting to help businesses build, grow and operate better.",
-    link: "#/solution",
+    link: "/solution",
     cta: "Explore Solution →",
   },
   {
@@ -14,7 +14,7 @@ const DIVISIONS = [
     name: "Viby Academy",
     tagline: "For people.",
     desc: "Practical training and internship opportunities designed to help students and freshers gain experience by working on real projects.",
-    link: "#/academy",
+    link: "/academy",
     cta: "Explore Academy →",
   },
   {
@@ -22,8 +22,16 @@ const DIVISIONS = [
     name: "Viby Ventures",
     tagline: "For ideas.",
     desc: "Our venture-building arm focused on identifying problems, creating solutions, validating ideas and building businesses of our own.",
-    link: "#/ventures",
+    link: "/ventures",
     cta: "Explore Ventures →",
+  },
+  {
+    num: "04",
+    name: "Viby Community",
+    tagline: "For youth.",
+    desc: "A WhatsApp community for the youth of Navsari and Gujarat with job updates, monthly meetups and weekly challenges with rewards.",
+    link: "/community",
+    cta: "Explore Community →",
   },
 ];
 
@@ -34,9 +42,9 @@ export default function EcosystemSection() {
         <h2>
           One company.
           <br />
-          <span>Three ways to create impact.</span>
+          <span>Four ways to create impact.</span>
         </h2>
-        <p>A company built around three ideas: Solve. Learn. Build.</p>
+        <p>A company built around four ideas: Solve. Learn. Build. Connect.</p>
       </div>
 
       <div className="ecosystem-grid">

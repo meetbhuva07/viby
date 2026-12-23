@@ -77,7 +77,7 @@ export default function WorkPage() {
         title="Have a project in mind?"
         desc="Let's build your next digital platform, e-commerce experience, or marketing engine."
         buttonText="Start a Project"
-        buttonLink="#/contact"
+        buttonLink="/contact"
         label="[ LET'S BUILD ]"
       />
     </div>

@@ -14,22 +14,28 @@ export default function Footer() {
 
         <div className="footer-divisions">
           <div className="division-col">
-            <a href="#/solution" className="div-title">
+            <a href="/solution" className="div-title">
               Viby Solution
             </a>
             <small>Technology · Marketing · Business Development · Consulting</small>
           </div>
           <div className="division-col">
-            <a href="#/academy" className="div-title">
+            <a href="/academy" className="div-title">
               Viby Academy
             </a>
             <small>Training · Internships · Career Development</small>
           </div>
           <div className="division-col">
-            <a href="#/ventures" className="div-title">
+            <a href="/ventures" className="div-title">
               Viby Ventures
             </a>
             <small>Startups · Products · New Ideas</small>
+          </div>
+          <div className="division-col">
+            <a href="/community" className="div-title">
+              Viby Community
+            </a>
+            <small>Youth · Meetups · Challenges · Jobs</small>
           </div>
         </div>
       </div>
@@ -37,16 +43,16 @@ export default function Footer() {
       <div className="footer-links">
         <div>
           <b>Company</b>
-          <a href="#/about">About</a>
-          <a href="#/work">Work</a>
-          <a href="#/contact">Contact</a>
+          <a href="/about">About</a>
+          <a href="/work">Work</a>
+          <a href="/contact">Contact</a>
         </div>
         <div>
           <b>Explore</b>
-          <a href="#/solution">Solution</a>
-          <a href="#/academy">Academy</a>
-          <a href="#/ventures">Ventures</a>
-          <a href="#/community">Community</a>
+          <a href="/solution">Solution</a>
+          <a href="/academy">Academy</a>
+          <a href="/ventures">Ventures</a>
+          <a href="/community">Community</a>
         </div>
         <div>
           <b>Connect</b>
@@ -71,7 +77,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>© 2027 Viby Info Media Private Limited. All rights reserved.</span>
+        <span>© 2026 Viby Info Media Private Limited. All rights reserved.</span>
         <a href="#home" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
           Back to top ↑
         </a>

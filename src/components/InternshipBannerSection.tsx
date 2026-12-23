@@ -17,10 +17,10 @@ export default function InternshipBannerSection() {
                 interests and goals.
               </p>
               <div className="intern-course-actions">
-                <a href="#/academy" className="intern-course-btn">
+                <a href="/academy" className="intern-course-btn">
                   Find internship
                 </a>
-                <a href="#/contact" className="intern-course-link">
+                <a href="/contact" className="intern-course-link">
                   Apply now <span>↗</span>
                 </a>
               </div>
@@ -28,20 +28,20 @@ export default function InternshipBannerSection() {
               <div className="intern-stat-cards">
                 <div className="intern-stat-card intern-stat-white">
                   <span className="intern-stat-tag intern-tag-blue">Tech &amp; Design</span>
-                  <span className="intern-stat-label">tracks</span>
-                  <strong className="intern-stat-num">+10</strong>
+                  <span className="intern-stat-label">MERN, Marketing &amp; Design</span>
+                  <strong className="intern-stat-num">2–6 mo</strong>
                 </div>
 
                 <div className="intern-stat-card intern-stat-lavender">
-                  <span className="intern-stat-tag intern-tag-gold">Live</span>
-                  <span className="intern-stat-label">projects</span>
-                  <strong className="intern-stat-num">+50</strong>
+                  <span className="intern-stat-tag intern-tag-gold">College</span>
+                  <span className="intern-stat-label">hands-on internship</span>
+                  <strong className="intern-stat-num">120 hrs</strong>
                 </div>
 
                 <div className="intern-stat-card intern-stat-yellow">
-                  <span className="intern-stat-tag intern-tag-white">★★★★★ 5.0</span>
-                  <span className="intern-stat-label">interns trained</span>
-                  <strong className="intern-stat-num">+100</strong>
+                  <span className="intern-stat-tag intern-tag-white">Mentorship</span>
+                  <span className="intern-stat-label">direct with founder</span>
+                  <strong className="intern-stat-num">Live</strong>
                 </div>
               </div>
             </div>

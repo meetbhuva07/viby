@@ -56,7 +56,7 @@ const BRANDS: BrandItem[] = [
   },
 
   {
-    name: "Diamond Finance",
+    name: "Broker Streets",
     domain: "diamond-finance-delta.vercel.app",
     url: "https://diamond-finance-delta.vercel.app/",
     logo: (
@@ -65,7 +65,7 @@ const BRANDS: BrandItem[] = [
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="brand-strip-svg brand-diamond-svg"
-        aria-label="Diamond Finance"
+        aria-label="Broker Streets"
       >
         <rect x="0" y="1" width="20" height="20" rx="5" fill="#0284C7" />
         <path d="M5 7L10 3.5L15 7L10 18.5L5 7Z" fill="#BAE6FD" />
@@ -83,7 +83,7 @@ const BRANDS: BrandItem[] = [
           fontSize="13.5"
           letterSpacing="-0.01em"
         >
-          Diamond Finance
+          Broker Streets
         </text>
       </svg>
     ),

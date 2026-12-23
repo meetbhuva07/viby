@@ -139,12 +139,12 @@ export const GALLERY_ITEMS: PhotoGalleryItem[] = [
   },
   {
     id: "louis-philippe-studio-belt",
-    title: "Louis Philippe Leather Belt - Studio Laydown",
-    brand: "Louis Philippe",
+    title: "Leather Belt - Studio Laydown",
+    brand: "Editorial Studio",
     category: "Belts",
     categoryKey: "belts",
     image: img25,
-    alt: "Louis Philippe embossed leather belt on clean white studio surface",
+    alt: "Embossed leather belt on clean white studio surface",
   },
   {
     id: "sagar-musk-chocolate",
@@ -175,12 +175,12 @@ export const GALLERY_ITEMS: PhotoGalleryItem[] = [
   },
   {
     id: "louis-philippe-linen-belt",
-    title: "Louis Philippe Leather Belt - Italian Linen",
-    brand: "Louis Philippe",
+    title: "Leather Belt - Italian Linen",
+    brand: "Editorial Studio",
     category: "Belts",
     categoryKey: "belts",
     image: img23,
-    alt: "Louis Philippe brown leather belt styled with relaxed linen tailoring",
+    alt: "Brown leather belt styled with relaxed linen tailoring",
   },
   {
     id: "sagar-java-oud-dew",
@@ -540,7 +540,7 @@ export default function ProductEditingGallery({
                 <span>Commercial Product Showcase.</span>
               </h2>
 
-              <a href="#/gallery" className="editorial-view-all-btn editorial-view-all-desktop">
+              <a href="/gallery" className="editorial-view-all-btn editorial-view-all-desktop">
                 View All <span aria-hidden="true">→</span>
               </a>
             </Reveal>
@@ -585,7 +585,7 @@ export default function ProductEditingGallery({
           </div>
 
           <div className="editorial-view-all-mobile">
-            <a href="#/gallery" className="editorial-view-all-btn">
+            <a href="/gallery" className="editorial-view-all-btn">
               View All <span aria-hidden="true">→</span>
             </a>
           </div>

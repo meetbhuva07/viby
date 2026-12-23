@@ -240,7 +240,7 @@ export default function HomeCommunitySection() {
 
             {/* CTA Buttons */}
             <div className="home-comm-actions">
-              <a href="#/community" className="home-comm-btn-primary">
+              <a href="/community" className="home-comm-btn-primary">
                 JOIN COMMUNITY
               </a>
 

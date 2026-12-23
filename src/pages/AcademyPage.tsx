@@ -63,18 +63,19 @@ export default function AcademyPage() {
                 <img loading="lazy" decoding="async" src={member1Img} alt="" />
                 <img loading="lazy" decoding="async" src={member3Img} alt="" />
               </div>
-              <span>500+ student projects &amp; reviews</span>
+              <span>Learn by doing. Not just by watching.</span>
             </div>
 
             <h1 className="acad-hero-title">
-              Learn by doing.
-              <br />
-              <span className="acad-hero-accent">Not just by watching.</span>
+              Job-Ready Training &amp; Internships in Navsari
             </h1>
 
             <p className="acad-hero-sub">
-              Viby Academy gives college students and freshers a complete learning experience that
-              helps you gain real, job-ready skills and take the next step in your career.
+              Viby Academy in Navsari offers job-ready training and internships in MERN stack development, digital marketing, ecommerce and graphic design. College students and freshers work on real projects, directly with the founder, and get career support for their next step.
+            </p>
+
+            <p className="acad-hero-sub" style={{ marginTop: "-8px", fontSize: "14px", opacity: 0.9 }}>
+              Durations: 2, 3 and 6 months, plus a 120-hour internship for college students. Job assistance includes LinkedIn optimisation, CV rebuilding and interview preparation. A job is not guaranteed.
             </p>
 
             <a className="acad-hero-pill-btn" href="#programs">
@@ -119,7 +120,7 @@ export default function AcademyPage() {
                 <li>✓ Explore potential job opportunities</li>
               </ul>
             </div>
-            <a className="button button-blue" href="#/contact">
+            <a className="button button-blue" href="/contact">
               Apply for Internship <span>→</span>
             </a>
           </Reveal>
@@ -145,7 +146,7 @@ export default function AcademyPage() {
                 <li>✓ Paid stipend structure during internship</li>
               </ul>
             </div>
-            <a className="button button-dark" href="#/contact">
+            <a className="button button-dark" href="/contact">
               Explore the Program <span>→</span>
             </a>
           </Reveal>
@@ -216,7 +217,7 @@ export default function AcademyPage() {
         title="Your first opportunity doesn't have to be your last."
         desc="Start building experience today with real projects, practical skills, and dedicated mentorship."
         buttonText="Apply Now"
-        buttonLink="#/contact"
+        buttonLink="/contact"
         label="[ START YOUR JOURNEY ]"
       />
     </div>

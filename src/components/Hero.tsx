@@ -88,14 +88,11 @@ export default function Hero() {
         <div className="hero-mind-center">
           <Reveal>
             <div className="hero-mind-headline-wrap">
+              <p className="hero-mind-kicker" style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "#0331d0", marginBottom: "12px" }}>
+                Ideas Matter. Empowering Builders.
+              </p>
               <h1 className="hero-mind-title">
-                Ideas Matter.
-                <br />
-                Empowering Builders
-                <br />
-                <span className="hero-m-muted">For Web, AI &amp; Mobile</span>
-                <br />
-                To Move Forward
+                Websites, Apps &amp; Digital Marketing Company in Navsari
               </h1>
 
               {/* Center Tilted Floating Card */}
@@ -120,15 +117,14 @@ export default function Hero() {
             </div>
 
             <p className="hero-mind-sub">
-              Digital platforms, AI product imagery, and scalable mobile apps.
-              <br className="hero-mind-br" /> Empowering ambitious brands to build and grow.
+              We help startups, small businesses and D2C brands build and grow online. We also train and intern the next generation of builders.
             </p>
 
             <div className="hero-mind-actions">
               <a href="#ecosystem" className="hero-m-btn-light">
                 Learn More
               </a>
-              <a href="#/contact" className="hero-m-btn-dark">
+              <a href="/contact" className="hero-m-btn-dark">
                 <span>Get Started</span>
                 <ArrowRight size={15} strokeWidth={2.2} />
               </a>

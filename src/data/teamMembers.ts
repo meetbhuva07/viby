@@ -32,7 +32,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Dishant Anand Mittha",
     role: "Fullstack Developer",
     description:
-      "Working on fullstack website Bizzconnect with MERN Stack for startups and creating an iOS & Android Ai Jamin app in React Native.",
+      "Working on fullstack website Biz Connect with MERN Stack for startups and creating an iOS & Android Ai Jamin app in React Native.",
     companyName: "Viby Solution",
     photo:
       "https://drive.google.com/thumbnail?id=194U1NrGW4s6xTdFVY9Au6fIquzWr60lP&sz=w1000",
@@ -46,7 +46,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Nishit Dinkarbhai Patel",
     role: "Full Stack Developer",
     description:
-      "Created a Fullstack website Bizzconnect for startups on MERN Stack and building a React Native project named Ai Jamin.",
+      "Created a Fullstack website Biz Connect for startups on MERN Stack and building a React Native project named Ai Jamin.",
     companyName: "Viby Solution",
     photo:
       "https://drive.google.com/thumbnail?id=1kbxpBI3ra3jqsNVbJS0AhbDETGSsDKOd&sz=w1000",
@@ -81,7 +81,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: "AP",
     variant: 4,
     linkedinUrl: "https://www.linkedin.com/in/aastha-pankhaniya-794132451",
-    portfolioUrl: "#/work",
+    portfolioUrl: "/work",
   },
   {
     id: "diya-vijaykumar-patel",

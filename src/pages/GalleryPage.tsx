@@ -7,7 +7,7 @@ export default function GalleryPage() {
     <div className="page gallery-page">
       <section className="page-hero">
         <Reveal>
-          <a href="#/" className="gallery-back-link">
+          <a href="/" className="gallery-back-link">
             <span aria-hidden="true">←</span> Back to Home
           </a>
           <h1>
@@ -28,7 +28,7 @@ export default function GalleryPage() {
         title="Need visuals like these for your brand?"
         desc="Let's create studio-grade AI product imagery and high-converting commercial creatives for your store."
         buttonText="Work With Us"
-        buttonLink="#/contact"
+        buttonLink="/contact"
       />
     </div>
   );

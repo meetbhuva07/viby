@@ -48,7 +48,7 @@ export default function VenturesPage() {
               <a className="ventures-btn-primary" href="#what-we-do">
                 Explore Our Ventures <span>↓</span>
               </a>
-              <a className="ventures-btn-ghost" href="#/contact">
+              <a className="ventures-btn-ghost" href="/contact">
                 Pitch an Idea <span>↗</span>
               </a>
             </div>
@@ -128,7 +128,7 @@ export default function VenturesPage() {
         title="Have an idea worth exploring?"
         desc="We'd love to hear it. Whether you're an entrepreneur, collaborator, or looking for a venture partner, reach out."
         buttonText="Get in Touch"
-        buttonLink="#/contact"
+        buttonLink="/contact"
         label="[ VENTURE COLLABORATION ]"
       />
     </div>

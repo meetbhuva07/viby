@@ -36,7 +36,7 @@ const PROJECTS: Project[] = [
     alt: "AI Jamin - Gujarat's Trusted Marketplace for Agricultural & NA Land",
   },
   {
-    name: "BizzConnect",
+    name: "Biz Connect",
     category: "Startup Networking / MERN Stack",
     desc: "A fullstack networking and collaboration platform built with the MERN stack to connect startups, founders, and builders.",
     url: "bizzconnect-seven.vercel.app",
@@ -44,7 +44,7 @@ const PROJECTS: Project[] = [
     tags: ["MERN Stack", "Startup Platform", "Networking"],
     featured: true,
     image: "/images/bizzconnect.png",
-    alt: "BizzConnect - Startup Networking & Collaboration Platform",
+    alt: "Biz Connect - Startup Networking & Collaboration Platform",
   },
   {
     name: "Kizzo",
@@ -58,7 +58,7 @@ const PROJECTS: Project[] = [
     alt: "Kizzo - E-commerce Brand & Premium Fragrances",
   },
   {
-    name: "Diamond Finance",
+    name: "Broker Streets",
     category: "FinTech / Web Application",
     desc: "A comprehensive financial intelligence and transaction ledger platform engineered for diamond brokers and gemstone enterprises.",
     url: "diamond-finance-delta.vercel.app",
@@ -66,12 +66,12 @@ const PROJECTS: Project[] = [
     tags: ["FinTech Platform", "Transaction Ledger", "Broker Dashboard"],
     featured: true,
     image: diamondFinanceImg,
-    alt: "Diamond Finance - Financial Intelligence & Brokerage Management Dashboard",
+    alt: "Broker Streets - Financial Intelligence & Brokerage Management Dashboard",
   },
   {
     name: "Bharat Launch",
     category: "Venture Ecosystem / Directory",
-    desc: "The definitive directory and ecosystem intelligence platform tracking 500+ tech-forward Indian startups and venture funding.",
+    desc: "The definitive directory and ecosystem intelligence platform tracking tech-forward Indian startups and venture funding.",
     url: "bharat-launch.vercel.app",
     fullUrl: "https://bharat-launch.vercel.app/",
     tags: ["Startup Directory", "Ecosystem Platform", "Funding Radar"],
@@ -313,7 +313,7 @@ export default function Work({
               delay={(i % 3) as 0 | 1 | 2}
               className="project work-app-card"
             >
-              <a href="#/contact" className="work-app-media" aria-label={`Start ${track.title} project`}>
+              <a href="/contact" className="work-app-media" aria-label={`Start ${track.title} project`}>
                 <img
                   src={track.image}
                   alt={track.alt}
@@ -341,7 +341,7 @@ export default function Work({
                     ))}
                   </ul>
                   <a
-                    href="#/contact"
+                    href="/contact"
                     aria-label={`Build ${track.title}`}
                     title="Start an App Project"
                   >
@@ -360,7 +360,7 @@ export default function Work({
 
       {!showAll && (
         <div className="section-footer-action">
-          <a className="button button-blue" href="#/work">
+          <a className="button button-blue" href="/work">
             View All Work <span>→</span>
           </a>
         </div>

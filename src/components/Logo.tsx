@@ -9,7 +9,7 @@ export interface LogoProps {
 
 export default function Logo({
   light = false,
-  href = "#/",
+  href = "/",
   className = "",
   size = "md",
 }: LogoProps) {

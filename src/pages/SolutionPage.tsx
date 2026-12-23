@@ -110,7 +110,7 @@ export default function SolutionPage() {
             business development and consulting.
           </p>
           <div className="hero-actions">
-            <a className="button button-blue" href="#/contact">
+            <a className="button button-blue" href="/contact">
               Let&rsquo;s Work Together <span>↗</span>
             </a>
             <a className="under-link" href="#services-list">
@@ -216,7 +216,7 @@ export default function SolutionPage() {
         title="Have a business problem?"
         desc="Tell us what you're working on, where you need support, and how we can help you build momentum."
         buttonText="Tell Us About Your Project"
-        buttonLink="#/contact"
+        buttonLink="/contact"
         label="[ LET'S CONNECT ]"
       />
     </div>

@@ -11,9 +11,12 @@ export type RoutePath =
   | "/gallery"
   | "/contact";
 
-function parseHash(hash: string): RoutePath {
-  const clean = hash.replace(/^#\/?/, "").toLowerCase();
-  switch (clean) {
+function parsePath(pathname: string, hash = ""): RoutePath {
+  const raw = (hash.startsWith("#/") ? hash.slice(1) : pathname)
+    .replace(/^\/+|\/+$/g, "")
+    .toLowerCase();
+
+  switch (raw) {
     case "solution":
     case "viby-solution":
     case "services":
@@ -49,27 +52,45 @@ function parseHash(hash: string): RoutePath {
 
 export function useRoute() {
   const [route, setRoute] = useState<RoutePath>(() =>
-    parseHash(window.location.hash)
+    parsePath(window.location.pathname, window.location.hash)
   );
 
+  const navigate = useCallback((path: RoutePath) => {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, "", path);
+    }
+    window.scrollTo(0, 0);
+    setRoute(path);
+  }, []);
+
   useEffect(() => {
-    const handleHashChange = () => {
-      const newRoute = parseHash(window.location.hash);
+    const handlePopState = () => {
+      const newRoute = parsePath(window.location.pathname, window.location.hash);
       window.scrollTo(0, 0);
       setRoute(newRoute);
     };
 
-    window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
-  }, []);
+    const handleLinkClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const target = (e.target as Element | null)?.closest("a");
+      if (!target) return;
+      const href = target.getAttribute("href");
+      if (!href || !href.startsWith("/") || href.startsWith("//")) return;
+      if (target.getAttribute("target") === "_blank" || target.hasAttribute("download")) return;
 
-  const navigate = useCallback((path: RoutePath) => {
-    if (path === "/") {
-      window.location.hash = "#/";
-    } else {
-      window.location.hash = `#${path.replace(/^\//, "")}`;
-    }
-  }, []);
+      e.preventDefault();
+      navigate(parsePath(href));
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    document.addEventListener("click", handleLinkClick);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+      document.removeEventListener("click", handleLinkClick);
+    };
+  }, [navigate]);
 
   return { route, navigate };
 }

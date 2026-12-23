@@ -1054,7 +1054,7 @@ export default function CommunityPage() {
                   </div>
                 </div>
                 <p>
-                  Viby allowed us to connect 50+ cohort builders at once instead of 12.{" "}
+                  Viby allowed us to connect cohort builders at once instead of 12.{" "}
                   <button
                     type="button"
                     className="comm-love-inline-link"

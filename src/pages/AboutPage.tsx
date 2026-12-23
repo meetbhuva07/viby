@@ -93,27 +93,27 @@ export default function AboutPage() {
             <h2>
               Driven by creativity, defined by <span>results</span> that speak for themselves.
             </h2>
-            <a href="#/contact" className="about-talk-btn">
+            <a href="/contact" className="about-talk-btn">
               LET&rsquo;S TALK
             </a>
           </div>
 
           <div className="about-bento-stats">
             <div className="about-bento-card about-bento-card-dark">
-              <strong>50+</strong>
-              <span>Projects successfully delivered</span>
+              <strong>4</strong>
+              <span>Core divisions: Solution, Academy, Ventures &amp; Community</span>
             </div>
             <div className="about-bento-card">
-              <strong>15+</strong>
-              <span>Happy brands we&rsquo;ve partnered with</span>
+              <strong>2–6 mo</strong>
+              <span>Job-ready training &amp; internship programs</span>
             </div>
             <div className="about-bento-card">
-              <strong>95%</strong>
-              <span>Client satisfaction rate across all projects</span>
+              <strong>120 hrs</strong>
+              <span>Hands-on internship for college students</span>
             </div>
             <div className="about-bento-card">
-              <strong>500+</strong>
-              <span>Builders &amp; learners in our ecosystem</span>
+              <strong>Navsari</strong>
+              <span>Serving businesses &amp; youth across Gujarat</span>
             </div>
           </div>
         </Reveal>
@@ -273,7 +273,7 @@ export default function AboutPage() {
             <br />
             Let&rsquo;s work <span>together.</span>
           </h2>
-          <a href="#/contact" className="about-book-btn">
+          <a href="/contact" className="about-book-btn">
             BOOK A CALL
           </a>
         </div>
