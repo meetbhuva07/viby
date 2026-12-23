@@ -59,9 +59,9 @@ export default function AcademyPage() {
           <Reveal className="acad-hero-center">
             <div className="acad-hero-proof">
               <div className="acad-hero-proof-avs" aria-hidden="true">
-                <img src={member2Img} alt="" />
-                <img src={member1Img} alt="" />
-                <img src={member3Img} alt="" />
+                <img loading="lazy" decoding="async" src={member2Img} alt="" />
+                <img loading="lazy" decoding="async" src={member1Img} alt="" />
+                <img loading="lazy" decoding="async" src={member3Img} alt="" />
               </div>
               <span>500+ student projects &amp; reviews</span>
             </div>

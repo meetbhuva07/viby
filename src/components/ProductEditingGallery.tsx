@@ -669,12 +669,11 @@ export default function ProductEditingGallery({
           <div className="photo-lightbox-backdrop" onClick={handleCloseLightbox} />
 
           <div className="photo-lightbox-box">
-            <img
+            <img loading="lazy" decoding="async"
               key={selectedItem.id}
               src={selectedItem.image}
               alt={selectedItem.alt}
               className="photo-lightbox-single-img"
-              decoding="async"
             />
 
             {mode === "board" && activeList.length > 1 && selectedItemIndex !== null && (

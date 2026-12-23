@@ -152,14 +152,14 @@ export default function CommunityPage() {
             <span className="comm-hl-row comm-hl-row-1">
               How
               <span className="comm-inline-avatar comm-inline-avatar-blue">
-                <img src={member2Img} alt="" />
+                <img loading="lazy" decoding="async" src={member2Img} alt="" />
               </span>
               <span className="comm-word-periwinkle">Builders</span>
             </span>
             <span className="comm-hl-row comm-hl-row-2">
               <span className="comm-word-softblue">Grow</span>
               <span className="comm-inline-avatar comm-inline-avatar-mint">
-                <img src={member1Img} alt="" />
+                <img loading="lazy" decoding="async" src={member1Img} alt="" />
               </span>
             </span>
             <span className="comm-hl-row comm-hl-row-3">Community.</span>
@@ -172,9 +172,9 @@ export default function CommunityPage() {
               <div className="comm-dash-main">
                 <div className="comm-dash-left">
                   <div className="comm-dash-avatars">
-                    <img src={member1Img} alt="" />
-                    <img src={member2Img} alt="" />
-                    <img src={member3Img} alt="" />
+                    <img loading="lazy" decoding="async" src={member1Img} alt="" />
+                    <img loading="lazy" decoding="async" src={member2Img} alt="" />
+                    <img loading="lazy" decoding="async" src={member3Img} alt="" />
                     <span className="comm-dash-count">+15K</span>
                   </div>
 
@@ -244,7 +244,7 @@ export default function CommunityPage() {
               <div className="comm-dash-welcome">
                 <p className="comm-welcome-kicker">Automated Message</p>
                 <div className="comm-welcome-row">
-                  <img src={member2Img} alt="" className="comm-welcome-img" />
+                  <img loading="lazy" decoding="async" src={member2Img} alt="" className="comm-welcome-img" />
                   <div>
                     <strong>Diya Patel</strong>
                     <p>
@@ -419,7 +419,7 @@ export default function CommunityPage() {
                   <circle cx="32" cy="32" r="29" stroke="#7da2ff" strokeWidth="1.6" />
                 </svg>
                 <div className="comm-q-av-img">
-                  <img src={member3Img} alt="" />
+                  <img loading="lazy" decoding="async" src={member3Img} alt="" />
                 </div>
               </div>
 
@@ -436,7 +436,7 @@ export default function CommunityPage() {
                   />
                 </svg>
                 <div className="comm-q-av-img">
-                  <img src={member2Img} alt="" />
+                  <img loading="lazy" decoding="async" src={member2Img} alt="" />
                 </div>
               </div>
 
@@ -453,7 +453,7 @@ export default function CommunityPage() {
                   />
                 </svg>
                 <div className="comm-q-av-img">
-                  <img src={member1Img} alt="" />
+                  <img loading="lazy" decoding="async" src={member1Img} alt="" />
                 </div>
               </div>
             </div>
@@ -487,9 +487,9 @@ export default function CommunityPage() {
                 </svg>
 
                 <div className="comm-clover-masked">
-                  <img src={member2Img} alt="" className="comm-clover-person person-left" />
-                  <img src={member3Img} alt="" className="comm-clover-person person-center" />
-                  <img src={member1Img} alt="" className="comm-clover-person person-right" />
+                  <img loading="lazy" decoding="async" src={member2Img} alt="" className="comm-clover-person person-left" />
+                  <img loading="lazy" decoding="async" src={member3Img} alt="" className="comm-clover-person person-center" />
+                  <img loading="lazy" decoding="async" src={member1Img} alt="" className="comm-clover-person person-right" />
                 </div>
 
                 <svg viewBox="0 0 200 200" className="comm-clover-star">
@@ -543,8 +543,8 @@ export default function CommunityPage() {
                   <div className="comm-mini-school-card">
                     <div className="comm-mini-photo-wrap">
                       <span className="comm-mini-photo-bg" aria-hidden="true" />
-                      <img src={member2Img} alt="" />
-                      <img src={member3Img} alt="" />
+                      <img loading="lazy" decoding="async" src={member2Img} alt="" />
+                      <img loading="lazy" decoding="async" src={member3Img} alt="" />
                     </div>
                     <div className="comm-mini-card-body">
                       <strong>Viby Jobs &amp; Gigs</strong>
@@ -569,7 +569,7 @@ export default function CommunityPage() {
                       <span className="comm-skel comm-skel-pill" />
                     </div>
                     <div className="comm-chk-row">
-                      <img src={member1Img} alt="" className="comm-chk-av" />
+                      <img loading="lazy" decoding="async" src={member1Img} alt="" className="comm-chk-av" />
                       <span>DM @het_chag</span>
                       <span className="comm-chk-mark">✓</span>
                     </div>
@@ -645,9 +645,9 @@ export default function CommunityPage() {
                   <div className="comm-join-bar">
                     <div className="comm-join-bar-left">
                       <div className="comm-dash-avatars">
-                        <img src={member1Img} alt="" />
-                        <img src={member2Img} alt="" />
-                        <img src={member3Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member1Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member2Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member3Img} alt="" />
                       </div>
                       <strong>+25</strong>
                     </div>
@@ -738,10 +738,10 @@ export default function CommunityPage() {
                   <TrendingUp size={17} strokeWidth={2.3} color="#0331d0" />
                 </div>
                 <div className="comm-node-avatars">
-                  <span className="comm-n-av ring-blue"><img src={member2Img} alt="" /></span>
-                  <span className="comm-n-av ring-soft"><img src={member3Img} alt="" /></span>
-                  <span className="comm-n-av ring-periwinkle"><img src={member1Img} alt="" /></span>
-                  <span className="comm-n-av ring-soft"><img src={member2Img} alt="" /></span>
+                  <span className="comm-n-av ring-blue"><img loading="lazy" decoding="async" src={member2Img} alt="" /></span>
+                  <span className="comm-n-av ring-soft"><img loading="lazy" decoding="async" src={member3Img} alt="" /></span>
+                  <span className="comm-n-av ring-periwinkle"><img loading="lazy" decoding="async" src={member1Img} alt="" /></span>
+                  <span className="comm-n-av ring-soft"><img loading="lazy" decoding="async" src={member2Img} alt="" /></span>
                 </div>
               </div>
 
@@ -832,7 +832,7 @@ export default function CommunityPage() {
 
                   <div className="comm-roof-profile">
                     <div className="comm-roof-person">
-                      <img src={member2Img} alt="" />
+                      <img loading="lazy" decoding="async" src={member2Img} alt="" />
                       <div>
                         <span>Name</span>
                         <strong>Diya Patel</strong>
@@ -922,7 +922,7 @@ export default function CommunityPage() {
                   <div className="comm-active-list">
                     <div className="comm-active-row">
                       <span className="comm-act-av ring-soft">
-                        <img src={member1Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member1Img} alt="" />
                       </span>
                       <div>
                         <strong>Het Chag</strong>
@@ -932,7 +932,7 @@ export default function CommunityPage() {
 
                     <div className="comm-active-row">
                       <span className="comm-act-av ring-blue">
-                        <img src={member3Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member3Img} alt="" />
                       </span>
                       <div>
                         <strong>Rohan Desai</strong>
@@ -942,7 +942,7 @@ export default function CommunityPage() {
 
                     <div className="comm-active-row">
                       <span className="comm-act-av ring-soft">
-                        <img src={member2Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member2Img} alt="" />
                       </span>
                       <div>
                         <span className="comm-skel comm-skel-md" aria-hidden="true" />
@@ -1022,7 +1022,7 @@ export default function CommunityPage() {
               <Reveal delay={1} className="comm-love-card">
                 <div className="comm-love-author">
                   <span className="comm-love-av">
-                    <img src={member2Img} alt="" />
+                    <img loading="lazy" decoding="async" src={member2Img} alt="" />
                   </span>
                   <div>
                     <strong>Diya Patel</strong>
@@ -1039,7 +1039,7 @@ export default function CommunityPage() {
               <Reveal delay={2} className="comm-love-card">
                 <div className="comm-love-author">
                   <span className="comm-love-av">
-                    <img src={member2Img} alt="" />
+                    <img loading="lazy" decoding="async" src={member2Img} alt="" />
                   </span>
                   <div>
                     <strong>Meera Joshi</strong>
@@ -1071,7 +1071,7 @@ export default function CommunityPage() {
               <Reveal className="comm-love-card">
                 <div className="comm-love-author">
                   <span className="comm-love-av">
-                    <img src={member3Img} alt="" />
+                    <img loading="lazy" decoding="async" src={member3Img} alt="" />
                   </span>
                   <div>
                     <strong>Kavya Shah</strong>
@@ -1093,7 +1093,7 @@ export default function CommunityPage() {
               <Reveal delay={1} className="comm-love-card">
                 <div className="comm-love-author">
                   <span className="comm-love-av">
-                    <img src={member1Img} alt="" />
+                    <img loading="lazy" decoding="async" src={member1Img} alt="" />
                   </span>
                   <div>
                     <strong>Yash Solanki</strong>
@@ -1114,7 +1114,7 @@ export default function CommunityPage() {
               <Reveal delay={1} className="comm-love-card">
                 <div className="comm-love-author">
                   <span className="comm-love-av">
-                    <img src={member3Img} alt="" />
+                    <img loading="lazy" decoding="async" src={member3Img} alt="" />
                   </span>
                   <div>
                     <strong>Rohan Desai</strong>
@@ -1468,9 +1468,9 @@ export default function CommunityPage() {
 
                   <div className="comm-step2-top">
                     <div className="comm-dash-avatars comm-step2-avs">
-                      <img src={member2Img} alt="" />
-                      <img src={member1Img} alt="" />
-                      <img src={member3Img} alt="" />
+                      <img loading="lazy" decoding="async" src={member2Img} alt="" />
+                      <img loading="lazy" decoding="async" src={member1Img} alt="" />
+                      <img loading="lazy" decoding="async" src={member3Img} alt="" />
                     </div>
                     <div className="comm-step2-count-col">
                       <span className="comm-skel comm-skel-md" aria-hidden="true" />
@@ -1821,7 +1821,7 @@ export default function CommunityPage() {
               <p className="comm-qr-modal-title-display">
                 Scan to join{" "}
                 <span className="comm-inline-avatar comm-inline-avatar-blue comm-modal-av">
-                  <img src={member2Img} alt="" />
+                  <img loading="lazy" decoding="async" src={member2Img} alt="" />
                 </span>{" "}
                 <span className="comm-word-periwinkle">&rsquo;viby</span>
               </p>
@@ -1884,9 +1884,9 @@ export default function CommunityPage() {
                   <div className="comm-qr-top-strip">
                     <div className="comm-qr-avatar-pill" aria-hidden="true">
                       <div className="comm-dash-avatars comm-qr-avs">
-                        <img src={member1Img} alt="" />
-                        <img src={member2Img} alt="" />
-                        <img src={member3Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member1Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member2Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member3Img} alt="" />
                       </div>
                       <span className="comm-qr-avatar-plus">+1.2K</span>
                     </div>

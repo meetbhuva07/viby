@@ -22,7 +22,7 @@ export default function Hero() {
         <div className="hero-m-float hero-m-tl" aria-hidden="true">
           <div className="hero-m-prog-card card-tilt-left">
             <div className="hero-m-prog-top">
-              <img src={member2Img} alt="" />
+              <img loading="lazy" decoding="async" src={member2Img} alt="" />
               <div>
                 <strong>Diya Patel</strong>
                 <span>Started Mon 14 Oct, 2026</span>
@@ -39,7 +39,7 @@ export default function Hero() {
         <div className="hero-m-float hero-m-tr" aria-hidden="true">
           <div className="hero-m-prog-card card-tilt-right">
             <div className="hero-m-prog-top">
-              <img src={member1Img} alt="" />
+              <img loading="lazy" decoding="async" src={member1Img} alt="" />
               <div>
                 <strong>Rohan Desai</strong>
                 <span>Started Wed 27 Oct, 2026</span>
@@ -55,7 +55,7 @@ export default function Hero() {
         {/* Bottom-Left Dark Pill Chip */}
         <div className="hero-m-float hero-m-bl" aria-hidden="true">
           <div className="hero-m-speaker-pill pill-dark">
-            <img src={member3Img} alt="" />
+            <img loading="lazy" decoding="async" src={member3Img} alt="" />
             <div>
               <strong>Het Chag</strong>
               <span>Founder · Viby</span>
@@ -71,7 +71,7 @@ export default function Hero() {
         {/* Bottom-Right Blue Pill Chip */}
         <div className="hero-m-float hero-m-br" aria-hidden="true">
           <div className="hero-m-speaker-pill pill-blue">
-            <img src={member2Img} alt="" />
+            <img loading="lazy" decoding="async" src={member2Img} alt="" />
             <div>
               <strong>Kavya Shah</strong>
               <span>Design Lead</span>

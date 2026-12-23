@@ -137,7 +137,7 @@ export default function AboutPage() {
           <div className="about-story-bento-grid">
             <div className="about-story-col">
               <div className="about-story-photo">
-                <img src={member1Img} alt="Viby team collaboration" />
+                <img loading="lazy" decoding="async" src={member1Img} alt="Viby team collaboration" />
               </div>
               <div className="about-story-card">
                 <h3>Problem we saw</h3>
@@ -157,13 +157,13 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="about-story-photo">
-                <img src={member2Img} alt="Viby strategy and execution" />
+                <img loading="lazy" decoding="async" src={member2Img} alt="Viby strategy and execution" />
               </div>
             </div>
 
             <div className="about-story-col">
               <div className="about-story-photo">
-                <img src={member3Img} alt="Viby product builders" />
+                <img loading="lazy" decoding="async" src={member3Img} alt="Viby product builders" />
               </div>
               <div className="about-story-card">
                 <h3>Why Viby exists</h3>
@@ -250,7 +250,7 @@ export default function AboutPage() {
 
           <div className="about-who-grid">
             <div className="about-who-photo">
-              <img src={member1Img} alt="Het Chag — Founder of Viby" />
+              <img loading="lazy" decoding="async" src={member1Img} alt="Het Chag — Founder of Viby" />
             </div>
 
             <div className="about-who-card">

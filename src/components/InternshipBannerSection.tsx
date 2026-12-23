@@ -51,6 +51,8 @@ export default function InternshipBannerSection() {
                 src="/images/intership.png"
                 alt="Viby Internship Illustration"
                 className="intern-girl-img"
+                loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";
                 }}

@@ -132,7 +132,7 @@ export default function ReviewsSection() {
                 <p className="rd-quote">{card.quote}</p>
 
                 <div className="rd-author-row">
-                  <img src={card.avatar} alt={card.author} className="rd-avatar" />
+                  <img loading="lazy" decoding="async" src={card.avatar} alt={card.author} className="rd-avatar" />
                   <div>
                     <strong className="rd-author">{card.author}</strong>
                     <span className="rd-role">{card.role}</span>

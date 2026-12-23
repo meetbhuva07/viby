@@ -124,7 +124,7 @@ export default function CustomInstagramReels() {
         <div className="sk-ig-profile">
           <div className="sk-ig-avatar">
             {!imgError && (bio?.user_profile || bio?.profile_picture) ? (
-              <img
+              <img loading="lazy" decoding="async"
                 src={bio?.user_profile || bio?.profile_picture}
                 alt={bio?.username || "vibysolution"}
                 className="sk-ig-avatar-img"
@@ -270,7 +270,7 @@ export default function CustomInstagramReels() {
                     className="sk-ig-modal-video"
                   />
                 ) : (
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={selectedReel.image_url || selectedReel.thumbnail}
                     alt={selectedReel.pic_text}
                     className="sk-ig-modal-img"

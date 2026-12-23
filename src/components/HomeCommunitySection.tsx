@@ -164,17 +164,17 @@ export default function HomeCommunitySection() {
           <div className="home-comm-stage">
             {/* Top-Center Portrait Tile */}
             <div className="home-comm-avatar home-comm-av-top" aria-hidden="true">
-              <img src={member1Img} alt="" />
+              <img loading="lazy" decoding="async" src={member1Img} alt="" />
             </div>
 
             {/* Left Portrait Tile */}
             <div className="home-comm-avatar home-comm-av-left" aria-hidden="true">
-              <img src={member2Img} alt="" />
+              <img loading="lazy" decoding="async" src={member2Img} alt="" />
             </div>
 
             {/* Right Portrait Tile */}
             <div className="home-comm-avatar home-comm-av-right" aria-hidden="true">
-              <img src={member3Img} alt="" />
+              <img loading="lazy" decoding="async" src={member3Img} alt="" />
             </div>
 
             {/* Hand-Drawn Doodle Accents */}
@@ -320,7 +320,7 @@ export default function HomeCommunitySection() {
               <p className="comm-qr-modal-title-display">
                 Scan to join{" "}
                 <span className="comm-inline-avatar comm-inline-avatar-blue comm-modal-av">
-                  <img src={member2Img} alt="" />
+                  <img loading="lazy" decoding="async" src={member2Img} alt="" />
                 </span>{" "}
                 <span className="comm-word-periwinkle">&rsquo;viby</span>
               </p>
@@ -381,9 +381,9 @@ export default function HomeCommunitySection() {
                   <div className="comm-qr-top-strip">
                     <div className="comm-qr-avatar-pill" aria-hidden="true">
                       <div className="comm-dash-avatars comm-qr-avs">
-                        <img src={member1Img} alt="" />
-                        <img src={member2Img} alt="" />
-                        <img src={member3Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member1Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member2Img} alt="" />
+                        <img loading="lazy" decoding="async" src={member3Img} alt="" />
                       </div>
                       <span className="comm-qr-avatar-plus">+1.2K</span>
                     </div>

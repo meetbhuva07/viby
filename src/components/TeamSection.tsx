@@ -161,7 +161,7 @@ export function TeamSection() {
                 <div className="team-working-row">
                   <span className="team-working-label">Working At</span>
                   <span className="team-company-mark">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={member.companyLogo || "/viby.svg"}
                       alt={member.companyName}
                       className="team-company-logo"
