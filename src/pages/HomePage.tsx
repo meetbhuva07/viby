@@ -1,6 +1,6 @@
 import Hero from "../components/Hero";
 import InternshipBannerSection from "../components/InternshipBannerSection";
-import HomeCommunitySection from "../components/HomeCommunitySection";
+import HomeCommunitySection, { HomeStatsBar } from "../components/HomeCommunitySection";
 import TechStrip from "../components/TechStrip";
 import EcosystemSection from "../components/EcosystemSection";
 import Services from "../components/Services";
@@ -16,6 +16,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <HomeStatsBar />
       <InternshipBannerSection />
       <HomeCommunitySection />
       <TechStrip />

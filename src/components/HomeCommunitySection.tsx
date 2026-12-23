@@ -106,6 +106,27 @@ function CountUpStat({ target, suffix = "+" }: { target: number; suffix?: string
   );
 }
 
+export function HomeStatsBar() {
+  return (
+    <div className="home-comm-stats-bar" aria-label="Viby key metrics">
+      <div className="home-comm-stats">
+        <div className="home-comm-stat">
+          <CountUpStat target={500} />
+          <span className="home-comm-stat-label">Builders</span>
+        </div>
+        <div className="home-comm-stat">
+          <CountUpStat target={50} />
+          <span className="home-comm-stat-label">Projects Shipped</span>
+        </div>
+        <div className="home-comm-stat">
+          <CountUpStat target={15} />
+          <span className="home-comm-stat-label">Partner Brands</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function HomeCommunitySection() {
   const [showQrModal, setShowQrModal] = useState(false);
   const [selectedRoomId, setSelectedRoomId] = useState<string>("all");
@@ -137,23 +158,6 @@ export default function HomeCommunitySection() {
   return (
     <section className="home-comm-section" id="community-highlight">
       <div className="home-comm-glow" aria-hidden="true" />
-
-      <div className="home-comm-stats-bar" aria-label="Viby key metrics">
-        <div className="home-comm-stats">
-          <div className="home-comm-stat">
-            <CountUpStat target={500} />
-            <span className="home-comm-stat-label">Builders</span>
-          </div>
-          <div className="home-comm-stat">
-            <CountUpStat target={50} />
-            <span className="home-comm-stat-label">Projects Shipped</span>
-          </div>
-          <div className="home-comm-stat">
-            <CountUpStat target={15} />
-            <span className="home-comm-stat-label">Partner Brands</span>
-          </div>
-        </div>
-      </div>
 
       <div className="home-comm-inner">
         <Reveal>
