@@ -67,15 +67,17 @@ export default function AcademyPage() {
             </div>
 
             <h1 className="acad-hero-title">
-              Job-Ready Training &amp; Internships in Navsari
+              Job-Ready Training &amp;
+              <br />
+              <span className="acad-hero-accent">Internships in Navsari</span>
             </h1>
 
             <p className="acad-hero-sub">
-              Viby Academy in Navsari offers job-ready training and internships in MERN stack development, digital marketing, ecommerce and graphic design. College students and freshers work on real projects, directly with the founder, and get career support for their next step.
-            </p>
-
-            <p className="acad-hero-sub" style={{ marginTop: "-8px", fontSize: "14px", opacity: 0.9 }}>
-              Durations: 2, 3 and 6 months, plus a 120-hour internship for college students. Job assistance includes LinkedIn optimisation, CV rebuilding and interview preparation. A job is not guaranteed.
+              Viby Academy in Navsari offers job-ready training and internships in MERN stack
+              development, digital marketing, ecommerce and graphic design. Durations: 2, 3 and 6
+              months, plus a 120-hour internship for college students. Job assistance includes
+              LinkedIn optimisation, CV rebuilding and interview preparation (a job is not
+              guaranteed).
             </p>
 
             <a className="acad-hero-pill-btn" href="#programs">
