@@ -13736,12 +13736,18 @@ p {
   }
 }
 
-/* Smooth fade-in only after image finishes loading */
-img[loading="lazy"] {
-  opacity: 0;
-  transition: opacity 0.4s ease;
+/* Smooth fade-in animation when images finish loading */
+@keyframes imgFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-img[loading="lazy"].img-loaded {
-  opacity: 1;
+img.img-loaded {
+  animation: imgFadeIn 0.35s ease forwards;
 }
