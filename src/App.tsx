@@ -48,9 +48,9 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
       "Learn about Viby Info Media Private Limited in Navsari, Gujarat — our team, approach and four ways we create impact.",
   },
   "/work": {
-    title: "Our Work | Websites, Apps & Product Showcase | Viby",
+    title: "Our Work: Websites, Apps & Ecommerce Projects | Viby Navsari",
     description:
-      "Explore websites, mobile apps and AI product showcase projects built by Viby for startups and D2C brands.",
+      "See AI Jamin, Kizzo and other digital platforms built by Viby, a digital product studio in Navsari, Gujarat.",
   },
   "/gallery": {
     title: "AI Product Photography & Creative Gallery | Viby",

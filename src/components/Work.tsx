@@ -27,7 +27,7 @@ const PROJECTS: Project[] = [
   {
     name: "AI Jamin",
     category: "PropTech / AI Platform",
-    desc: "An intelligent digital platform and marketplace transforming land, property, and agricultural real estate discovery.",
+    desc: "A real estate marketplace for agricultural and non-agricultural (NA) land.",
     url: "aijamin.in",
     fullUrl: "https://aijamin.in",
     tags: ["AI & PropTech", "Digital Platform", "Smart Ecosystem"],
@@ -38,7 +38,7 @@ const PROJECTS: Project[] = [
   {
     name: "Biz Connect",
     category: "Startup Networking / MERN Stack",
-    desc: "A fullstack networking and collaboration platform built with the MERN stack to connect startups, founders, and builders.",
+    desc: "A MERN stack platform that connects startups, founders and builders.",
     url: "bizzconnect-seven.vercel.app",
     fullUrl: "https://bizzconnect-seven.vercel.app/",
     tags: ["MERN Stack", "Startup Platform", "Networking"],
@@ -49,7 +49,7 @@ const PROJECTS: Project[] = [
   {
     name: "Kizzo",
     category: "E-commerce / Technology / Marketing",
-    desc: "Working across e-commerce, digital presence, marketing and technology for a consumer brand.",
+    desc: "A D2C brand selling perfumes, wallets, belts and brass idols through its Shopify store and Amazon.",
     url: "kizzo.in",
     fullUrl: "https://kizzo.in",
     tags: ["Shopify & E-commerce", "Digital Marketing", "Brand Growth"],
@@ -60,7 +60,7 @@ const PROJECTS: Project[] = [
   {
     name: "Broker Streets",
     category: "FinTech / Web Application",
-    desc: "A comprehensive financial intelligence and transaction ledger platform engineered for diamond brokers and gemstone enterprises.",
+    desc: "A fintech SaaS product that helps diamond businesses manage deals, daily finance, bookkeeping and analytics.",
     url: "diamond-finance-delta.vercel.app",
     fullUrl: "https://diamond-finance-delta.vercel.app/",
     tags: ["FinTech Platform", "Transaction Ledger", "Broker Dashboard"],
@@ -71,7 +71,7 @@ const PROJECTS: Project[] = [
   {
     name: "Bharat Launch",
     category: "Venture Ecosystem / Directory",
-    desc: "The definitive directory and ecosystem intelligence platform tracking tech-forward Indian startups and venture funding.",
+    desc: "A directory platform for Indian startups and venture funding.",
     url: "bharat-launch.vercel.app",
     fullUrl: "https://bharat-launch.vercel.app/",
     tags: ["Startup Directory", "Ecosystem Platform", "Funding Radar"],
@@ -135,7 +135,7 @@ function LiveBrowser({ project }: { project: Project }) {
         />
         <div className="browser-screen-overlay">
           <span className="overlay-badge">
-            <span>Explore {project.url}</span>
+            <span>Visit {project.name}</span>
             <span className="badge-arrow">↗</span>
           </span>
         </div>
