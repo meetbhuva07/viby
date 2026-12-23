@@ -13422,3 +13422,262 @@ p {
     scroll-snap-align: start;
   }
 }
+
+/* ============ INTERNSHIP COURSE SECTION (ABOVE COMMUNITY) ============ */
+.intern-course-section {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  padding: clamp(52px, 6vw, 84px) clamp(18px, 4vw, 48px);
+  border-top: 1px solid rgba(17, 24, 39, 0.06);
+}
+
+.intern-section-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.intern-course-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.intern-course-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.intern-course-title {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 60px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #111216;
+}
+
+.intern-course-title span {
+  color: #0331d0;
+}
+
+.intern-course-sub {
+  margin: 16px 0 0;
+  max-width: 440px;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: #4b5563;
+}
+
+.intern-course-actions {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.intern-course-btn {
+  padding: 12px 24px;
+  border-radius: 10px;
+  background: #0331d0;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -10px rgba(3, 49, 208, 0.45);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.intern-course-btn:hover {
+  background: #0226a3;
+  transform: translateY(-2px);
+}
+
+.intern-course-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0331d0;
+  text-decoration: none;
+}
+
+.intern-course-mentors {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.intern-mentors-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.intern-mentors-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.intern-mentors-avatars img,
+.intern-mentors-count {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid #ffffff;
+  margin-left: -8px;
+}
+
+.intern-mentors-avatars img:first-child {
+  margin-left: 0;
+}
+
+.intern-mentors-count {
+  background: #0331d0;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intern-course-bottom {
+  margin-top: clamp(32px, 4.5vw, 52px);
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+  align-items: end;
+}
+
+.intern-stat-cards {
+  margin-top: clamp(24px, 3vw, 34px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.intern-stat-card {
+  padding: 18px 18px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.intern-stat-white {
+  background: #ffffff;
+}
+
+.intern-stat-lavender {
+  background: #dbe7ff;
+}
+
+.intern-stat-yellow {
+  background: #0331d0;
+  border-color: #0331d0;
+  color: #ffffff;
+}
+
+.intern-stat-yellow .intern-stat-label,
+.intern-stat-yellow .intern-stat-num {
+  color: #ffffff;
+}
+
+.intern-stat-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid rgba(17, 24, 39, 0.16);
+}
+
+.intern-tag-blue {
+  background: #0331d0;
+  color: #ffffff;
+  border-color: #0331d0;
+}
+
+.intern-tag-gold {
+  background: #0331d0;
+  color: #ffffff;
+  border-color: #0331d0;
+}
+
+.intern-tag-white {
+  background: #ffffff;
+  color: #0331d0;
+}
+
+.intern-stat-label {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.intern-stat-num {
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #111216;
+}
+
+.intern-illustration-placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.intern-bg-line-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.intern-girl-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 820px) {
+  .intern-course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intern-stat-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .intern-stat-cards {
+    grid-template-columns: 1fr;
+  }
+}
