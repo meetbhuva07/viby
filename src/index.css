@@ -798,7 +798,11 @@ p {
   position: relative;
   overflow: hidden;
   background: #ffffff;
-  padding: clamp(14px, 2vw, 24px) 0 0;
+  padding: clamp(16px, 2.2vw, 28px) 0 0;
+}
+
+.hero-mind-brands {
+  margin-top: clamp(24px, 3vw, 40px);
 }
 
 .hero-mind-grid {
