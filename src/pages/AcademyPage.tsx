@@ -72,7 +72,7 @@ export default function AcademyPage() {
               <span className="acad-hero-accent">Internships in Navsari</span>
             </h1>
 
-            <p className="acad-hero-sub">
+            <p className="acad-hero-sub" style={{ maxWidth: "780px" }}>
               Viby Academy in Navsari offers job-ready training and internships in MERN stack
               development, digital marketing, ecommerce and graphic design. Durations: 2, 3 and 6
               months, plus a 120-hour internship for college students. Job assistance includes

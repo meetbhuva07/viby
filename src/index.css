@@ -5082,7 +5082,7 @@ p {
   overflow: hidden;
   background: radial-gradient(circle at 50% 0%, rgba(125, 162, 255, 0.12), transparent 62%), #ffffff;
   border-bottom: 1px solid var(--line);
-  padding: clamp(74px, 9.5vw, 126px) clamp(20px, 5vw, 64px) clamp(82px, 10vw, 134px);
+  padding: clamp(42px, 5vw, 68px) clamp(20px, 5vw, 64px) clamp(64px, 8vw, 100px);
 }
 
 .acad-hero-grid-bg {
