@@ -1,6 +1,33 @@
 import Reveal from "../components/Reveal";
 import Cta from "../components/Cta";
 
+const OUR_VENTURES = [
+  {
+    num: "01",
+    name: "AI Jamin",
+    desc: "A real estate marketplace for agricultural and non-agricultural (NA) land.",
+    url: "https://aijamin.in/",
+  },
+  {
+    num: "02",
+    name: "Kizzo",
+    desc: "A D2C brand selling perfumes, wallets, belts and brass idols through its Shopify store and Amazon.",
+    url: "https://kizzo.in/",
+  },
+  {
+    num: "03",
+    name: "Broker Streets",
+    desc: "A fintech SaaS product that helps diamond businesses manage deals, daily finance, bookkeeping and analytics.",
+    url: "https://diamond-finance-delta.vercel.app/",
+  },
+  {
+    num: "04",
+    name: "Biz Connect",
+    desc: "A launchpad and PR platform for Indian startups.",
+    url: "https://bizzconnect-seven.vercel.app/",
+  },
+];
+
 const VENTURE_STEPS = [
   {
     num: "01",
@@ -35,9 +62,11 @@ export default function VenturesPage() {
       {/* 1. Editorial Hero */}
       <section className="ventures-hero">
         <Reveal>
-          <span className="ventures-eyebrow">VIBY VENTURES</span>
+          <span className="ventures-eyebrow">
+            We don&rsquo;t just work on businesses. We build them too.
+          </span>
           <h1 className="ventures-hero-title">
-            We don&rsquo;t just work on businesses. <span>We build them too.</span>
+            Startups Built in Navsari by <span>Viby Ventures</span>
           </h1>
           <div className="ventures-hero-meta">
             <p className="ventures-hero-summary">
@@ -45,7 +74,7 @@ export default function VenturesPage() {
               explore opportunities and build products and businesses of our own.
             </p>
             <div className="ventures-hero-actions">
-              <a className="ventures-btn-primary" href="#what-we-do">
+              <a className="ventures-btn-primary" href="#our-ventures">
                 Explore Our Ventures <span>↓</span>
               </a>
               <a className="ventures-btn-ghost" href="/contact">
@@ -54,6 +83,43 @@ export default function VenturesPage() {
             </div>
           </div>
         </Reveal>
+      </section>
+
+      {/* 1.5 Our Ventures */}
+      <section className="section ecosystem-section" id="our-ventures">
+        <div className="section-heading">
+          <h2>Our Ventures</h2>
+        </div>
+
+        <div className="ecosystem-grid">
+          {OUR_VENTURES.map((venture, i) => (
+            <Reveal
+              as="article"
+              key={venture.num}
+              delay={(i % 3) as 0 | 1 | 2}
+              className="ecosystem-card"
+            >
+              <div className="card-top">
+                <span className="card-num">{venture.num}</span>
+                <span className="card-pill">Venture</span>
+              </div>
+              <h3>{venture.name}</h3>
+              <p>{venture.desc}</p>
+              <a
+                href={venture.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card-action"
+              >
+                Visit {venture.name} ↗
+              </a>
+            </Reveal>
+          ))}
+        </div>
+
+        <p style={{ textAlign: "center", marginTop: "28px", color: "#4b5563", fontSize: "15px" }}>
+          More ventures are on the way.
+        </p>
       </section>
 
       {/* 2. Dark 5-Step Venture Pipeline */}
@@ -127,7 +193,7 @@ export default function VenturesPage() {
       <Cta
         title="Have an idea worth exploring?"
         desc="We'd love to hear it. Whether you're an entrepreneur, collaborator, or looking for a venture partner, reach out."
-        buttonText="Get in Touch"
+        buttonText="Pitch an Idea"
         buttonLink="/contact"
         label="[ VENTURE COLLABORATION ]"
       />

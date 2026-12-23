@@ -33,9 +33,9 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
       "Viby Academy in Navsari offers job-ready training and internships in MERN stack development, digital marketing, ecommerce and graphic design.",
   },
   "/ventures": {
-    title: "Viby Ventures | Building Startups & Digital Products",
+    title: "Viby Ventures: Startups Built in Navsari, Gujarat",
     description:
-      "Our venture-building arm focused on identifying problems, creating solutions, validating ideas and building businesses of our own.",
+      "Viby Ventures builds its own startups and brands, including AI Jamin, Kizzo, Broker Streets and Biz Connect, from Navsari, Gujarat.",
   },
   "/community": {
     title: "Viby Community | Youth Community in Navsari & Gujarat",
