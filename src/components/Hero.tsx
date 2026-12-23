@@ -88,11 +88,24 @@ export default function Hero() {
         <div className="hero-mind-center">
           <Reveal>
             <div className="hero-mind-headline-wrap">
-              <p className="hero-mind-kicker" style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", color: "#0331d0", marginBottom: "12px" }}>
+              <p
+                style={{
+                  fontSize: "13px",
+                  fontWeight: 600,
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  color: "#0331d0",
+                  margin: "0 0 10px",
+                }}
+              >
                 Ideas Matter. Empowering Builders.
               </p>
               <h1 className="hero-mind-title">
-                Websites, Apps &amp; Digital Marketing Company in Navsari
+                Websites, Apps &amp;
+                <br />
+                Digital Marketing
+                <br />
+                <span className="hero-m-muted">Company in Navsari</span>
               </h1>
 
               {/* Center Tilted Floating Card */}
