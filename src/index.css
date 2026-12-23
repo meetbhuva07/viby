@@ -13731,3 +13731,13 @@ p {
     font-size: 20px;
   }
 }
+
+/* Smooth fade-in only after image finishes loading */
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+img[loading="lazy"].img-loaded {
+  opacity: 1;
+}
