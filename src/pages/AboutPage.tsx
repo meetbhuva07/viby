@@ -72,7 +72,12 @@ export default function AboutPage() {
 
       <div className="about-ticker-bar" aria-label="Capabilities">
         <div className="about-ticker-track">
-          {[...TICKER_SERVICES, ...TICKER_SERVICES].map((item, idx) => (
+          {[
+            ...TICKER_SERVICES,
+            ...TICKER_SERVICES,
+            ...TICKER_SERVICES,
+            ...TICKER_SERVICES,
+          ].map((item, idx) => (
             <span key={idx} className="about-ticker-item">
               <span>{item}</span>
               <span className="about-ticker-dot">•</span>
