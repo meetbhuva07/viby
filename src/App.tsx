@@ -38,9 +38,9 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
       "Viby Ventures builds its own startups and brands, including AI Jamin, Kizzo, Broker Streets and Biz Connect, from Navsari, Gujarat.",
   },
   "/community": {
-    title: "Viby Community | Youth Community in Navsari & Gujarat",
+    title: "Navsari Jobs & Youth Community on WhatsApp | Viby",
     description:
-      "A WhatsApp community for the youth of Navsari and Gujarat with job updates, monthly meetups and weekly challenges with rewards.",
+      "Join Viby Community for job opportunities, monthly meetups in Navsari and weekly challenges with rewards for the youth of Gujarat.",
   },
   "/about": {
     title: "About Viby | Ideas Matter. Empowering Builders.",
