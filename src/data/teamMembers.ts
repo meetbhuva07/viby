@@ -18,10 +18,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Meet Bhuva",
     role: "Frontend Developer",
     description:
-      "Frontend Developer Intern at Viby Solution, building modern, professional, and user-friendly web experiences.",
+      "Frontend Developer Intern at Viby Solution, gaining practical experience in website development and creating modern, user-friendly web experiences.",
     companyName: "Viby Solution",
     photo:
-      "https://drive.google.com/thumbnail?id=1xOCF-r8ecZCmnTDZry5bxoMZkVx9Sdns&sz=w1000",
+      "https://drive.google.com/d/open?id=1J09e02dn_ea36OTIhsaLdk0Ln-64Zf63",
     initials: "MB",
     variant: 0,
     linkedinUrl: "https://www.linkedin.com/in/meet-bhuva-4b1220329/",
@@ -29,13 +29,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "dishant-mittha",
-    name: "Dishant Anand Mittha",
+    name: "Dishant Mittha",
     role: "Fullstack Developer",
     description:
-      "Working on fullstack website Biz Connect with MERN Stack for startups and creating an iOS & Android Ai Jamin app in React Native.",
+      "Working on fullstack website Bizzconnect for startups with MERN Stack and creating an iOS & Android AI Jamin application in React Native.",
     companyName: "Viby Solution",
     photo:
-      "https://drive.google.com/thumbnail?id=194U1NrGW4s6xTdFVY9Au6fIquzWr60lP&sz=w1000",
+      "https://lh3.googleusercontent.com/d/194U1NrGW4s6xTdFVY9Au6fIquzWr60lP",
     initials: "DM",
     variant: 1,
     linkedinUrl: "https://www.linkedin.com/in/dishant-mittha-517b36267/",
@@ -43,13 +43,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "nishit-patel",
-    name: "Nishit Dinkarbhai Patel",
+    name: "Nishit Patel",
     role: "Full Stack Developer",
     description:
-      "Created a Fullstack website Biz Connect for startups on MERN Stack and building a React Native project named Ai Jamin.",
+      "Created a fullstack website Bizzconnect for startups on MERN Stack technology and building a React Native project named AI Jamin.",
     companyName: "Viby Solution",
     photo:
-      "https://drive.google.com/thumbnail?id=1kbxpBI3ra3jqsNVbJS0AhbDETGSsDKOd&sz=w1000",
+      "https://lh3.googleusercontent.com/d/1kbxpBI3ra3jqsNVbJS0AhbDETGSsDKOd",
     initials: "NP",
     variant: 2,
     linkedinUrl: "https://www.linkedin.com/in/nishit-patel-57627a323",
@@ -57,13 +57,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "tanmay-patel",
-    name: "Tanmay Dipakbhai Patel",
+    name: "Tanmay Patel",
     role: "Full Stack Developer",
     description:
-      "Created a Fullstack website for startups on MERN Stack and creating an Ai Jamin app for Android and iOS in React Native.",
+      "Created a fullstack website for startups on MERN Stack and creating an AI Jamin app for Android and iOS in React Native.",
     companyName: "Viby Solution",
     photo:
-      "https://drive.google.com/thumbnail?id=1WgsBpfsLMRTjKCKCI_zHJOX07hAdtfUb&sz=w1000",
+      "https://lh3.googleusercontent.com/d/1WgsBpfsLMRTjKCKCI_zHJOX07hAdtfUb",
     initials: "TP",
     variant: 3,
     linkedinUrl: "https://www.linkedin.com/in/tanmay-patel-201350254",
@@ -77,35 +77,35 @@ export const TEAM_MEMBERS: TeamMember[] = [
       "Creative UI/UX and web design enthusiast pursuing BCA, exploring AI tools and designing modern, user-friendly digital experiences.",
     companyName: "Viby Solution",
     photo:
-      "https://drive.google.com/thumbnail?id=1y-UwAGXtoLKQiMWTizSzt9Br5mUi1ChQ&sz=w1000",
+      "https://lh3.googleusercontent.com/d/1y-UwAGXtoLKQiMWTizSzt9Br5mUi1ChQ",
     initials: "AP",
     variant: 4,
     linkedinUrl: "https://www.linkedin.com/in/aastha-pankhaniya-794132451",
     portfolioUrl: "/work",
   },
   {
-    id: "diya-vijaykumar-patel",
-    name: "Patel Diya Vijaykumar",
+    id: "patel-diya",
+    name: "Patel Diya",
     role: "Full Stack Developer",
     description:
-      "Built and maintained custom Shopify stores using Liquid, HTML, CSS, and JS with dynamic theme templates and metafields.",
+      "Built and maintained custom Shopify stores using Liquid, HTML, CSS, and JS with dynamic theme templates, metafields, and front-end bug fixes.",
     companyName: "Viby Solution",
     photo:
-      "https://drive.google.com/thumbnail?id=1K4r5ApyWHljHldGe529WDE6syAn0o8Ft&sz=w1000",
-    initials: "DP",
+      "https://lh3.googleusercontent.com/d/1K4r5ApyWHljHldGe529WDE6syAn0o8Ft",
+    initials: "PD",
     variant: 5,
     linkedinUrl: "https://www.linkedin.com/in/diya-patel-bb166b309",
     portfolioUrl: "https://github.com/diyap9270-lang",
   },
   {
     id: "arpit-kevat",
-    name: "Arpit Anilkumar Kevat",
+    name: "Arpit Kevat",
     role: "Full Stack Developer",
     description:
-      "Developing and maintaining responsive web applications using HTML, CSS, JavaScript, PHP, and MySQL with clean database management.",
+      "Developing and maintaining responsive web applications using HTML, CSS, JavaScript, PHP, and MySQL with a focus on user-friendly design and efficient database management.",
     companyName: "Viby Solution",
     photo:
-      "https://drive.google.com/thumbnail?id=1RKIBdlPaQy5jCMK53-IgzVsbNIB4AkTG&sz=w1000",
+      "https://lh3.googleusercontent.com/d/1RKIBdlPaQy5jCMK53-IgzVsbNIB4AkTG",
     initials: "AK",
     variant: 6,
     linkedinUrl: "https://www.linkedin.com/in/arpit-kevat-577aa344a",
@@ -113,16 +113,72 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "isha-nayka",
-    name: "Isha Rajeshbhai Nayka",
+    name: "Isha Nayka",
     role: "Full Stack Developer",
     description:
-      "Developing and maintaining responsive web applications using HTML, CSS, JavaScript, PHP, and MySQL with user-friendly design.",
+      "Developing and maintaining responsive web applications using HTML, CSS, JavaScript, PHP, and MySQL with a focus on user-friendly design and efficient database management.",
     companyName: "Viby Solution",
     photo:
-      "https://drive.google.com/thumbnail?id=1JV-THFlmnFQblRMCeN3b9eP26cz40Fbn&sz=w1000",
+      "https://lh3.googleusercontent.com/d/1JV-THFlmnFQblRMCeN3b9eP26cz40Fbn",
     initials: "IN",
     variant: 7,
     linkedinUrl: "https://www.linkedin.com",
     portfolioUrl: "https://github.com/naykabharat906-bit",
+  },
+  {
+    id: "patel-tiya",
+    name: "Patel Tiya",
+    role: "Full Stack Developer",
+    description:
+      "Developing a full-stack MERN website for online Ayurveda consultations and e-commerce, including patient and doctor registration, authentication, appointment booking, and product shopping.",
+    companyName: "Viby Solution",
+    photo:
+      "https://lh3.googleusercontent.com/d/1nJshyjdgAtfSz9leXv1Jryqkj1ZnlCXw",
+    initials: "PT",
+    variant: 8,
+    linkedinUrl: "https://www.linkedin.com/in/tiya-patel-101b53457",
+    portfolioUrl: "https://github.com/PatelTiya-tech",
+  },
+  {
+    id: "krisha-tandel",
+    name: "Krisha Tandel",
+    role: "Full Stack Developer",
+    description:
+      "Developing a full-stack MERN website for online Ayurveda consultations and e-commerce, including patient and doctor registration, authentication, appointment booking, and product shopping.",
+    companyName: "Viby Solution",
+    photo:
+      "https://lh3.googleusercontent.com/d/1TOjekDXY6fRe_OlBmoxb4GShyirromrx",
+    initials: "KT",
+    variant: 9,
+    linkedinUrl: "https://www.linkedin.com/in/krisha-tandel-386332402",
+    portfolioUrl: "https://github.com/ktan3117-oss",
+  },
+  {
+    id: "andarpa-keval",
+    name: "Andarpa Keval",
+    role: "Full Stack Developer",
+    description:
+      "Developing a full-stack MERN website for online Ayurveda consultations and e-commerce, including patient and doctor registration, authentication, appointment booking, and product shopping.",
+    companyName: "Viby Solution",
+    photo:
+      "https://lh3.googleusercontent.com/d/17P2BajnYI72JLeF3oQHX7P7wQ1obbcdJ",
+    initials: "AK",
+    variant: 10,
+    linkedinUrl: "https://www.linkedin.com/in/keval-andarpa-1370b9380",
+    portfolioUrl: "https://github.com/AndarpaKeval-tech",
+  },
+  {
+    id: "godvani-meet",
+    name: "Godvani Meet",
+    role: "Full Stack Developer",
+    description:
+      "Developing a full-stack MERN website for online Ayurveda consultations and e-commerce, including patient and doctor registration, authentication, appointment booking, and product shopping.",
+    companyName: "Viby Solution",
+    photo:
+      "https://lh3.googleusercontent.com/d/1A3Bry77wQayZAXccIdwlzc7Z8MwK8FDe",
+    initials: "GM",
+    variant: 11,
+    linkedinUrl: "https://www.linkedin.com/in/meet-godvani-456587457",
+    portfolioUrl: "https://github.com/MeetGodvani",
   },
 ];
