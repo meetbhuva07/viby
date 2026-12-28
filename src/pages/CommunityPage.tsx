@@ -996,11 +996,11 @@ export default function CommunityPage() {
               <Reveal delay={1} className="comm-love-card">
                 <div className="comm-love-author">
                   <span className="comm-love-av">
-                    <img loading="lazy" decoding="async" src="/members/diviya.jpeg" alt="Diya Patel" />
+                    <img loading="lazy" decoding="async" src="/members/aastha.jpeg" alt="Aastha Pankhaniya" />
                   </span>
                   <div>
-                    <strong>Diya Patel</strong>
-                    <span>Founder &amp; UI Lead at Viby Circle</span>
+                    <strong>Aastha Pankhaniya</strong>
+                    <span>Web Designer at Viby Solution</span>
                   </div>
                 </div>
                 <p>
@@ -1016,15 +1016,8 @@ export default function CommunityPage() {
                     <img loading="lazy" decoding="async" src={member2Img} alt="" />
                   </span>
                   <div>
-                    <strong>Meera Joshi</strong>
-                    <span>
-                      Mentor{" "}
-                      <em className="comm-love-org">
-                        VIBY
-                        <br />
-                        ACADEMY
-                      </em>
-                    </span>
+                    <strong>Dishant Mittha</strong>
+                    <span>Fullstack Developer · Biz Connect</span>
                   </div>
                 </div>
                 <p>
@@ -1048,8 +1041,8 @@ export default function CommunityPage() {
                     <img loading="lazy" decoding="async" src={member3Img} alt="" />
                   </span>
                   <div>
-                    <strong>Kavya Shah</strong>
-                    <span>Build With Driven Founders</span>
+                    <strong>Nishit Patel</strong>
+                    <span>Full Stack Developer at Viby Solution</span>
                   </div>
                 </div>
                 <p>
@@ -1070,10 +1063,8 @@ export default function CommunityPage() {
                     <img loading="lazy" decoding="async" src={member1Img} alt="" />
                   </span>
                   <div>
-                    <strong>Yash Solanki</strong>
-                    <span>
-                      Entrepreneur <b className="comm-love-mark">d2c</b>
-                    </span>
+                    <strong>Meet Bhuva</strong>
+                    <span>Frontend Developer · Viby Solution</span>
                   </div>
                 </div>
                 <p>
@@ -1088,13 +1079,11 @@ export default function CommunityPage() {
               <Reveal delay={1} className="comm-love-card">
                 <div className="comm-love-author">
                   <span className="comm-love-av">
-                    <img loading="lazy" decoding="async" src={member3Img} alt="" />
+                    <img loading="lazy" decoding="async" src="/members/Tanmay Patel.jpeg" alt="Tanmay Patel" />
                   </span>
                   <div>
-                    <strong>Rohan Desai</strong>
-                    <span>
-                      Senior Builder <b className="comm-love-mark">aij</b>
-                    </span>
+                    <strong>Tanmay Patel</strong>
+                    <span>Full Stack Developer · AI Jamin</span>
                   </div>
                 </div>
                 <p>
