@@ -161,7 +161,7 @@ const APP_TRACKS: AppTrack[] = [
     title: "AI Jamin",
     desc: "Gujarat's trusted mobile marketplace for Agricultural and NA land with verified listings, zero brokerage, and instant owner connect.",
     tags: ["React Native", "Verified Listings", "Zero Brokerage"],
-    image: aiJaminImg,
+    image: "/images/aiJamin app.png",
     alt: "AI Jamin iOS and Android mobile app showcase",
   },
   {

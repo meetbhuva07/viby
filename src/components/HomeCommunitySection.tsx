@@ -162,21 +162,6 @@ export default function HomeCommunitySection() {
       <div className="home-comm-inner">
         <Reveal>
           <div className="home-comm-stage">
-            {/* Top-Center Portrait Tile */}
-            <div className="home-comm-avatar home-comm-av-top" aria-hidden="true">
-              <img loading="lazy" decoding="async" src={member1Img} alt="" />
-            </div>
-
-            {/* Left Portrait Tile */}
-            <div className="home-comm-avatar home-comm-av-left" aria-hidden="true">
-              <img loading="lazy" decoding="async" src={member2Img} alt="" />
-            </div>
-
-            {/* Right Portrait Tile */}
-            <div className="home-comm-avatar home-comm-av-right" aria-hidden="true">
-              <img loading="lazy" decoding="async" src={member3Img} alt="" />
-            </div>
-
             {/* Hand-Drawn Doodle Accents */}
             <svg
               className="home-comm-doodle home-comm-doodle-burst"

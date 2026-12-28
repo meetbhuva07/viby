@@ -473,32 +473,6 @@ export default function CommunityPage() {
           {/* Black Rounded Spotlight Container + Overlapping Dual Bento Cards */}
           <div className="comm-dark-showcase-wrap">
             <div className="comm-dark-box">
-              {/* Top-Right 4-Circle Clover Cutout */}
-              <div className="comm-clover-cluster" aria-hidden="true">
-                <svg width="0" height="0" className="comm-clover-defs">
-                  <defs>
-                    <clipPath id="viby-clover-clip" clipPathUnits="objectBoundingBox">
-                      <circle cx="0.28" cy="0.28" r="0.25" />
-                      <circle cx="0.72" cy="0.28" r="0.25" />
-                      <circle cx="0.28" cy="0.72" r="0.25" />
-                      <circle cx="0.72" cy="0.72" r="0.25" />
-                    </clipPath>
-                  </defs>
-                </svg>
-
-                <div className="comm-clover-masked">
-                  <img loading="lazy" decoding="async" src={member2Img} alt="" className="comm-clover-person person-left" />
-                  <img loading="lazy" decoding="async" src={member3Img} alt="" className="comm-clover-person person-center" />
-                  <img loading="lazy" decoding="async" src={member1Img} alt="" className="comm-clover-person person-right" />
-                </div>
-
-                <svg viewBox="0 0 200 200" className="comm-clover-star">
-                  <path
-                    d="M100 79 Q104.5 95.5 121 100 Q104.5 104.5 100 121 Q95.5 104.5 79 100 Q95.5 95.5 100 79 Z"
-                    fill="#ffffff"
-                  />
-                </svg>
-              </div>
 
               <h2 className="comm-dark-box-heading">
                 <span className="comm-word-primary">Connect with your</span>
