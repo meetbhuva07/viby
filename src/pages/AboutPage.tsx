@@ -250,7 +250,7 @@ export default function AboutPage() {
 
           <div className="about-who-grid">
             <div className="about-who-photo">
-              <img loading="lazy" decoding="async" src={member1Img} alt="Het Chag — Founder of Viby" />
+              <img loading="lazy" decoding="async" src="/members/het chang.png" alt="Het Chag — Founder of Viby" />
             </div>
 
             <div className="about-who-card">
