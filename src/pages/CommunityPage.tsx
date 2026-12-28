@@ -1629,7 +1629,7 @@ export default function CommunityPage() {
               <g mask="url(#comm-mosaic-mask)">
                 <rect width="1120" height="144" fill="#c7d6ff" />
                 <image
-                  href={member2Img}
+                  href="/members/meet bhuva.png"
                   x="0"
                   y="0"
                   width="190"
@@ -1638,7 +1638,7 @@ export default function CommunityPage() {
                   style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
                 />
                 <image
-                  href={member1Img}
+                  href="/members/Dishant Mittha .jpeg"
                   x="186"
                   y="0"
                   width="190"
@@ -1647,7 +1647,7 @@ export default function CommunityPage() {
                   style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
                 />
                 <image
-                  href={member3Img}
+                  href="/members/Nishit Patel.png"
                   x="372"
                   y="0"
                   width="190"
@@ -1656,7 +1656,7 @@ export default function CommunityPage() {
                   style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
                 />
                 <image
-                  href={member2Img}
+                  href="/members/Tanmay Patel.jpeg"
                   x="558"
                   y="0"
                   width="190"
@@ -1665,7 +1665,7 @@ export default function CommunityPage() {
                   style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
                 />
                 <image
-                  href={member1Img}
+                  href="/members/aastha.jpeg"
                   x="744"
                   y="0"
                   width="190"
@@ -1674,7 +1674,7 @@ export default function CommunityPage() {
                   style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
                 />
                 <image
-                  href={member3Img}
+                  href="/members/diviya.jpeg"
                   x="930"
                   y="0"
                   width="190"
@@ -1708,7 +1708,7 @@ export default function CommunityPage() {
               <g mask="url(#comm-mosaic-mask-mobile)">
                 <rect width="576" height="144" fill="#c7d6ff" />
                 <image
-                  href={member2Img}
+                  href="/members/arpit.jpeg"
                   x="0"
                   y="0"
                   width="192"
@@ -1717,7 +1717,7 @@ export default function CommunityPage() {
                   style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
                 />
                 <image
-                  href={member1Img}
+                  href="/members/isha.jpeg"
                   x="192"
                   y="0"
                   width="192"
@@ -1726,7 +1726,7 @@ export default function CommunityPage() {
                   style={{ mixBlendMode: "multiply", filter: "brightness(1.14) contrast(1.14)" }}
                 />
                 <image
-                  href={member3Img}
+                  href="/members/Tiya Patel.png"
                   x="384"
                   y="0"
                   width="192"
