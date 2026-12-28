@@ -244,7 +244,7 @@ export default function CommunityPage() {
               <div className="comm-dash-welcome">
                 <p className="comm-welcome-kicker">Automated Message</p>
                 <div className="comm-welcome-row">
-                  <img loading="lazy" decoding="async" src={member2Img} alt="" className="comm-welcome-img" />
+                  <img loading="lazy" decoding="async" src="/members/diviya.jpeg" alt="Diya Patel" className="comm-welcome-img" />
                   <div>
                     <strong>Diya Patel</strong>
                     <p>
@@ -544,7 +544,7 @@ export default function CommunityPage() {
                     </div>
                     <div className="comm-chk-row">
                       <img loading="lazy" decoding="async" src={member1Img} alt="" className="comm-chk-av" />
-                      <span>DM @het_chag</span>
+                      <span>DM @meet_bhuva</span>
                       <span className="comm-chk-mark">✓</span>
                     </div>
                     <div className="comm-chk-row is-ghost" aria-hidden="true">
@@ -806,7 +806,7 @@ export default function CommunityPage() {
 
                   <div className="comm-roof-profile">
                     <div className="comm-roof-person">
-                      <img loading="lazy" decoding="async" src={member2Img} alt="" />
+                      <img loading="lazy" decoding="async" src="/members/diviya.jpeg" alt="Diya Patel" />
                       <div>
                         <span>Name</span>
                         <strong>Diya Patel</strong>
@@ -996,7 +996,7 @@ export default function CommunityPage() {
               <Reveal delay={1} className="comm-love-card">
                 <div className="comm-love-author">
                   <span className="comm-love-av">
-                    <img loading="lazy" decoding="async" src={member2Img} alt="" />
+                    <img loading="lazy" decoding="async" src="/members/diviya.jpeg" alt="Diya Patel" />
                   </span>
                   <div>
                     <strong>Diya Patel</strong>
