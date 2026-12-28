@@ -398,15 +398,22 @@ export default function ProductEditingGallery({
   );
 
   const editorialItems = useMemo(() => {
-    const first = GALLERY_ITEMS.find((item) => item.id === "sagar-nafizza-flatlay");
-    const second = GALLERY_ITEMS.find((item) => item.id === "sagar-java-oud-purple");
-    const belts = GALLERY_ITEMS.filter((item) => item.categoryKey === "belts").slice(0, 2);
-    const wallets = GALLERY_ITEMS.filter((item) => item.categoryKey === "wallets").slice(0, 2);
+    const perfumeIds = [
+      "sagar-trio-sand",
+      "sagar-tag-me",
+      "sagar-jack-black-rope",
+      "sagar-musk-chocolate",
+    ];
+    const perfumes = perfumeIds
+      .map((id) => GALLERY_ITEMS.find((item) => item.id === id))
+      .filter((item): item is PhotoGalleryItem => Boolean(item));
+    const belts = GALLERY_ITEMS.filter((item) => item.categoryKey === "belts").slice(1, 2);
+    const wallets = GALLERY_ITEMS.filter((item) => item.categoryKey === "wallets").slice(0, 1);
     return [
-      ...(first ? [first] : []),
-      ...(second ? [second] : []),
+      ...perfumes.slice(0, 2),
       ...belts,
       ...wallets,
+      ...perfumes.slice(2, 4),
     ];
   }, []);
   const activeList = mode === "editorial" ? editorialItems : filteredItems;

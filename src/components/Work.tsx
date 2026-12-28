@@ -156,31 +156,22 @@ type AppTrack = {
 
 const APP_TRACKS: AppTrack[] = [
   {
-    badge: "E-Commerce · Mobile App",
+    badge: "PropTech · Mobile App",
     platform: "iOS & Android",
-    title: "Kizzo Shop Mobile",
-    desc: "Fast, tactile React Native D2C shopping, drop alerts, and one-tap checkout app engineered for daily retention.",
-    tags: ["React Native", "Push & Deep Links", "Checkout UX"],
-    image: appD2cImg,
-    alt: "Kizzo Shop Mobile D2C e-commerce app showcase",
-  },
-  {
-    badge: "FinTech · Broker App",
-    platform: "iOS & Android",
-    title: "Diamond Ledger App",
-    desc: "Secure mobile portfolio & transaction ledger companion for brokers to approve deals, track balances, and sync offline-first.",
-    tags: ["Biometric Auth", "Live Sync", "Role Access"],
-    image: appFintechImg,
-    alt: "Diamond Ledger mobile FinTech app showcase",
-  },
-  {
-    badge: "AI · Automation App",
-    platform: "Cross-Platform",
-    title: "Viby AI Desk",
-    desc: "Smart AI booking and customer assistant mobile app connecting instant WhatsApp workflows directly with live schedules.",
-    tags: ["AI Workflows", "WhatsApp API", "Cloud Backend"],
+    title: "AI Jamin",
+    desc: "Gujarat's trusted mobile marketplace for Agricultural and NA land with verified listings, zero brokerage, and instant owner connect.",
+    tags: ["React Native", "Verified Listings", "Zero Brokerage"],
     image: aiJaminImg,
-    alt: "Viby AI Desk smart assistant mobile app showcase",
+    alt: "AI Jamin iOS and Android mobile app showcase",
+  },
+  {
+    badge: "Startup Ecosystem · Mobile App",
+    platform: "iOS & Android",
+    title: "Biz Connect",
+    desc: "Full-stack startup networking and business connection platform built for founders, partners, and service providers.",
+    tags: ["React Native", "MERN Stack", "Live Networking"],
+    image: "/images/bizzconnect.png",
+    alt: "Biz Connect startup networking mobile app showcase",
   },
 ];
 

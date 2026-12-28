@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import member1Img from "../assets/team/member-1.jpg";
-import member2Img from "../assets/team/member-2.jpg";
-import member3Img from "../assets/team/member-3.jpg";
+const member1Img = "/members/meet bhuva.png";
+const member2Img = "/members/Dishant Mittha .jpeg";
+const member3Img = "/members/Nishit Patel.png";
 import Reveal from "../components/Reveal";
 import Cta from "../components/Cta";
 import { TeamSection } from "../components/TeamSection";

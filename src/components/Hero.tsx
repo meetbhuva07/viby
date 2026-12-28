@@ -1,7 +1,7 @@
 import { ArrowRight, Calendar } from "lucide-react";
-import member1Img from "../assets/team/member-1.jpg";
-import member2Img from "../assets/team/member-2.jpg";
-import member3Img from "../assets/team/member-3.jpg";
+const member1Img = "/members/meet bhuva.png";
+const member2Img = "/members/Dishant Mittha .jpeg";
+const member3Img = "/members/Nishit Patel.png";
 import BrandScroll from "./BrandScroll";
 import Reveal from "./Reveal";
 
@@ -22,7 +22,7 @@ export default function Hero() {
         <div className="hero-m-float hero-m-tl" aria-hidden="true">
           <div className="hero-m-prog-card card-tilt-left">
             <div className="hero-m-prog-top">
-              <img loading="lazy" decoding="async" src={member2Img} alt="" />
+              <img loading="lazy" decoding="async" src="/members/diviya.jpeg" alt="Diya Patel" />
               <div>
                 <strong>Diya Patel</strong>
                 <span>Started Mon 14 Oct, 2026</span>
@@ -55,10 +55,10 @@ export default function Hero() {
         {/* Bottom-Left Dark Pill Chip */}
         <div className="hero-m-float hero-m-bl" aria-hidden="true">
           <div className="hero-m-speaker-pill pill-dark">
-            <img loading="lazy" decoding="async" src={member3Img} alt="" />
+            <img loading="lazy" decoding="async" src="/members/meet bhuva.png" alt="Meet Bhuva" />
             <div>
-              <strong>Het Chag</strong>
-              <span>Founder · Viby</span>
+              <strong>Meet Bhuva</strong>
+              <span>Frontend Developer · Viby</span>
             </div>
             <span className="hero-m-cursor cursor-dark">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -71,7 +71,7 @@ export default function Hero() {
         {/* Bottom-Right Blue Pill Chip */}
         <div className="hero-m-float hero-m-br" aria-hidden="true">
           <div className="hero-m-speaker-pill pill-blue">
-            <img loading="lazy" decoding="async" src={member2Img} alt="" />
+            <img loading="lazy" decoding="async" src="/members/Dishant Mittha .jpeg" alt="" />
             <div>
               <strong>Kavya Shah</strong>
               <span>Design Lead</span>

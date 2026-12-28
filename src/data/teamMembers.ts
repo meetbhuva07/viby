@@ -20,8 +20,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Frontend Developer Intern at Viby Solution, gaining practical experience in website development and creating modern, user-friendly web experiences.",
     companyName: "Viby Solution",
-    photo:
-      "https://drive.google.com/d/open?id=1J09e02dn_ea36OTIhsaLdk0Ln-64Zf63",
+    photo: "/members/meet bhuva.png",
     initials: "MB",
     variant: 0,
     linkedinUrl: "https://www.linkedin.com/in/meet-bhuva-4b1220329/",
@@ -34,8 +33,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Working on fullstack website Bizzconnect for startups with MERN Stack and creating an iOS & Android AI Jamin application in React Native.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/194U1NrGW4s6xTdFVY9Au6fIquzWr60lP",
+    photo: "/members/Dishant Mittha .jpeg",
     initials: "DM",
     variant: 1,
     linkedinUrl: "https://www.linkedin.com/in/dishant-mittha-517b36267/",
@@ -48,8 +46,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Created a fullstack website Bizzconnect for startups on MERN Stack technology and building a React Native project named AI Jamin.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/1kbxpBI3ra3jqsNVbJS0AhbDETGSsDKOd",
+    photo: "/members/Nishit Patel.png",
     initials: "NP",
     variant: 2,
     linkedinUrl: "https://www.linkedin.com/in/nishit-patel-57627a323",
@@ -62,8 +59,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Created a fullstack website for startups on MERN Stack and creating an AI Jamin app for Android and iOS in React Native.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/1WgsBpfsLMRTjKCKCI_zHJOX07hAdtfUb",
+    photo: "/members/Tanmay Patel.jpeg",
     initials: "TP",
     variant: 3,
     linkedinUrl: "https://www.linkedin.com/in/tanmay-patel-201350254",
@@ -76,8 +72,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Creative UI/UX and web design enthusiast pursuing BCA, exploring AI tools and designing modern, user-friendly digital experiences.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/1y-UwAGXtoLKQiMWTizSzt9Br5mUi1ChQ",
+    photo: "/members/aastha.jpeg",
     initials: "AP",
     variant: 4,
     linkedinUrl: "https://www.linkedin.com/in/aastha-pankhaniya-794132451",
@@ -90,8 +85,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Built and maintained custom Shopify stores using Liquid, HTML, CSS, and JS with dynamic theme templates, metafields, and front-end bug fixes.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/1K4r5ApyWHljHldGe529WDE6syAn0o8Ft",
+    photo: "/members/diviya.jpeg",
     initials: "PD",
     variant: 5,
     linkedinUrl: "https://www.linkedin.com/in/diya-patel-bb166b309",
@@ -104,8 +98,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Developing and maintaining responsive web applications using HTML, CSS, JavaScript, PHP, and MySQL with a focus on user-friendly design and efficient database management.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/1RKIBdlPaQy5jCMK53-IgzVsbNIB4AkTG",
+    photo: "/members/arpit.jpeg",
     initials: "AK",
     variant: 6,
     linkedinUrl: "https://www.linkedin.com/in/arpit-kevat-577aa344a",
@@ -118,8 +111,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Developing and maintaining responsive web applications using HTML, CSS, JavaScript, PHP, and MySQL with a focus on user-friendly design and efficient database management.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/1JV-THFlmnFQblRMCeN3b9eP26cz40Fbn",
+    photo: "/members/isha.jpeg",
     initials: "IN",
     variant: 7,
     linkedinUrl: "https://www.linkedin.com",
@@ -132,8 +124,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Developing a full-stack MERN website for online Ayurveda consultations and e-commerce, including patient and doctor registration, authentication, appointment booking, and product shopping.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/1nJshyjdgAtfSz9leXv1Jryqkj1ZnlCXw",
+    photo: "/members/Tiya Patel.png",
     initials: "PT",
     variant: 8,
     linkedinUrl: "https://www.linkedin.com/in/tiya-patel-101b53457",
@@ -146,8 +137,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Developing a full-stack MERN website for online Ayurveda consultations and e-commerce, including patient and doctor registration, authentication, appointment booking, and product shopping.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/1TOjekDXY6fRe_OlBmoxb4GShyirromrx",
+    photo: "/members/Krisha Tandel.png",
     initials: "KT",
     variant: 9,
     linkedinUrl: "https://www.linkedin.com/in/krisha-tandel-386332402",
@@ -160,8 +150,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Developing a full-stack MERN website for online Ayurveda consultations and e-commerce, including patient and doctor registration, authentication, appointment booking, and product shopping.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/17P2BajnYI72JLeF3oQHX7P7wQ1obbcdJ",
+    photo: "/members/KEVAL ANDARPA.png",
     initials: "AK",
     variant: 10,
     linkedinUrl: "https://www.linkedin.com/in/keval-andarpa-1370b9380",
@@ -174,8 +163,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Developing a full-stack MERN website for online Ayurveda consultations and e-commerce, including patient and doctor registration, authentication, appointment booking, and product shopping.",
     companyName: "Viby Solution",
-    photo:
-      "https://lh3.googleusercontent.com/d/1A3Bry77wQayZAXccIdwlzc7Z8MwK8FDe",
+    photo: "/members/Meet Godvani.png",
     initials: "GM",
     variant: 11,
     linkedinUrl: "https://www.linkedin.com/in/meet-godvani-456587457",

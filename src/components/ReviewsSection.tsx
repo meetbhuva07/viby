@@ -1,6 +1,6 @@
-import member1Img from "../assets/team/member-1.jpg";
-import member2Img from "../assets/team/member-2.jpg";
-import member3Img from "../assets/team/member-3.jpg";
+const member1Img = "/members/meet bhuva.png";
+const member2Img = "/members/Dishant Mittha .jpeg";
+const member3Img = "/members/Nishit Patel.png";
 import Reveal from "./Reveal";
 
 interface ReviewDeckCard {
@@ -20,8 +20,8 @@ const REVIEW_DECK: ReviewDeckCard[] = [
     tilt: "-6deg",
     quote:
       "I had the pleasure of working with Viby on our new digital storefront. Everything from design to launch felt seamless and impactful.",
-    author: "Aarav Mehta",
-    role: "Founder @ BharatLaunch",
+    author: "Meet Bhuva",
+    role: "Frontend Developer @ AI Jamin",
     avatar: member1Img,
   },
   {
@@ -30,9 +30,9 @@ const REVIEW_DECK: ReviewDeckCard[] = [
     tilt: "0deg",
     quote:
       "We worked with Viby on the full redesign of our brand, from concept to delivery. Clear, efficient, and aligned with user needs.",
-    author: "Riya Patel",
-    role: "CEO @ Sagar Perfume",
-    avatar: member2Img,
+    author: "Isha Nayka",
+    role: "Full Stack Developer @ Kizzo",
+    avatar: "/members/isha.jpeg",
   },
   {
     id: "deck-3",
@@ -40,8 +40,8 @@ const REVIEW_DECK: ReviewDeckCard[] = [
     tilt: "-3deg",
     quote:
       "Viby has an incredible eye for design, which is exactly what we needed for our UI/UX-centered platform. 10/10 execution.",
-    author: "Karan Shah",
-    role: "Co-founder @ AiJamin",
+    author: "Nishit Patel",
+    role: "Full Stack Developer @ AI Jamin",
     avatar: member3Img,
   },
   {
@@ -50,8 +50,8 @@ const REVIEW_DECK: ReviewDeckCard[] = [
     tilt: "1deg",
     quote:
       "We partnered with Viby for AI product shoots and growth strategy. A reliable team that consistently exceeds expectations.",
-    author: "Neha Desai",
-    role: "Director @ Kizzo",
+    author: "Dishant Mittha",
+    role: "Fullstack Developer @ Broker Streets",
     avatar: member2Img,
   },
   {
@@ -60,9 +60,9 @@ const REVIEW_DECK: ReviewDeckCard[] = [
     tilt: "-4deg",
     quote:
       "Working with Viby Solution has been an absolute pleasure. Beyond creativity and professionalism, they truly care about results.",
-    author: "Devansh Patel",
-    role: "Co-founder @ Diamond Fin",
-    avatar: member1Img,
+    author: "Aastha Pankhaniya",
+    role: "Web Designer @ Bharat Startup",
+    avatar: "/members/aastha.jpeg",
   },
 ];
 

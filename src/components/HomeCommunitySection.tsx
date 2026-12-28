@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import member1Img from "../assets/team/member-1.jpg";
-import member2Img from "../assets/team/member-2.jpg";
-import member3Img from "../assets/team/member-3.jpg";
+const member1Img = "/members/meet bhuva.png";
+const member2Img = "/members/Dishant Mittha .jpeg";
+const member3Img = "/members/Nishit Patel.png";
 import Reveal from "./Reveal";
 
 interface WhatsAppRoom {
