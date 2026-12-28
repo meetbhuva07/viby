@@ -899,7 +899,7 @@ export default function CommunityPage() {
                         <img loading="lazy" decoding="async" src={member1Img} alt="" />
                       </span>
                       <div>
-                        <strong>Het Chag</strong>
+                        <strong>Meet Bhuva</strong>
                         <span className="comm-skel comm-skel-md" aria-hidden="true" />
                       </div>
                     </div>
@@ -909,7 +909,7 @@ export default function CommunityPage() {
                         <img loading="lazy" decoding="async" src={member3Img} alt="" />
                       </span>
                       <div>
-                        <strong>Rohan Desai</strong>
+                        <strong>Nishit Patel</strong>
                         <span className="comm-act-role">AI &amp; Full-Stack</span>
                       </div>
                     </div>
