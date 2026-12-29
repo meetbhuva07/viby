@@ -87,9 +87,9 @@ export function TeamSection() {
         <div className="team-header-left">
           <span className="team-pill">Our Team</span>
           <h2 id="academy-team-heading">
-            Meet the mentors
+            Meet the teams
             <br />
-            <span>building with you.</span>
+            <span>building with us.</span>
           </h2>
         </div>
       </Reveal>
