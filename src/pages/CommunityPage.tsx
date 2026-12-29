@@ -1114,7 +1114,7 @@ export default function CommunityPage() {
             <Reveal className="comm-int-box">
               <div className="comm-int-header">
                 <h2>
-                  <span className="comm-word-periwinkle">Integrations</span>
+                  <span className="comm-word-periwinkle">Tools</span>
                   <br />
                   We&rsquo;ve got &rsquo;em
                 </h2>
@@ -1125,134 +1125,114 @@ export default function CommunityPage() {
               </div>
 
               <div className="comm-int-grid">
-                {/* 1. Google */}
+                {/* 1. Antigravity */}
                 <div className="comm-int-card">
-                  <div className="comm-int-tile tile-google">
-                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        fill="#4285F4"
-                        d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64Z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 24c3.24 0 5.96-1.07 7.95-2.9l-3.87-3a7.17 7.17 0 0 1-10.67-3.76H1.41v3.09A12 12 0 0 0 12 24Z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.41 14.34A7.18 7.18 0 0 1 5.03 12c0-.81.14-1.6.38-2.34V6.57H1.41a12 12 0 0 0 0 10.86l4-3.09Z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 4.77c1.76 0 3.35.61 4.6 1.8l3.45-3.45C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.41 6.57l4 3.09A7.17 7.17 0 0 1 12 4.77Z"
-                      />
-                    </svg>
-                    <span className="comm-google-word" aria-label="Google">
-                      <span className="g-blue">G</span>
-                      <span className="g-red">o</span>
-                      <span className="g-yellow">o</span>
-                      <span className="g-blue">g</span>
-                      <span className="g-green">l</span>
-                      <span className="g-red">e</span>
-                    </span>
+                  <div className="comm-int-tile" style={{ background: "#14161a", color: "#ffffff" }}>
+                    <img src="/images/antigravity.png" alt="Antigravity" width={26} height={26} style={{ borderRadius: "6px", objectFit: "contain" }} />
+                    <span className="comm-int-wordmark">Antigravity</span>
                   </div>
                   <div className="comm-int-meta">
-                    <strong>Google</strong>
-                    <span>Live Meets &amp; Docs</span>
+                    <strong>Antigravity</strong>
+                    <span>AI Coding &amp; Agents</span>
                   </div>
                 </div>
 
-                {/* 2. LinkedIn */}
-                <div className="comm-int-card">
-                  <div className="comm-int-tile tile-linkedin">
-                    <span className="comm-int-wordmark lg">Linked</span>
-                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                      <rect width="24" height="24" rx="4" fill="#ffffff" />
-                      <circle cx="7.2" cy="7.2" r="1.5" fill="#0A66C2" />
-                      <rect x="5.9" y="10" width="2.6" height="8.5" rx="0.5" fill="#0A66C2" />
-                      <path
-                        fill="#0A66C2"
-                        d="M10.8 10h2.5v1.2a3.3 3.3 0 0 1 2.9-1.4c2.4 0 3.3 1.5 3.3 3.8v4.9H16.9v-4.2c0-1.2-.3-2.1-1.5-2.1s-1.9.8-1.9 2.1v4.2h-2.7V10Z"
-                      />
-                    </svg>
-                  </div>
-                  <div className="comm-int-meta">
-                    <strong>LinkedIn</strong>
-                    <span>Hiring &amp; Warm Intros</span>
-                  </div>
-                </div>
-
-                {/* 3. WhatsApp */}
-                <div className="comm-int-card">
-                  <div className="comm-int-tile tile-whatsapp">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path
-                        fill="#ffffff"
-                        d="M12.04 2a9.93 9.93 0 0 0-8.48 15.1L2 22l5.04-1.52A9.93 9.93 0 1 0 12.04 2Zm0 18.14a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.94.96-3.02-.2-.31a8.2 8.2 0 1 1 6.82 3.71Z"
-                      />
-                      <path
-                        fill="#ffffff"
-                        d="M16.56 14.37c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06a6.78 6.78 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.17 1.77 2.7 4.28 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.3Z"
-                      />
-                    </svg>
-                    <span className="comm-int-wordmark">WhatsApp</span>
-                  </div>
-                  <div className="comm-int-meta">
-                    <strong>WhatsApp</strong>
-                    <span>Daily Builder Rooms</span>
-                  </div>
-                </div>
-
-                {/* 4. Slack */}
-                <div className="comm-int-card">
-                  <div className="comm-int-tile tile-slack">
-                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                      <path fill="#E01E5A" d="M6.1 14.7a2 2 0 1 1-2-2h2v2Zm1 0a2 2 0 1 1 4 0v5a2 2 0 1 1-4 0v-5Z" />
-                      <path fill="#36C5F0" d="M9.1 6.1a2 2 0 1 1 2-2v2h-2Zm0 1a2 2 0 1 1 0 4h-5a2 2 0 1 1 0-4h5Z" />
-                      <path fill="#2EB67D" d="M17.7 9.1a2 2 0 1 1 2 2h-2v-2Zm-1 0a2 2 0 1 1-4 0v-5a2 2 0 1 1 4 0v5Z" />
-                      <path fill="#ECB22E" d="M14.7 17.7a2 2 0 1 1-2 2v-2h2Zm0-1a2 2 0 1 1 0-4h5a2 2 0 1 1 0 4h-5Z" />
-                    </svg>
-                    <span className="comm-int-wordmark">slack</span>
-                  </div>
-                  <div className="comm-int-meta">
-                    <strong>Slack</strong>
-                    <span>Async Dev Channels</span>
-                  </div>
-                </div>
-
-                {/* 5. Figma */}
-                <div className="comm-int-card">
-                  <div className="comm-int-tile tile-figma">
-                    <svg viewBox="-6 -2 50 61" width="22" height="22" aria-hidden="true">
-                      <path fill="#0ACF83" d="M9.5 57a9.5 9.5 0 0 0 9.5-9.5V38H9.5a9.5 9.5 0 0 0 0 19Z" />
-                      <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5Z" />
-                      <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5Z" />
-                      <path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 1 1 0 19H19V0Z" />
-                      <path fill="#1ABCFE" d="M38 28.5a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0Z" />
-                    </svg>
-                    <span className="comm-int-wordmark">Figma</span>
-                  </div>
-                  <div className="comm-int-meta">
-                    <strong>Figma</strong>
-                    <span>UI Critiques &amp; Kits</span>
-                  </div>
-                </div>
-
-                {/* 6. GitHub */}
+                {/* 2. GitHub */}
                 <div className="comm-int-card">
                   <div className="comm-int-tile tile-github">
-                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        fill="#ffffff"
-                        fillRule="evenodd"
-                        clipRule="evenodd"
-                        d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.58 7.18 9.97.52.1.71-.23.71-.5 0-.25-.01-1.08-.01-1.96-2.92.63-3.54-1.24-3.54-1.24-.48-1.21-1.17-1.53-1.17-1.53-.95-.65.07-.64.07-.64 1.05.08 1.61 1.08 1.61 1.08.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.4-2.33-.26-4.78-1.16-4.78-5.18 0-1.14.41-2.08 1.08-2.81-.11-.27-.47-1.33.1-2.77 0 0 .88-.28 2.89 1.07a10.05 10.05 0 0 1 5.26 0c2.01-1.35 2.89-1.07 2.89-1.07.57 1.44.21 2.5.1 2.77.67.73 1.08 1.67 1.08 2.81 0 4.03-2.46 4.91-4.8 5.17.38.33.72.97.72 1.96 0 1.42-.01 2.56-.01 2.91 0 .28.19.61.72.5A10.51 10.51 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z"
-                      />
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                      <path d="M12 0.5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 0.5Z" />
                     </svg>
                     <span className="comm-int-wordmark">GitHub</span>
                   </div>
                   <div className="comm-int-meta">
                     <strong>GitHub</strong>
-                    <span>Open Source &amp; Demos</span>
+                    <span>Open Source &amp; Repos</span>
+                  </div>
+                </div>
+
+                {/* 3. Figma */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile tile-figma">
+                    <svg width="18" height="26" viewBox="0 0 18 27" aria-hidden="true">
+                      <path d="M4.5 27A4.5 4.5 0 0 0 9 22.5V18H4.5a4.5 4.5 0 0 0 0 9Z" fill="#0ACF83" />
+                      <path d="M0 13.5A4.5 4.5 0 0 1 4.5 9H9v9H4.5A4.5 4.5 0 0 1 0 13.5Z" fill="#A259FF" />
+                      <path d="M0 4.5A4.5 4.5 0 0 1 4.5 0H9v9H4.5A4.5 4.5 0 0 1 0 4.5Z" fill="#F24E1E" />
+                      <path d="M9 0h4.5a4.5 4.5 0 0 1 0 9H9V0Z" fill="#FF7262" />
+                      <path d="M18 13.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z" fill="#1ABCFE" />
+                    </svg>
+                    <span className="comm-int-wordmark">Figma</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Figma</strong>
+                    <span>UI/UX &amp; Prototypes</span>
+                  </div>
+                </div>
+
+                {/* 4. ChatGPT */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile" style={{ background: "#10a37f", color: "#ffffff" }}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                      <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07ZM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5Zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06l-4.83 2.79a4.5 4.5 0 0 1-6.14-1.65ZM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9Zm16.6 3.85-5.84-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.5 4.5 0 0 1-.68 8.12v-5.67a.79.79 0 0 0-.4-.7Zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.68ZM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.4.68v6.72Zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3Z" />
+                    </svg>
+                    <span className="comm-int-wordmark">ChatGPT</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>ChatGPT</strong>
+                    <span>AI Assistant &amp; Copy</span>
+                  </div>
+                </div>
+
+                {/* 5. Claude AI */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile" style={{ background: "#d97757", color: "#ffffff" }}>
+                    <img src="https://cdn.simpleicons.org/claude/ffffff" alt="Claude AI" width={24} height={24} />
+                    <span className="comm-int-wordmark">Claude AI</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Claude AI</strong>
+                    <span>Reasoning &amp; Code</span>
+                  </div>
+                </div>
+
+                {/* 6. Shopify */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile" style={{ background: "#95bf47", color: "#ffffff" }}>
+                    <img src="https://cdn.simpleicons.org/shopify/ffffff" alt="Shopify" width={24} height={24} />
+                    <span className="comm-int-wordmark">Shopify</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Shopify</strong>
+                    <span>D2C &amp; E-Commerce</span>
+                  </div>
+                </div>
+
+                {/* 7. Postman */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile" style={{ background: "#ff6c37", color: "#ffffff" }}>
+                    <img src="https://cdn.simpleicons.org/postman/ffffff" alt="Postman" width={24} height={24} />
+                    <span className="comm-int-wordmark">Postman</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Postman</strong>
+                    <span>API Testing &amp; Docs</span>
+                  </div>
+                </div>
+
+                {/* 8. React */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile" style={{ background: "#20232a", color: "#61dafb" }}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#61dafb" strokeWidth="1.5" aria-hidden="true">
+                      <circle cx="12" cy="12" r="2" fill="#61dafb" />
+                      <ellipse cx="12" cy="12" rx="10" ry="4" />
+                      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+                      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+                    </svg>
+                    <span className="comm-int-wordmark" style={{ color: "#ffffff" }}>React</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>React</strong>
+                    <span>Frontend &amp; Native</span>
                   </div>
                 </div>
               </div>
