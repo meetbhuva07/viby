@@ -517,8 +517,8 @@ export default function CommunityPage() {
                   <div className="comm-mini-school-card">
                     <div className="comm-mini-photo-wrap">
                       <span className="comm-mini-photo-bg" aria-hidden="true" />
-                      <img loading="lazy" decoding="async" src={member2Img} alt="" />
-                      <img loading="lazy" decoding="async" src={member3Img} alt="" />
+                      <img loading="lazy" decoding="async" src="/members/Hemee Bharwad.jpeg" alt="Hemisha Bharwad" />
+                      <img loading="lazy" decoding="async" src="/members/Kinjal Bharwad.png" alt="Kinjal Bharwad" />
                     </div>
                     <div className="comm-mini-card-body">
                       <strong>Viby Jobs &amp; Gigs</strong>
