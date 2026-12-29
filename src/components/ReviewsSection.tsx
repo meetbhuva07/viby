@@ -20,9 +20,9 @@ const REVIEW_DECK: ReviewDeckCard[] = [
     tilt: "-6deg",
     quote:
       "I had the pleasure of working with Viby on our new digital storefront. Everything from design to launch felt seamless and impactful.",
-    author: "Meet Bhuva",
-    role: "Frontend Developer @ AI Jamin",
-    avatar: member1Img,
+    author: "Dishant Mittha",
+    role: "Fullstack Developer @  AI Jamin",
+    avatar: member2Img,
   },
   {
     id: "deck-2",
@@ -31,7 +31,7 @@ const REVIEW_DECK: ReviewDeckCard[] = [
     quote:
       "We worked with Viby on the full redesign of our brand, from concept to delivery. Clear, efficient, and aligned with user needs.",
     author: "Isha Nayka",
-    role: "Full Stack Developer @ Kizzo",
+    role: "Shopify Developer @ Kizzo",
     avatar: "/members/isha.jpeg",
   },
   {
@@ -50,9 +50,9 @@ const REVIEW_DECK: ReviewDeckCard[] = [
     tilt: "1deg",
     quote:
       "We partnered with Viby for AI product shoots and growth strategy. A reliable team that consistently exceeds expectations.",
-    author: "Dishant Mittha",
-    role: "Fullstack Developer @ Broker Streets",
-    avatar: member2Img,
+    author: "Meet Bhuva",
+    role: "Frontend Developer @ Viby solution",
+    avatar: member1Img,
   },
   {
     id: "deck-5",
@@ -61,7 +61,7 @@ const REVIEW_DECK: ReviewDeckCard[] = [
     quote:
       "Working with Viby Solution has been an absolute pleasure. Beyond creativity and professionalism, they truly care about results.",
     author: "Aastha Pankhaniya",
-    role: "Web Designer @ Bharat Startup",
+    role: "Web Designer @  AI Jamin",
     avatar: "/members/aastha.jpeg",
   },
 ];

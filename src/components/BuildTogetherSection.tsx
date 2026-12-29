@@ -95,9 +95,7 @@ export default function BuildTogetherSection() {
         <Reveal>
           <div className="build-together-head">
             <h2 className="build-together-title">
-              Follow along, watch
-              <br />
-              our latest Reels
+              Follow along with us
             </h2>
 
             <p className="build-together-sub">

@@ -39,9 +39,9 @@ export default function Hero() {
         <div className="hero-m-float hero-m-tr" aria-hidden="true">
           <div className="hero-m-prog-card card-tilt-right">
             <div className="hero-m-prog-top">
-              <img loading="lazy" decoding="async" src={member1Img} alt="" />
+              <img loading="lazy" decoding="async" src="/members/Tanmay Patel.jpeg" alt="Tanmay Patel" />
               <div>
-                <strong>Rohan Desai</strong>
+                <strong>Tanmay Patel</strong>
                 <span>Started Wed 27 Oct, 2026</span>
               </div>
             </div>
