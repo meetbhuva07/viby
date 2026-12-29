@@ -1,3 +1,4 @@
+import { Rocket, Play, Zap, Users } from "lucide-react";
 import Reveal from "../components/Reveal";
 import Cta from "../components/Cta";
 
@@ -99,23 +100,201 @@ export default function SolutionPage() {
   return (
     <div className="page solution-page">
       {/* Page Hero */}
-      <section className="page-hero">
+      <section
+        className="page-hero"
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          textAlign: "center",
+          padding: "clamp(64px, 8vw, 108px) 20px clamp(48px, 6vw, 80px)",
+          borderTop: "none",
+          borderBottom: "none",
+          backgroundColor: "#fefefe",
+          backgroundImage:
+            "radial-gradient(circle at 20% 25%, rgba(255, 214, 170, 0.14), transparent 45%), radial-gradient(circle at 80% 35%, rgba(3, 49, 208, 0.07), transparent 48%), linear-gradient(to right, rgba(17, 17, 17, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(17, 17, 17, 0.035) 1px, transparent 1px)",
+          backgroundSize: "100% 100%, 100% 100%, 56px 56px, 56px 56px",
+        }}
+      >
+        {/* Subtle decorative background shapes */}
+        <span
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            top: "14%",
+            left: "7%",
+            width: "96px",
+            height: "96px",
+            borderRadius: "24px",
+            background: "rgba(3, 49, 208, 0.04)",
+            border: "1px solid rgba(3, 49, 208, 0.06)",
+            pointerEvents: "none",
+          }}
+        />
+        <span
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            top: "22%",
+            right: "8%",
+            width: "120px",
+            height: "120px",
+            borderRadius: "9999px",
+            background: "rgba(255, 255, 255, 0.65)",
+            border: "1px solid rgba(3, 49, 208, 0.07)",
+            pointerEvents: "none",
+          }}
+        />
+        <span
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            bottom: "10%",
+            right: "16%",
+            width: "72px",
+            height: "72px",
+            borderRadius: "18px",
+            background: "rgba(3, 49, 208, 0.035)",
+            border: "1px solid rgba(3, 49, 208, 0.05)",
+            pointerEvents: "none",
+          }}
+        />
         <Reveal>
-          <h1>
-            Solutions for businesses that want to <em>move</em> forward.
-          </h1>
-          <p className="page-hero-summary">
-            We help startups, small businesses, D2C brands, local businesses and
-            entrepreneurs solve business problems through technology, marketing,
-            business development and consulting.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-blue" href="/contact">
-              Let&rsquo;s Work Together <span>↗</span>
-            </a>
-            <a className="under-link" href="#services-list">
-              View Services <span>↓</span>
-            </a>
+          <div style={{ maxWidth: "780px", margin: "0 auto" }}>
+            <h1
+              style={{
+                fontSize: "clamp(34px, 5.2vw, 60px)",
+                lineHeight: 1.12,
+                letterSpacing: "-0.03em",
+                fontWeight: 400,
+                color: "#111111",
+                margin: "0 auto 18px",
+              }}
+            >
+              <strong style={{ fontWeight: 800, color: "#0331d0" }}>Build</strong>{" "}
+              Digital Solutions That
+              <br />
+              Move Businesses{" "}
+              <strong style={{ fontWeight: 800, color: "#0331d0" }}>Forward</strong>
+            </h1>
+
+            <p
+              style={{
+                maxWidth: "560px",
+                margin: "0 auto 28px",
+                fontSize: "clamp(15px, 1.5vw, 17px)",
+                lineHeight: 1.6,
+                color: "#5f636e",
+              }}
+            >
+              Technology, marketing, business development, and consulting to help startups,
+              small businesses, and D2C brands scale without the guesswork.
+            </p>
+
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "center",
+                gap: "12px",
+                marginBottom: "38px",
+              }}
+            >
+              <a
+                href="/contact"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "13px 24px",
+                  borderRadius: "9999px",
+                  background: "#0331d0",
+                  color: "#ffffff",
+                  fontWeight: 600,
+                  fontSize: "14px",
+                }}
+              >
+                <Rocket size={16} />
+                <span>Start a Project</span>
+              </a>
+              <a
+                href="#services-list"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "13px 24px",
+                  borderRadius: "9999px",
+                  background: "#eef2ff",
+                  color: "#111111",
+                  fontWeight: 600,
+                  fontSize: "14px",
+                }}
+              >
+                <Play size={15} />
+                <span>View Services</span>
+              </a>
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "center",
+                gap: "28px 44px",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", textAlign: "left" }}>
+                <span
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "9999px",
+                    background: "#0331d0",
+                    color: "#ffffff",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Zap size={17} />
+                </span>
+                <div>
+                  <strong style={{ display: "block", fontSize: "14px", color: "#111111" }}>
+                    Fast Execution
+                  </strong>
+                  <span style={{ fontSize: "13px", color: "#5f636e" }}>
+                    Practical solutions built to ship
+                  </span>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", textAlign: "left" }}>
+                <span
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "9999px",
+                    background: "#0331d0",
+                    color: "#ffffff",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Users size={17} />
+                </span>
+                <div>
+                  <strong style={{ display: "block", fontSize: "14px", color: "#111111" }}>
+                    Direct Partnership
+                  </strong>
+                  <span style={{ fontSize: "13px", color: "#5f636e" }}>
+                    Work directly with our builders
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </Reveal>
       </section>
