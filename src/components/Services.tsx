@@ -36,12 +36,9 @@ export default function Services() {
     <section className="section services" id="services">
       <div className="section-heading">
         <h2>
-          From ideas <span>to execution.</span>
+          From ideas <br />
+          <span style={{ whiteSpace: "nowrap" }}>to execution.</span>
         </h2>
-        <p>
-          Good ideas are everywhere. What matters is knowing what to build, how to market it,
-          how to reach the right people and how to keep improving it. That&rsquo;s where we come in.
-        </p>
       </div>
 
       <div className="service-grid service-grid-4">
