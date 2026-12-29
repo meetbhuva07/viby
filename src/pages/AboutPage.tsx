@@ -215,30 +215,6 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Awards Section */}
-      <section className="about-awards-section">
-        <Reveal className="about-awards-grid">
-          <div className="about-awards-left">
-            <span className="about-kicker-dot" />
-            <span>AWARDS</span>
-          </div>
-
-          <div className="about-awards-right">
-            <h2>
-              Celebrating the <span>awards</span> that reflect our passion.
-            </h2>
-
-            <div className="about-awards-list">
-              {AWARDS.map((award) => (
-                <div key={award.name} className="about-award-row">
-                  <span className="about-award-name">{award.name}</span>
-                  <span className="about-award-detail">{award.detail}</span>
-                  <span className="about-award-year">{award.year}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-      </section>
 
       {/* 5. Who We Are / Built by Het Chag. */}
       <section className="about-who-section">

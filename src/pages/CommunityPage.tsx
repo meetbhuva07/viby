@@ -1137,6 +1137,20 @@ export default function CommunityPage() {
                   </div>
                 </div>
 
+                {/* 4. ChatGPT */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile" style={{ background: "#10a37f", color: "#ffffff" }}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                      <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07ZM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5Zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06l-4.83 2.79a4.5 4.5 0 0 1-6.14-1.65ZM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9Zm16.6 3.85-5.84-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.5 4.5 0 0 1-.68 8.12v-5.67a.79.79 0 0 0-.4-.7Zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.68ZM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.4.68v6.72Zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3Z" />
+                    </svg>
+                    <span className="comm-int-wordmark">ChatGPT</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>ChatGPT</strong>
+                    <span>AI Assistant &amp; Copy</span>
+                  </div>
+                </div>
+
                 {/* 2. GitHub */}
                 <div className="comm-int-card">
                   <div className="comm-int-tile tile-github">
@@ -1148,6 +1162,30 @@ export default function CommunityPage() {
                   <div className="comm-int-meta">
                     <strong>GitHub</strong>
                     <span>Open Source &amp; Repos</span>
+                  </div>
+                </div>
+
+                {/* 6. Shopify */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile" style={{ background: "#95bf47", color: "#ffffff" }}>
+                    <img src="https://cdn.simpleicons.org/shopify/ffffff" alt="Shopify" width={24} height={24} />
+                    <span className="comm-int-wordmark">Shopify</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Shopify</strong>
+                    <span>D2C &amp; E-Commerce</span>
+                  </div>
+                </div>
+
+                {/* 5. Claude AI */}
+                <div className="comm-int-card">
+                  <div className="comm-int-tile" style={{ background: "#d97757", color: "#ffffff" }}>
+                    <img src="https://cdn.simpleicons.org/claude/ffffff" alt="Claude AI" width={24} height={24} />
+                    <span className="comm-int-wordmark">Claude AI</span>
+                  </div>
+                  <div className="comm-int-meta">
+                    <strong>Claude AI</strong>
+                    <span>Reasoning &amp; Code</span>
                   </div>
                 </div>
 
@@ -1166,44 +1204,6 @@ export default function CommunityPage() {
                   <div className="comm-int-meta">
                     <strong>Figma</strong>
                     <span>UI/UX &amp; Prototypes</span>
-                  </div>
-                </div>
-
-                {/* 4. ChatGPT */}
-                <div className="comm-int-card">
-                  <div className="comm-int-tile" style={{ background: "#10a37f", color: "#ffffff" }}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
-                      <path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07ZM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5Zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06l-4.83 2.79a4.5 4.5 0 0 1-6.14-1.65ZM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9Zm16.6 3.85-5.84-3.38 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.5 4.5 0 0 1-.68 8.12v-5.67a.79.79 0 0 0-.4-.7Zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.68ZM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.4.68v6.72Zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3Z" />
-                    </svg>
-                    <span className="comm-int-wordmark">ChatGPT</span>
-                  </div>
-                  <div className="comm-int-meta">
-                    <strong>ChatGPT</strong>
-                    <span>AI Assistant &amp; Copy</span>
-                  </div>
-                </div>
-
-                {/* 5. Claude AI */}
-                <div className="comm-int-card">
-                  <div className="comm-int-tile" style={{ background: "#d97757", color: "#ffffff" }}>
-                    <img src="https://cdn.simpleicons.org/claude/ffffff" alt="Claude AI" width={24} height={24} />
-                    <span className="comm-int-wordmark">Claude AI</span>
-                  </div>
-                  <div className="comm-int-meta">
-                    <strong>Claude AI</strong>
-                    <span>Reasoning &amp; Code</span>
-                  </div>
-                </div>
-
-                {/* 6. Shopify */}
-                <div className="comm-int-card">
-                  <div className="comm-int-tile" style={{ background: "#95bf47", color: "#ffffff" }}>
-                    <img src="https://cdn.simpleicons.org/shopify/ffffff" alt="Shopify" width={24} height={24} />
-                    <span className="comm-int-wordmark">Shopify</span>
-                  </div>
-                  <div className="comm-int-meta">
-                    <strong>Shopify</strong>
-                    <span>D2C &amp; E-Commerce</span>
                   </div>
                 </div>
 
