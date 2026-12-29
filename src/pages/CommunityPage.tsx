@@ -1004,9 +1004,8 @@ export default function CommunityPage() {
                   </div>
                 </div>
                 <p>
-                  Viby Community has been designed with true builder connection in mind — it helps
-                  founders scale hiring, ship products faster, and keep real peer support active
-                  every single week.
+                  Being part of Viby has been such a great experience. Whenever I get stuck on a UI
+                  layout or design idea, someone in the group is always ready to help out.
                 </p>
               </Reveal>
 
@@ -1021,7 +1020,8 @@ export default function CommunityPage() {
                   </div>
                 </div>
                 <p>
-                  Viby allowed us to connect cohort builders at once instead of 12.{" "}
+                  Working alongside other developers here pushed me to ship faster. We went from
+                  building small components to launching full MERN and React Native apps.{" "}
                   <button
                     type="button"
                     className="comm-love-inline-link"
@@ -1046,7 +1046,8 @@ export default function CommunityPage() {
                   </div>
                 </div>
                 <p>
-                  A thoughtful network by great, builder-minded humans.{" "}
+                  Honestly, the best part is the people. Everyone here is actually building real
+                  projects, sharing feedback, and helping each other grow.{" "}
                   <button
                     type="button"
                     className="comm-love-inline-link"
@@ -1068,8 +1069,8 @@ export default function CommunityPage() {
                   </div>
                 </div>
                 <p>
-                  Viby helps me build deeper relationships with verified builders, and their team
-                  is INCREDIBLE!
+                  I joined as an intern and ended up learning way more than I expected. The
+                  real-world project experience and support from the team made all the difference.
                 </p>
               </Reveal>
             </div>
@@ -1087,8 +1088,8 @@ export default function CommunityPage() {
                   </div>
                 </div>
                 <p>
-                  Viby gives us the tools to make smarter hiring decisions and unblock engineering
-                  workflows in real time.
+                  Having a community where you can ask questions, debug together, and see what
+                  others are building keeps me motivated every single day.
                 </p>
               </Reveal>
             </div>
