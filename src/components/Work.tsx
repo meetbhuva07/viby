@@ -170,7 +170,7 @@ const APP_TRACKS: AppTrack[] = [
     title: "Biz Connect",
     desc: "Full-stack startup networking and business connection platform built for founders, partners, and service providers.",
     tags: ["React Native", "MERN Stack", "Live Networking"],
-    image: "/images/bizzconnect.png",
+    image: "/images/Bizzconnect app.png",
     alt: "Biz Connect startup networking mobile app showcase",
   },
 ];
