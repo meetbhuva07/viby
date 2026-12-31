@@ -130,17 +130,20 @@ export function TeamSection() {
                   }
                 }}
               >
-                {member.photo ? (
-                  <img
-                    src={member.photo}
-                    alt={member.name}
-                    className="team-card-photo"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <StudioPortraitFallback initials={member.initials} variant={member.variant} />
-                )}
+                <img
+                  src={member.photo || "/members/user.jpg"}
+                  alt={member.name}
+                  className="team-card-photo"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (!img.dataset.fallbackApplied) {
+                      img.dataset.fallbackApplied = "1";
+                      img.src = "/members/user.jpg";
+                    }
+                  }}
+                />
 
                 <div className="team-card-blue-layer" aria-hidden={!isBlueVisible}>
                   <div>

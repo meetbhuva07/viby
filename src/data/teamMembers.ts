@@ -81,7 +81,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "patel-diya",
     name: "Patel Diya",
-    role: "Full Stack Developer",
+    role: "Shopify Developer",
     description:
       "Built and maintained custom Shopify stores using Liquid, HTML, CSS, and JS with dynamic theme templates, metafields, and front-end bug fixes.",
     companyName: "Viby Solution",
@@ -94,7 +94,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "arpit-kevat",
     name: "Arpit Kevat",
-    role: "Full Stack Developer",
+    role: "Shopify Developer",
     description:
       "Developing and maintaining responsive web applications using HTML, CSS, JavaScript, PHP, and MySQL with a focus on user-friendly design and efficient database management.",
     companyName: "Viby Solution",
@@ -107,7 +107,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "isha-nayka",
     name: "Isha Nayka",
-    role: "Full Stack Developer",
+    role: "Shopify Developer",
     description:
       "Developing and maintaining responsive web applications using HTML, CSS, JavaScript, PHP, and MySQL with a focus on user-friendly design and efficient database management.",
     companyName: "Viby Solution",
@@ -220,5 +220,70 @@ export const TEAM_MEMBERS: TeamMember[] = [
     variant: 15,
     linkedinUrl: "https://www.linkedin.com/in/hari-ranpriya-9965313a8",
     portfolioUrl: "https://github.com/harikeushna",
+  },
+  {
+    id: "jayakumari-mahajan",
+    name: "Jayakumari Sopan Mahajan",
+    role: "E-commerce Executive",
+    description:
+      "Manage e-commerce operations, product listings, pricing, inventory, SEO, A+ content, product images, marketplace updates, and Amazon, Flipkart, Myntra & Shopify accounts.",
+    companyName: "Naman Arts",
+    photo: "/members/Jayakumari sopan mahajan.jpeg",
+    initials: "JM",
+    variant: 16,
+    linkedinUrl: "https://www.linkedin.com/in/jaya-mali",
+    portfolioUrl: "https://jiya-fashion-6622.myshopify.com/",
+  },
+  {
+    id: "ahmed-bhayat",
+    name: "Ahmed Bhayat",
+    role: "Full Stack Developer Intern",
+    description:
+      "Worked on AI Jamin’s website and mobile application, contributing to both frontend and backend development. Also developed the initial version of the Viby website.",
+    companyName: "Viby Solution",
+    photo: "/members/user.jpg",
+    initials: "AB",
+    variant: 17,
+    linkedinUrl: "https://www.linkedin.com/",
+    portfolioUrl: "",
+  },
+  {
+    id: "mahenoor-shaikh",
+    name: "Mahenoor Shaikh",
+    role: "Full Stack Developer Intern",
+    description:
+      "Worked on AI Jamin’s website and mobile application, contributing to both frontend and backend development. Also developed the initial version of the Broker Streets Platform.",
+    companyName: "Viby Solution",
+    photo: "/members/user.jpg",
+    initials: "MS",
+    variant: 18,
+    linkedinUrl: "https://www.linkedin.com/",
+    portfolioUrl: "",
+  },
+  {
+    id: "zaid-shaikh",
+    name: "Zaid Shaikh",
+    role: "UI / UX Designer Intern",
+    description:
+      "Worked at Kizzo as a Graphic Designer, creating website graphics and visual assets. Utilised Canva, Nano Banana tools to develop creative and engaging visual content.",
+    companyName: "Viby Solution",
+    photo: "/members/user.jpg",
+    initials: "ZS",
+    variant: 19,
+    linkedinUrl: "https://www.linkedin.com/in/zaid-shaikh-a03aa5373/",
+    portfolioUrl: "",
+  },
+  {
+    id: "dhruv-dhimmar",
+    name: "Dhruv Dhimmar",
+    role: "Graphic Designer Intern",
+    description:
+      "Worked at Kizzo, specialising in AI-powered image and video generation using tools such as Nano Banana, Veo, and Flash. Also created creative designs and visual assets using Canva.",
+    companyName: "Viby Solution",
+    photo: "/members/user.jpg",
+    initials: "DD",
+    variant: 20,
+    linkedinUrl: "https://www.linkedin.com/in/",
+    portfolioUrl: "",
   },
 ];
