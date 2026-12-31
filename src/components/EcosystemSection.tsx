@@ -44,7 +44,6 @@ export default function EcosystemSection() {
           <br />
           <span>Four ways to create impact.</span>
         </h2>
-        <p>A company built around four ideas: Solve. Learn. Build. Connect.</p>
       </div>
 
       <div className="ecosystem-grid">
