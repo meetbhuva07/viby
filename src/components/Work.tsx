@@ -69,6 +69,17 @@ const PROJECTS: Project[] = [
     alt: "Broker Streets - Financial Intelligence & Brokerage Management Dashboard",
   },
   {
+    name: "Broker Streets",
+    category: "FinTech / Web Application",
+    desc: "Manage deals, dealers, payments and business finances through one centralized platform for diamond businesses.",
+    url: "brokerstreets.in",
+    fullUrl: "https://brokerstreets.in",
+    tags: ["FinTech Platform", "Diamond Business", "Web Application"],
+    featured: true,
+    image: "/images/brokerstreets.jpg",
+    alt: "Broker Streets - Financial Management for Diamond Businesses",
+  },
+  {
     name: "Bharat Launch",
     category: "Venture Ecosystem / Directory",
     desc: "A directory platform for Indian startups and venture funding.",
