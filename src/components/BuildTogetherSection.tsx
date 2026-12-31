@@ -23,6 +23,13 @@ const REEL_CARDS = [
     video: "/3.mp4",
     label: "Watch Viby Instagram Reel 3",
   },
+  {
+    id: "fourth",
+    className: "bt-card bt-card-right",
+    href: "https://www.instagram.com/vibysolution/reels/",
+    video: "/4.mp4",
+    label: "Watch Viby Instagram Reel 4",
+  },
 ];
 
 function AutoPlayReelVideo({ src }: { src: string }) {

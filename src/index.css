@@ -12107,10 +12107,8 @@ p {
 
 .build-together-stage {
   position: relative;
-  margin: 22px auto 0;
-  max-width: 720px;
   margin: 26px auto 0;
-  max-width: 820px;
+  max-width: 1100px;
   padding-top: 12px;
 }
 
@@ -12137,7 +12135,7 @@ p {
 .bt-cards-fan {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(10px, 2vw, 22px);
   align-items: end;
 }
