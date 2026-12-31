@@ -1723,7 +1723,7 @@ p {
   position: relative;
   overflow: hidden;
   background: #ffffff;
-  padding: clamp(56px, 7vw, 92px) clamp(18px, 4vw, 48px);
+  padding: 28px clamp(18px, 4vw, 48px) clamp(56px, 7vw, 84px);
 }
 
 .home-comm-glow {
@@ -1992,7 +1992,7 @@ p {
 
 @media (max-width: 650px) {
   .home-comm-section {
-    padding: 52px 16px 56px;
+    padding: 24px 16px 48px;
   }
 
   .home-comm-glow {

@@ -191,19 +191,6 @@ export default function HomeCommunitySection() {
               />
             </svg>
 
-            <svg
-              className="home-comm-doodle home-comm-doodle-squiggle"
-              viewBox="0 0 54 34"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M6 10c2 11 14 18 24 14 6-2 9-9 17-7"
-                stroke="#181a20"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-            </svg>
 
             {/* Headline */}
             <h2 className="home-comm-title">
@@ -231,30 +218,7 @@ export default function HomeCommunitySection() {
 
               <button
                 type="button"
-                className="home-comm-btn-loop"
-                onClick={() => setShowQrModal(true)}
-              >
-                <span>SCAN QR</span>
-                <svg
-                  className="home-comm-loop-svg"
-                  viewBox="0 0 180 62"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M16 18C44 5 148 4 166 26C180 43 136 55 72 52"
-                    stroke="rgba(24, 26, 32, 0.72)"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M78 46L70 52L79 57"
-                    stroke="rgba(24, 26, 32, 0.72)"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                className="home-comm-btn-loop" onClick={() => setShowQrModal(true)} style={{ border: "1.5px solid #111111", borderRadius: "9999px", padding: "12px 26px" }}><span>SCAN QR</span>
               </button>
             </div>
           </div>
