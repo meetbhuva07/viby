@@ -73,8 +73,8 @@ export default function Hero() {
           <div className="hero-m-speaker-pill pill-blue">
             <img loading="lazy" decoding="async" src="/members/Dishant Mittha .jpeg" alt="" />
             <div>
-              <strong>Kavya Shah</strong>
-              <span>Design Lead</span>
+              <strong>Dishant Mittha</strong>
+              <span>Fullstack Developer</span>
             </div>
             <span className="hero-m-cursor cursor-blue">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
