@@ -228,6 +228,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       "Manage e-commerce operations, product listings, pricing, inventory, SEO, A+ content, product images, marketplace updates, and Amazon, Flipkart, Myntra & Shopify accounts.",
     companyName: "Naman Arts",
+    companyLogo: "/logos/namn arts.png",
     photo: "/members/Jayakumari sopan mahajan.jpeg",
     initials: "JM",
     variant: 16,
