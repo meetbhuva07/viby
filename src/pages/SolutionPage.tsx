@@ -303,9 +303,8 @@ export default function SolutionPage() {
       <section className="section" id="services-list">
         <div className="section-heading">
           <h2>
-            What we do for <span>businesses.</span>
+            What we do <span style={{ whiteSpace: "nowrap" }}>for businesses.</span>
           </h2>
-          <p>Four pillars designed to take your business from problem to practical solution.</p>
         </div>
 
         <div className="solution-services-grid">
