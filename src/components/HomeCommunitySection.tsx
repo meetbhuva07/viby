@@ -111,16 +111,16 @@ export function HomeStatsBar() {
     <div className="home-comm-stats-bar" aria-label="Viby key metrics">
       <div className="home-comm-stats">
         <div className="home-comm-stat">
-          <CountUpStat target={500} />
-          <span className="home-comm-stat-label">Builders</span>
+          <CountUpStat target={500000} />
+          <span className="home-comm-stat-label">Lines of Code</span>
         </div>
         <div className="home-comm-stat">
-          <CountUpStat target={50} />
-          <span className="home-comm-stat-label">Projects Shipped</span>
+          <CountUpStat target={10} />
+          <span className="home-comm-stat-label">Projects</span>
         </div>
         <div className="home-comm-stat">
-          <CountUpStat target={15} />
-          <span className="home-comm-stat-label">Partner Brands</span>
+          <CountUpStat target={20} />
+          <span className="home-comm-stat-label">Members</span>
         </div>
       </div>
     </div>

@@ -58,7 +58,7 @@ const PROJECTS: Project[] = [
     alt: "Kizzo - E-commerce Brand & Premium Fragrances",
   },
   {
-    name: "Broker Streets",
+    name: "Broker Streets Tools",
     category: "FinTech / Web Application",
     desc: "A fintech SaaS product that helps diamond businesses manage deals, daily finance, bookkeeping and analytics.",
     url: "diamond-finance-delta.vercel.app",
