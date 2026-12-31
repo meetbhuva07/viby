@@ -17,11 +17,11 @@ export default function InternshipBannerSection() {
                 interests and goals.
               </p>
               <div className="intern-course-actions">
-                <a href="/academy" className="intern-course-btn">
-                  Find internship
+                <a href="/contact" className="intern-course-btn">
+                  Apply now
                 </a>
-                <a href="/contact" className="intern-course-link">
-                  Apply now <span>↗</span>
+                <a href="/academy" className="intern-course-link">
+                  Academy <span>↗</span>
                 </a>
               </div>
 
